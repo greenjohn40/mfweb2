@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charge électrique et champ électrique – Exercices</title>
+    <script>
+        window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, svg: { fontCache: 'local' }, options: { enableMenu: false } };
+    </script>
+    <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js">
+</script>
+<style>
+    :root {
+        --primary: #1d4ed8;
+        --secondary: #1e3a8a;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #1e293b;
+        --accent: #eff6ff;
+        --translation: #64748b;
+    }
+    body {
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+    }
+    mjx-container svg { display: inline !important; }
+    mjx-container { display: inline-block !important; }
+    mjx-container[display="true"] { display: block !important; margin: 1em auto !important; }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { text-align: center; color: var(--primary); font-size: 2.5rem; margin-bottom: 0.2rem; }
+    .subtitle { text-align: center; color: #64748b; margin-bottom: 2.5rem; }
+    .exercise-card {
+        background: var(--card); border-radius: 12px; padding: 25px; margin-bottom: 25px;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); border: 1px solid #e2e8f0;
+    }
+    .exercise-header {
+        font-weight: 700; color: var(--primary); margin-bottom: 12px; font-size: 1.2rem;
+        border-bottom: 1px solid #f1f5f9; padding-bottom: 4px;
+    }
+    .exercise-body { margin-bottom: 18px; font-size: 1.05rem; }
+    .button-group { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .btn { border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.2s; }
+    .btn-translation { background: transparent; color: var(--translation); border: 1px solid var(--translation); }
+    .btn-translation:hover { background: var(--translation); color: #fff; }
+    .btn-solution { background: var(--primary); color: #fff; }
+    .btn-solution:hover { background: var(--secondary); }
+    .content-box { display: none; margin-top: 14px; padding: 15px; border-radius: 6px; font-size: 0.95rem; animation: fadeIn 0.3s ease-in; overflow-x: auto; }
+    .translation-box { background: #f1f5f9; color: #475569; border-left: 4px solid var(--translation); font-style: italic; }
+    .solution-box { background: var(--accent); border-left: 4px solid var(--primary); line-height: 1.9; }
+    .solution-box mjx-container { margin: 5px 0; }
+    .active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #94a3b8; font-size: 0.9rem; }
+    @media (max-width: 600px) {
+        body { padding: 12px; }
+        h1 { font-size: 1.9rem; }
+        .exercise-card { padding: 18px; }
+        .exercise-body { overflow-x: auto; }
+    }
+</style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Charge électrique et champ électrique</h1>
+        <p class="subtitle">Série de 10 exercices avec solutions et traductions</p>
+
+        <!-- 1 -->
+        <div class="exercise-card">
+            <div class="exercise-header">1. Charge et nombre d'électrons</div>
+            <div class="exercise-body">
+                Un corps initialement neutre gagne \( n = 5{,}0\cdot10^{10} \) électrons. Quelle est sa charge \( Q \) ?
+                Le corps est-il chargé positivement ou négativement ? (\( e = 1{,}6\cdot10^{-19}\,\text{C} \))
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr1',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol1',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr1" class="content-box translation-box">
+                Původně neutrální těleso získá \( n = 5{,}0\cdot10^{10} \) elektronů. Jaký je jeho náboj \( Q \)?
+                Je těleso nabité kladně, nebo záporně? (\( e = 1{,}6\cdot10^{-19}\,\text{C} \))
+            </div>
+            <div id="sol1" class="content-box solution-box">
+                Le corps a un excès d'électrons, il est donc chargé <strong>négativement</strong> :<br>
+                \( Q = -n\,e = -5{,}0\cdot10^{10}\cdot1{,}6\cdot10^{-19} = -8{,}0\cdot10^{-9}\,\text{C} = -8{,}0\,\text{nC} \).
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="exercise-card">
+            <div class="exercise-header">2. Conservation de la charge — trois sphères identiques</div>
+            <div class="exercise-body">
+                On dispose de trois sphères conductrices identiques : A porte \( +9{,}0\,\text{nC} \), B est neutre et C porte
+                \( -3{,}0\,\text{nC} \). On met d'abord A en contact avec B, puis on les sépare ; ensuite on met B en contact avec C,
+                puis on les sépare. Quelle est la charge finale de chaque sphère ? Vérifiez la conservation de la charge.
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr2',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol2',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr2" class="content-box translation-box">
+                Máme tři stejné vodivé koule: A má náboj \( +9{,}0\,\text{nC} \), B je neutrální a C má náboj
+                \( -3{,}0\,\text{nC} \). Nejprve se dotkne koule A koule B a koule se oddělí; potom se dotkne koule B koule C
+                a opět se oddělí. Jaký je výsledný náboj každé koule? Ověřte zákon zachování náboje.
+            </div>
+            <div id="sol2" class="content-box solution-box">
+                Contact A–B : \( Q_A' = Q_B' = \dfrac{9{,}0 + 0}{2} = +4{,}5\,\text{nC} \)<br>
+                Contact B–C : \( Q_B'' = Q_C'' = \dfrac{4{,}5 + (-3{,}0)}{2} = +0{,}75\,\text{nC} \)<br>
+                Charges finales : \( Q_A = +4{,}5\,\text{nC},\ Q_B = Q_C = +0{,}75\,\text{nC} \).<br>
+                Vérification : \( 4{,}5 + 0{,}75 + 0{,}75 = 6{,}0\,\text{nC} = 9{,}0 + 0 + (-3{,}0) \) — la charge totale est conservée.
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="exercise-card">
+            <div class="exercise-header">3. Loi de Coulomb — influence de la distance</div>
+            <div class="exercise-body">
+                Deux charges ponctuelles identiques \( Q = +4{,}0\,\mu\text{C} \) sont placées dans l'air à la distance
+                \( r = 60\,\text{cm} \). Calculez la valeur de la force qui s'exerce entre elles et précisez sa nature.
+                Que devient cette force si l'on réduit la distance de moitié ?
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr3',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol3',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr3" class="content-box translation-box">
+                Dva stejné bodové náboje \( Q = +4{,}0\,\mu\text{C} \) jsou ve vzduchu ve vzdálenosti \( r = 60\,\text{cm} \).
+                Vypočtěte velikost síly, kterou na sebe působí, a určete její charakter. Jak se tato síla změní,
+                zmenšíme-li vzdálenost na polovinu?
+            </div>
+            <div id="sol3" class="content-box solution-box">
+                \( F = k\dfrac{Q^2}{r^2} = 9{,}0\cdot10^{9}\cdot\dfrac{(4{,}0\cdot10^{-6})^2}{0{,}60^2} = 0{,}40\,\text{N} \) — force
+                <strong>répulsive</strong> (charges de même signe).<br>
+                Pour \( r' = r/2 \) : \( F' = 4F = 1{,}6\,\text{N} \), car \( F \sim 1/r^2 \).
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="exercise-card">
+            <div class="exercise-header">4. Loi de Coulomb — calcul de la distance</div>
+            <div class="exercise-body">
+                Deux charges ponctuelles \( Q_1 = 2{,}0\,\text{nC} \) et \( Q_2 = 8{,}0\,\text{nC} \) placées dans l'air
+                se repoussent avec une force \( F = 4{,}0\cdot10^{-5}\,\text{N} \). À quelle distance se trouvent-elles ?
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr4',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol4',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr4" class="content-box translation-box">
+                Dva bodové náboje \( Q_1 = 2{,}0\,\text{nC} \) a \( Q_2 = 8{,}0\,\text{nC} \) se ve vzduchu odpuzují silou
+                \( F = 4{,}0\cdot10^{-5}\,\text{N} \). V jaké vzdálenosti od sebe jsou?
+            </div>
+            <div id="sol4" class="content-box solution-box">
+                \( r = \sqrt{\dfrac{k\,Q_1Q_2}{F}} = \sqrt{\dfrac{9{,}0\cdot10^{9}\cdot2{,}0\cdot10^{-9}\cdot8{,}0\cdot10^{-9}}{4{,}0\cdot10^{-5}}}
+                = \sqrt{3{,}6\cdot10^{-3}} = 0{,}060\,\text{m} = 6{,}0\,\text{cm} \).
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="exercise-card">
+            <div class="exercise-header">5. Superposition des champs — champ au milieu de deux charges</div>
+            <div class="exercise-body">
+                Deux charges ponctuelles \( Q_1 = +4{,}0\,\text{nC} \) et \( Q_2 = -4{,}0\,\text{nC} \) sont distantes de
+                \( 40\,\text{cm} \) dans l'air. Déterminez la valeur, la direction et le sens du champ électrique
+                au milieu M du segment qui les joint.
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr5',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol5',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr5" class="content-box translation-box">
+                Dva bodové náboje \( Q_1 = +4{,}0\,\text{nC} \) a \( Q_2 = -4{,}0\,\text{nC} \) jsou ve vzduchu ve vzdálenosti
+                \( 40\,\text{cm} \). Určete velikost a směr intenzity elektrického pole ve středu M jejich spojnice.
+            </div>
+            <div id="sol5" class="content-box solution-box">
+                Distance de M à chaque charge : \( r = 0{,}20\,\text{m} \).<br>
+                \( E_1 = E_2 = k\dfrac{|Q|}{r^2} = 9{,}0\cdot10^{9}\cdot\dfrac{4{,}0\cdot10^{-9}}{0{,}20^2} = 900\,\text{N}\cdot\text{C}^{-1} \)<br>
+                \( \vec E_1 \) s'éloigne de \( Q_1 \) et \( \vec E_2 \) est dirigé vers \( Q_2 \) : les deux champs ont le même sens
+                (de \( Q_1 \) vers \( Q_2 \)), donc \( E = E_1 + E_2 = 1\,800\,\text{N}\cdot\text{C}^{-1} \), dirigé de \( Q_1 \) vers \( Q_2 \).
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="exercise-card">
+            <div class="exercise-header">6. Champ uniforme entre deux plaques — force sur un électron</div>
+            <div class="exercise-body">
+                Deux plaques parallèles distantes de \( d = 4{,}0\,\text{cm} \) sont soumises à une tension \( U = 200\,\text{V} \).
+                Calculez la valeur du champ électrique entre les plaques, ainsi que la force électrique qui s'exerce sur un électron
+                placé dans ce champ. Quel est le sens de cette force ?
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr6',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol6',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr6" class="content-box translation-box">
+                Mezi dvěma rovnoběžnými deskami vzdálenými \( d = 4{,}0\,\text{cm} \) je napětí \( U = 200\,\text{V} \).
+                Vypočtěte intenzitu elektrického pole mezi deskami a elektrickou sílu, která působí na elektron v tomto poli.
+                Jaký je směr této síly?
+            </div>
+            <div id="sol6" class="content-box solution-box">
+                \( E = \dfrac{U}{d} = \dfrac{200}{0{,}040} = 5{,}0\cdot10^{3}\,\text{V}\cdot\text{m}^{-1} \)<br>
+                \( F = eE = 1{,}6\cdot10^{-19}\cdot5{,}0\cdot10^{3} = 8{,}0\cdot10^{-16}\,\text{N} \)<br>
+                L'électron étant chargé négativement, la force est de sens <strong>opposé</strong> au champ : elle est dirigée
+                vers la plaque positive.
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="exercise-card">
+            <div class="exercise-header">7. Travail de la force électrique et tension</div>
+            <div class="exercise-body">
+                Entre deux plaques parallèles distantes de \( 6{,}0\,\text{cm} \) règne une tension de \( 300\,\text{V} \).
+                Une charge \( q = +2{,}0\,\text{nC} \) se déplace de \( 2{,}0\,\text{cm} \) dans le sens des lignes de champ.
+                Calculez le travail de la force électrique et la tension entre la position initiale et la position finale.
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr7',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol7',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr7" class="content-box translation-box">
+                Mezi dvěma rovnoběžnými deskami vzdálenými \( 6{,}0\,\text{cm} \) je napětí \( 300\,\text{V} \).
+                Náboj \( q = +2{,}0\,\text{nC} \) se přemístí o \( 2{,}0\,\text{cm} \) ve směru siločar.
+                Vypočtěte práci elektrické síly a napětí mezi počáteční a koncovou polohou.
+            </div>
+            <div id="sol7" class="content-box solution-box">
+                \( E = \dfrac{U}{d} = \dfrac{300}{0{,}060} = 5{,}0\cdot10^{3}\,\text{V}\cdot\text{m}^{-1} \)<br>
+                \( W = qEd' = 2{,}0\cdot10^{-9}\cdot5{,}0\cdot10^{3}\cdot0{,}020 = 2{,}0\cdot10^{-7}\,\text{J} \)<br>
+                \( U' = \dfrac{W}{q} = Ed' = 5{,}0\cdot10^{3}\cdot0{,}020 = 100\,\text{V} \).
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="exercise-card">
+            <div class="exercise-header">8. Électron accéléré par une tension</div>
+            <div class="exercise-body">
+                Un électron, initialement au repos, est accéléré sous une tension \( U = 500\,\text{V} \). Calculez l'énergie
+                cinétique acquise (en eV et en J) et la vitesse finale de l'électron.
+                (\( e = 1{,}602\cdot10^{-19}\,\text{C},\ m_e = 9{,}109\cdot10^{-31}\,\text{kg} \))
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr8',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol8',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr8" class="content-box translation-box">
+                Elektron, původně v klidu, je urychlen napětím \( U = 500\,\text{V} \). Vypočtěte získanou kinetickou energii
+                (v eV a v J) a konečnou rychlost elektronu.
+                (\( e = 1{,}602\cdot10^{-19}\,\text{C},\ m_e = 9{,}109\cdot10^{-31}\,\text{kg} \))
+            </div>
+            <div id="sol8" class="content-box solution-box">
+                \( E_c = eU = 500\,\text{eV} = 500\cdot1{,}602\cdot10^{-19} \approx 8{,}0\cdot10^{-17}\,\text{J} \)<br>
+                \( v = \sqrt{\dfrac{2eU}{m_e}} = \sqrt{\dfrac{2\cdot1{,}602\cdot10^{-19}\cdot500}{9{,}109\cdot10^{-31}}} \approx 1{,}3\cdot10^{7}\,\text{m}\cdot\text{s}^{-1} \).
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="exercise-card">
+            <div class="exercise-header">9. Condensateur plan — capacité et charge</div>
+            <div class="exercise-body">
+                Un condensateur plan à air possède des armatures d'aire \( S = 0{,}050\,\text{m}^2 \), distantes de
+                \( d = 2{,}0\,\text{mm} \). Calculez sa capacité et la charge de ses armatures sous une tension \( U = 100\,\text{V} \).
+                Comment varie la capacité si l'on double la distance entre les armatures ?
+                (\( \varepsilon_0 = 8{,}85\cdot10^{-12}\,\text{F}\cdot\text{m}^{-1} \))
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr9',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol9',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr9" class="content-box translation-box">
+                Vzduchový deskový kondenzátor má desky o obsahu \( S = 0{,}050\,\text{m}^2 \) ve vzdálenosti
+                \( d = 2{,}0\,\text{mm} \). Vypočtěte jeho kapacitu a náboj na deskách při napětí \( U = 100\,\text{V} \).
+                Jak se změní kapacita, zdvojnásobíme-li vzdálenost desek?
+                (\( \varepsilon_0 = 8{,}85\cdot10^{-12}\,\text{F}\cdot\text{m}^{-1} \))
+            </div>
+            <div id="sol9" class="content-box solution-box">
+                \( C = \varepsilon_0\dfrac{S}{d} = 8{,}85\cdot10^{-12}\cdot\dfrac{0{,}050}{2{,}0\cdot10^{-3}} \approx 2{,}2\cdot10^{-10}\,\text{F} = 0{,}22\,\text{nF} \)<br>
+                \( Q = CU = 2{,}2\cdot10^{-10}\cdot100 \approx 2{,}2\cdot10^{-8}\,\text{C} = 22\,\text{nC} \)<br>
+                Si \( d \) double, la capacité est divisée par deux : \( C' = C/2 \approx 0{,}11\,\text{nF} \) (\( C \sim 1/d \)).
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="exercise-card">
+            <div class="exercise-header">10. Question conceptuelle — une voiture pendant un orage</div>
+            <div class="exercise-body">
+                Pendant un orage, on conseille de rester à l'intérieur d'une voiture fermée plutôt que de se tenir debout dans un champ.
+                Expliquez pourquoi, à l'aide de la répartition des charges sur un conducteur et de la notion de cage de Faraday.
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr10',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol10',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr10" class="content-box translation-box">
+                Za bouřky se doporučuje zůstat uvnitř zavřeného auta, a ne stát na otevřeném poli. Vysvětlete proč — pomocí
+                rozložení náboje na vodiči a pojmu Faradayova klec.
+            </div>
+            <div id="sol10" class="content-box solution-box">
+                La carrosserie métallique est un <strong>conducteur</strong> qui forme une enveloppe fermée. À l'équilibre, les charges
+                se répartissent à la <strong>surface</strong> du conducteur et le <strong>champ électrique est nul à l'intérieur</strong>
+                — c'est une <strong>cage de Faraday</strong> (blindage électrostatique).<br>
+                Si la foudre frappe la voiture, le courant s'écoule par la carrosserie extérieure vers le sol, sans traverser
+                l'habitacle. Une personne debout dans un champ constitue au contraire un point élevé, et le courant pourrait
+                traverser son corps.
+            </div>
+        </div>
+
+        <footer>
+            © 2026 – Physique en Français – Exercices sur la Charge Électrique et le Champ Électrique
+        </footer>
+    </div>
+
+    <script>
+        function toggle(id, btn, openLabel, closeLabel) {
+            const el = document.getElementById(id);
+            const active = el.classList.toggle('active');
+            btn.textContent = active ? closeLabel : openLabel;
+        }
+    </script>
+
+</body>
+</html>

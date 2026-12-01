@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kvíz: Elektrický náboj a elektrické pole (CLIL)</title>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']] },
+            svg: { fontCache: 'local' },
+            options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; background: #f8fafc; color: #0f172a;
+               font-family: ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif; line-height: 1.5; }
+        mjx-container svg { display: inline !important; }
+        mjx-container { display: inline-block !important; }
+        mjx-container[display="true"] { display: block !important; margin: 1em auto !important; }
+
+        #app { max-width: 42rem; margin: 0 auto; padding: 32px 16px; }
+        .panel { background: white; border-radius: 1rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); }
+        .hidden { display: none !important; }
+        .hidden-el { display: none !important; }
+
+        /* start */
+        #start-screen { padding: 32px; text-align: center; border-top: 4px solid #1d4ed8; }
+        #start-screen h1 { font-size: 1.875rem; font-weight: 700; color: #1e40af; margin: 0 0 16px; line-height: 1.25; }
+        #start-screen p { color: #475569; margin: 0 0 32px; line-height: 1.7; }
+        .intro-note { font-size: .875rem; font-style: italic; color: #2563eb; }
+        .btn-start { background: #1d4ed8; color: white; font: inherit; font-weight: 700; font-size: 1.125rem; padding: 12px 40px;
+                     border: none; border-radius: 9999px; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1); transition: transform .15s, background .15s; }
+        .btn-start:hover { background: #1e40af; transform: scale(1.05); }
+
+        /* quiz */
+        #quiz-screen { padding: 24px; }
+        .quiz-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; }
+        #progress-text { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .1em; }
+        #type-tag { font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; background: #f1f5f9; padding: 2px 8px; border-radius: 4px; }
+        .head-right { text-align: right; }
+        #lang-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px; text-transform: uppercase; background: #f1f5f9; color: #334155; }
+        #score-text { font-weight: 700; color: #1d4ed8; font-size: .875rem; }
+        #question-container { margin-bottom: 32px; min-height: 300px; }
+        .q-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+        #question-title { font-size: 1.2rem; font-weight: 700; line-height: 1.4; color: #0f172a; margin: 0; }
+        #question-title.translated { color: #1d4ed8; }
+        #translate-btn { flex-shrink: 0; margin-left: 16px; background: #eff6ff; color: #1d4ed8; font: inherit; font-size: 10px; font-weight: 700;
+                         padding: 8px 12px; border-radius: .5rem; border: 1px solid #bfdbfe; text-transform: uppercase; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+        #translate-btn:hover { background: #dbeafe; }
+        #options-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .option-btn { width: 100%; text-align: left; padding: 16px; border: 2px solid #e2e8f0; border-radius: .75rem; background: white;
+                      font: inherit; font-weight: 500; color: #0f172a; cursor: pointer; transition: all 0.2s; }
+        .option-btn:hover:not(:disabled) { background: #f8fafc; border-color: #93c5fd; }
+        .option-btn:disabled { cursor: default; }
+        .correct { background-color: #10b981 !important; color: white !important; border-color: #059669 !important; }
+        .wrong { background-color: #ef4444 !important; color: white !important; border-color: #dc2626 !important; }
+        #feedback-area { margin-top: 24px; padding: 16px; border-radius: .75rem; border: 2px solid; }
+        #feedback-area.ok { background: #ecfdf5; border-color: #d1fae5; }
+        #feedback-area.ko { background: #fef2f2; border-color: #fee2e2; }
+        #feedback-status { font-weight: 700; margin: 0 0 4px; }
+        #feedback-status.ok { color: #059669; }
+        #feedback-status.ko { color: #dc2626; }
+        #feedback-explanation { font-size: .875rem; font-style: italic; opacity: .9; margin: 0; }
+        .quiz-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 24px; gap: 12px; }
+        #hint-btn { background: none; border: none; font: inherit; color: #d97706; font-size: .875rem; font-weight: 600; cursor: pointer; padding: 0; }
+        #hint-btn:hover { color: #b45309; }
+        #hint-box { font-size: .875rem; font-style: italic; color: #64748b; max-width: 65%; text-align: right; background: #f8fafc; padding: 8px; border-radius: 4px; }
+        #next-btn { background: #1d4ed8; color: white; font: inherit; font-weight: 700; padding: 8px 32px; border: none; border-radius: .5rem; cursor: pointer;
+                    box-shadow: 0 4px 6px -1px rgba(0,0,0,.1); margin-left: auto; }
+        #next-btn:hover { background: #1e40af; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* results */
+        #result-screen .panel { padding: 32px; border-top: 4px solid #1d4ed8; }
+        #result-screen h2 { font-size: 1.875rem; font-weight: 700; margin: 0 0 8px; color: #1e293b; text-align: center; }
+        .score-row { display: flex; justify-content: center; align-items: baseline; gap: 16px; margin: 24px 0; }
+        #final-score { font-size: 3.75rem; font-weight: 900; color: #1d4ed8; }
+        #final-grade { font-size: 1.5rem; font-weight: 700; color: #94a3b8; }
+        .analysis-title { font-weight: 700; color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin: 0 0 16px; }
+        #ai-analysis { display: grid; grid-template-columns: 1fr; gap: 12px; text-align: left; }
+        .an-item { display: flex; align-items: flex-start; gap: 16px; padding: 16px; background: #f8fafc; border-radius: .75rem; border: 1px solid #e2e8f0; }
+        .an-item .icon { font-size: 1.5rem; }
+        .an-item h4 { font-weight: 700; font-size: .875rem; color: #1e293b; margin: 0 0 2px; }
+        .an-item p { font-size: .75rem; color: #475569; line-height: 1.6; margin: 0; }
+        .btn-restart { width: 100%; margin-top: 32px; background: #1e293b; color: white; font: inherit; font-weight: 700; padding: 16px 40px; border: none;
+                       border-radius: .75rem; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1); }
+        .btn-restart:hover { background: #334155; }
+
+        @media (max-width: 480px) {
+            #quiz-screen, #start-screen, #result-screen .panel { padding: 20px; }
+            .q-row { flex-direction: column; gap: 12px; }
+            #translate-btn { margin-left: 0; }
+            #hint-box { max-width: 100%; text-align: left; }
+            .quiz-foot { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="start-screen" class="panel">
+            <h1>Fyzikální kvíz: Elektrický náboj a elektrické pole</h1>
+            <p>
+                Kombinace fyziky a francouzštiny (CLIL).<br>
+                <span class="intro-note">Test obsahuje 4 teoretické a 6 výpočetních úloh (náboj, Coulombův zákon, intenzita pole, práce a napětí, kapacita, kondenzátor).</span>
+            </p>
+            <button onclick="startQuiz()" class="btn-start">Spustit test</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="panel hidden">
+            <div class="quiz-head">
+                <div>
+                    <span id="progress-text">Otázka 1 / 10</span>
+                    <span id="type-tag"></span>
+                </div>
+                <div class="head-right">
+                    <span id="lang-tag"></span>
+                    <div id="score-text">Body: 0</div>
+                </div>
+            </div>
+
+            <div id="question-container">
+                <div class="q-row">
+                    <h2 id="question-title">Načítání...</h2>
+                    <button id="translate-btn" onclick="toggleTranslation()">🔄 Přeložit / Traduire</button>
+                </div>
+
+                <div id="options-grid"></div>
+
+                <div id="feedback-area" class="hidden">
+                    <p id="feedback-status"></p>
+                    <p id="feedback-explanation"></p>
+                </div>
+            </div>
+
+            <div class="quiz-foot">
+                <button id="hint-btn" onclick="showHint()">💡 Nápověda</button>
+                <div id="hint-box" class="hidden"></div>
+                <button id="next-btn" onclick="nextQuestion()" class="hidden">Další otázka</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden">
+            <div class="panel">
+                <h2>Tvé výsledky</h2>
+                <div class="score-row">
+                    <div id="final-score">0%</div>
+                    <div id="final-grade">Známka: -</div>
+                </div>
+                <h3 class="analysis-title">⭐ Analýza tvého výkonu</h3>
+                <div id="ai-analysis"></div>
+                <button onclick="restartQuiz()" class="btn-restart">Zkusit test znovu</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const TOTAL_QUESTIONS = 10;
+        const N_THEORY = 4;
+        const N_MATH = 6;
+        const E_CHARGE = 1.602e-19, M_E = 9.109e-31, EPS0 = 8.85e-12, K = 9.0e9;
+
+        // ======== POMOCNÉ FUNKCE ========
+        function randChoice(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+        const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+        // Číslo s desetinnou čárkou; malá/velká čísla ve tvaru a·10ⁿ. sig = počet platných číslic.
+        function fmt(x, sig = 2) {
+            if (!isFinite(x)) return 'NaN';
+            if (x === 0) return '0';
+            const ax = Math.abs(x);
+            if (ax >= 0.01 && ax < 1e5) {
+                let s;
+                s = x.toPrecision(sig);
+                if (s.includes('e')) s = String(Number(s));
+                s = s.replace('.', ',');
+                // mezera po tisících
+                const [ip, dp] = s.split(',');
+                const ipf = ip.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+                return (dp !== undefined ? ipf + ',' + dp : ipf).replace('-', '−');
+            }
+            let exp = Math.floor(Math.log10(ax));
+            let mant = x / Math.pow(10, exp);
+            let m = Number(mant.toPrecision(sig));
+            if (Math.abs(m) >= 10) { m = m / 10; exp += 1; }
+            const ms = m.toFixed(sig - 1).replace('.', ',');
+            const es = String(exp).split('').map(c => SUP[c]).join('');
+            return (ms + '·10' + es).replace(/^-/, '−');
+        }
+        function withUnit(x, unit, sig) { return fmt(x, sig) + ' ' + unit; }
+        // dosazení {{název}} — nekoliduje s LaTeXem ani jednotkami
+        function fill(str, vals) {
+            return str.replace(/\{\{(\w+)\}\}/g, (m, k) => (vals[k] !== undefined ? vals[k] : m));
+        }
+
+        // ======== TEORETICKÉ OTÁZKY ========
+        const theoryPool = [
+            { id: 't1', type: 'concept',
+              cs: { q: "Jaká je velikost elementárního náboje e?", a: "1,602·10⁻¹⁹ C", o: ["1,602·10⁻¹⁹ C", "1,602·10¹⁹ C", "9,109·10⁻³¹ C", "8,854·10⁻¹² C"], h: "Je to náboj protonu (a až na znaménko i elektronu).", e: "Elementární náboj je e = 1,602·10⁻¹⁹ C; náboj každého tělesa je jeho celistvým násobkem (Q = ne)." },
+              fr: { q: "Quelle est la valeur de la charge élémentaire e ?", a: "1,602·10⁻¹⁹ C", o: ["1,602·10⁻¹⁹ C", "1,602·10¹⁹ C", "9,109·10⁻³¹ C", "8,854·10⁻¹² C"], h: "C'est la charge du proton (et, au signe près, celle de l'électron).", e: "La charge élémentaire vaut e = 1,602·10⁻¹⁹ C ; la charge de tout corps en est un multiple entier (Q = ne)." } },
+            { id: 't2', type: 'concept',
+              cs: { q: "Jak se změní velikost elektrické síly mezi dvěma bodovými náboji, zvětšíme-li jejich vzdálenost dvakrát?", a: "Zmenší se čtyřikrát", o: ["Zmenší se čtyřikrát", "Zmenší se dvakrát", "Zvětší se dvakrát", "Nezmění se"], h: "Podle Coulombova zákona je síla nepřímo úměrná druhé mocnině vzdálenosti.", e: "Platí \\(F \\sim 1/r^2\\): při dvojnásobné vzdálenosti je síla \\(2^2 = 4\\)krát menší." },
+              fr: { q: "Comment varie la force électrique entre deux charges ponctuelles si l'on double la distance qui les sépare ?", a: "Elle est divisée par quatre", o: ["Elle est divisée par quatre", "Elle est divisée par deux", "Elle est multipliée par deux", "Elle ne change pas"], h: "D'après la loi de Coulomb, la force est inversement proportionnelle au carré de la distance.", e: "On a \\(F \\sim 1/r^2\\) : pour une distance double, la force est \\(2^2 = 4\\) fois plus faible." } },
+            { id: 't3', type: 'concept',
+              cs: { q: "Jaká je jednotka intenzity elektrického pole?", a: "N·C⁻¹ (= V·m⁻¹)", o: ["N·C⁻¹ (= V·m⁻¹)", "N·C (= V·m)", "J·C⁻¹ (= V)", "C·V⁻¹ (= F)"], h: "Intenzita je síla dělená nábojem.", e: "Z definice \\(E = F_e/q\\) plyne jednotka N·C⁻¹; ze vztahu \\(E = U/d\\) ekvivalentně V·m⁻¹." },
+              fr: { q: "Quelle est l'unité du champ électrique ?", a: "N·C⁻¹ (= V·m⁻¹)", o: ["N·C⁻¹ (= V·m⁻¹)", "N·C (= V·m)", "J·C⁻¹ (= V)", "C·V⁻¹ (= F)"], h: "Le champ est une force divisée par une charge.", e: "La définition \\(E = F_e/q\\) donne l'unité N·C⁻¹ ; la relation \\(E = U/d\\) donne de façon équivalente V·m⁻¹." } },
+            { id: 't4', type: 'concept',
+              cs: { q: "Jaký směr má elektrická síla působící na elektron v elektrickém poli?", a: "Opačný než intenzita pole", o: ["Opačný než intenzita pole", "Stejný jako intenzita pole", "Kolmý k intenzitě pole", "Na elektron pole silou nepůsobí"], h: "Směr intenzity je definován podle síly na kladný náboj.", e: "Platí \\(\\vec F_e = q\\vec E\\); elektron má záporný náboj, proto síla míří proti směru intenzity." },
+              fr: { q: "Quel est le sens de la force électrique exercée sur un électron dans un champ électrique ?", a: "Opposé au champ électrique", o: ["Opposé au champ électrique", "Le même que le champ électrique", "Perpendiculaire au champ électrique", "Le champ n'exerce aucune force sur l'électron"], h: "Le sens du champ est défini par la force exercée sur une charge positive.", e: "On a \\(\\vec F_e = q\\vec E\\) ; l'électron étant chargé négativement, la force est de sens opposé au champ." } },
+            { id: 't5', type: 'concept',
+              cs: { q: "Jakou práci vykonají síly elektrostatického pole, přemístí-li se náboj po uzavřené dráze zpět do výchozího bodu?", a: "Nulovou", o: ["Nulovou", "Vždy kladnou", "Závisí na tvaru dráhy", "Rovnou qEd"], h: "Práce sil elektrostatického pole nezávisí na trajektorii, jen na počáteční a koncové poloze.", e: "Elektrostatické pole je konzervativní: počáteční a koncový bod splývají, a proto je celková práce nulová." },
+              fr: { q: "Quel travail effectue la force électrostatique lorsqu'une charge parcourt un trajet fermé et revient à son point de départ ?", a: "Un travail nul", o: ["Un travail nul", "Toujours un travail positif", "Il dépend de la forme du trajet", "Un travail égal à qEd"], h: "Le travail de la force électrostatique ne dépend pas du chemin suivi, seulement des positions initiale et finale.", e: "Le champ électrostatique est conservatif : les points de départ et d'arrivée sont confondus, le travail total est donc nul." } },
+            { id: 't6', type: 'concept',
+              cs: { q: "Kde je rozmístěn náboj na izolovaném vodiči a jaká je intenzita pole uvnitř vodiče?", a: "Na povrchu; uvnitř je E = 0", o: ["Na povrchu; uvnitř je E = 0", "Rovnoměrně v celém objemu; uvnitř je E = 0", "Ve středu vodiče; uvnitř je E maximální", "Na povrchu; uvnitř je E maximální"], h: "Volné náboje se odpuzují a vzdálí se od sebe co nejvíce.", e: "Náboj se rozmístí na povrchu vodiče a uvnitř vodiče je intenzita nulová — na tom je založena Faradayova klec." },
+              fr: { q: "Où se répartit la charge d'un conducteur isolé et quelle est la valeur du champ à l'intérieur ?", a: "À la surface ; à l'intérieur E = 0", o: ["À la surface ; à l'intérieur E = 0", "Uniformément dans tout le volume ; à l'intérieur E = 0", "Au centre du conducteur ; à l'intérieur E est maximal", "À la surface ; à l'intérieur E est maximal"], h: "Les charges libres se repoussent et s'éloignent le plus possible les unes des autres.", e: "La charge se répartit à la surface du conducteur et le champ est nul à l'intérieur — c'est le principe de la cage de Faraday." } },
+            { id: 't7', type: 'concept',
+              cs: { q: "Jak jsou ekvipotenciální plochy orientovány vzhledem k siločarám?", a: "Jsou k nim kolmé", o: ["Jsou k nim kolmé", "Jsou s nimi rovnoběžné", "Svírají s nimi úhel 45°", "Splývají se siločarami"], h: "Při pohybu po ekvipotenciální ploše síly pole nekonají práci.", e: "Ekvipotenciální plochy jsou vždy kolmé k siločarám — posunutí po nich je kolmé k síle, a práce je proto nulová." },
+              fr: { q: "Comment les surfaces équipotentielles sont-elles orientées par rapport aux lignes de champ ?", a: "Elles leur sont perpendiculaires", o: ["Elles leur sont perpendiculaires", "Elles leur sont parallèles", "Elles forment avec elles un angle de 45°", "Elles sont confondues avec les lignes de champ"], h: "La force électrique ne travaille pas lors d'un déplacement sur une surface équipotentielle.", e: "Les surfaces équipotentielles sont toujours perpendiculaires aux lignes de champ — un déplacement sur elles est perpendiculaire à la force, le travail est donc nul." } },
+            { id: 't8', type: 'concept',
+              cs: { q: "Jaký vztah platí pro kapacitu deskového kondenzátoru?", a: "\\(C = \\varepsilon_0\\varepsilon_r\\dfrac{S}{d}\\)", o: ["\\(C = \\varepsilon_0\\varepsilon_r\\dfrac{S}{d}\\)", "\\(C = \\varepsilon_0\\varepsilon_r\\dfrac{d}{S}\\)", "\\(C = \\dfrac{S}{\\varepsilon_0\\varepsilon_r d}\\)", "\\(C = 4\\pi\\varepsilon_0\\varepsilon_r R\\)"], h: "Kapacita roste s obsahem desek a klesá s jejich vzdáleností.", e: "Pro deskový kondenzátor platí \\(C = \\varepsilon_0\\varepsilon_r S/d\\); vztah \\(4\\pi\\varepsilon_0\\varepsilon_r R\\) platí pro osamocenou kouli." },
+              fr: { q: "Quelle relation donne la capacité d'un condensateur plan ?", a: "\\(C = \\varepsilon_0\\varepsilon_r\\dfrac{S}{d}\\)", o: ["\\(C = \\varepsilon_0\\varepsilon_r\\dfrac{S}{d}\\)", "\\(C = \\varepsilon_0\\varepsilon_r\\dfrac{d}{S}\\)", "\\(C = \\dfrac{S}{\\varepsilon_0\\varepsilon_r d}\\)", "\\(C = 4\\pi\\varepsilon_0\\varepsilon_r R\\)"], h: "La capacité augmente avec l'aire des armatures et diminue avec leur distance.", e: "Pour un condensateur plan, \\(C = \\varepsilon_0\\varepsilon_r S/d\\) ; la relation \\(4\\pi\\varepsilon_0\\varepsilon_r R\\) concerne une sphère isolée." } },
+            { id: 't9', type: 'concept',
+              cs: { q: "Co říká zákon zachování elektrického náboje?", a: "V izolované soustavě je celkový náboj stálý", o: ["V izolované soustavě je celkový náboj stálý", "Při tření náboj vzniká", "Celkový náboj každého tělesa je vždy nulový", "Náboj se zachovává jen ve vodičích"], h: "Náboj se může jen přemísťovat z tělesa na těleso.", e: "Náboj nevzniká ani nezaniká: v izolované soustavě je součet všech nábojů stálý (\\(Q_1 + Q_2 + \\dots = \\text{konst.}\\))." },
+              fr: { q: "Que dit la loi de conservation de la charge électrique ?", a: "Dans un système isolé, la charge totale est constante", o: ["Dans un système isolé, la charge totale est constante", "Le frottement crée de la charge", "La charge totale de tout corps est toujours nulle", "La charge ne se conserve que dans les conducteurs"], h: "La charge ne peut que passer d'un corps à un autre.", e: "La charge n'est ni créée ni détruite : dans un système isolé, la somme de toutes les charges est constante (\\(Q_1 + Q_2 + \\dots = \\text{cste}\\))." } },
+            { id: 't10', type: 'concept',
+              cs: { q: "Jak se změní kapacita kondenzátoru, vyplníme-li prostor mezi deskami dielektrikem s relativní permitivitou ε<sub>r</sub>?", a: "Zvětší se ε<sub>r</sub>krát", o: ["Zvětší se ε<sub>r</sub>krát", "Zmenší se ε<sub>r</sub>krát", "Nezmění se", "Zvětší se ε<sub>r</sub>²krát"], h: "Dielektrikum se polarizuje a zeslabí pole mezi deskami.", e: "Polarizované dielektrikum zeslabí pole, takže při stejném napětí kondenzátor pojme ε<sub>r</sub>krát větší náboj: \\(C = \\varepsilon_r C_0\\)." },
+              fr: { q: "Comment varie la capacité d'un condensateur si l'on remplit l'espace entre les armatures d'un diélectrique de permittivité relative ε<sub>r</sub> ?", a: "Elle est multipliée par ε<sub>r</sub>", o: ["Elle est multipliée par ε<sub>r</sub>", "Elle est divisée par ε<sub>r</sub>", "Elle ne change pas", "Elle est multipliée par ε<sub>r</sub>²"], h: "Le diélectrique se polarise et affaiblit le champ entre les armatures.", e: "Le diélectrique polarisé affaiblit le champ, donc sous la même tension le condensateur emmagasine une charge ε<sub>r</sub> fois plus grande : \\(C = \\varepsilon_r C_0\\)." } }
+        ];
+
+        // ======== VÝPOČETNÍ ÚLOHY ========
+        // Parametry se dosazují jako {{název}} (ne {název}), aby nekolidovaly s LaTeXem ani s jednotkami.
+        // solve() vrací: correct (číslo), unit, sig, distractors (pole chybných čísel = typické chyby žáků), vals (formátované hodnoty pro text)
+        const mathPool = [
+            { id: 'm1', type: 'math',
+                cs: { q: "Původně neutrální těleso získá n = {{n}} elektronů. Jaký je jeho náboj Q?", h: "\\(Q = -n\\,e\\), kde \\(e = 1{,}602\\cdot10^{-19}\\) C.", e: "Těleso má přebytek elektronů, je tedy nabité záporně: Q = −n·e = −{{n}} · 1,602·10⁻¹⁹ C = {{res}}." },
+                fr: { q: "Un corps initialement neutre gagne n = {{n}} électrons. Quelle est sa charge Q ?", h: "\\(Q = -n\\,e\\), avec \\(e = 1{,}602\\cdot10^{-19}\\) C.", e: "Le corps a un excès d'électrons, il est donc chargé négativement : Q = −n·e = −{{n}} · 1,602·10⁻¹⁹ C = {{res}}." },
+                params: () => ({ n: randChoice([1.5, 2, 2.5, 3, 4, 5, 6]) * 1e10 }),
+                solve: (p) => { const Q = -p.n * E_CHARGE * 1e9; return { correct: Q, unit: 'nC', sig: 2, distractors: [-Q, Q * 10, Q / 10], vals: { n: fmt(p.n, 2) } }; } },
+            { id: 'm2', type: 'math',
+                cs: { q: "Dva bodové náboje Q₁ = {{Q1}} μC a Q₂ = {{Q2}} μC jsou ve vzduchu ve vzdálenosti r = {{r}} cm. Jak velkou silou na sebe působí?", h: "\\(F = k\\dfrac{|Q_1Q_2|}{r^2}\\), \\(k \\approx 9{,}0\\cdot10^{9}\\) N·m²·C⁻². Převeďte μC na C a cm na m.", e: "F = k·Q₁Q₂/r² = 9,0·10⁹ · {{Q1}}·10⁻⁶ · {{Q2}}·10⁻⁶ / ({{rm}})² ≈ {{res}}." },
+                fr: { q: "Deux charges ponctuelles Q₁ = {{Q1}} μC et Q₂ = {{Q2}} μC sont placées dans l'air à la distance r = {{r}} cm. Quelle est la valeur de la force qu'elles exercent l'une sur l'autre ?", h: "\\(F = k\\dfrac{|Q_1Q_2|}{r^2}\\), \\(k \\approx 9{,}0\\cdot10^{9}\\) N·m²·C⁻². Convertissez les μC en C et les cm en m.", e: "F = k·Q₁Q₂/r² = 9,0·10⁹ · {{Q1}}·10⁻⁶ · {{Q2}}·10⁻⁶ / ({{rm}})² ≈ {{res}}." },
+                params: () => ({ Q1: randChoice([1, 2, 3, 4, 5]), Q2: randChoice([1, 2, 3, 4, 6]), r: randChoice([10, 20, 30, 50, 60]) }),
+                solve: (p) => { const rm = p.r / 100; const F = K * p.Q1 * 1e-6 * p.Q2 * 1e-6 / (rm * rm);
+                                return { correct: F, unit: 'N', sig: 2, distractors: [F * rm, F * 2, F / 4], vals: { Q1: p.Q1, Q2: p.Q2, r: p.r, rm: fmt(rm, 2) } }; } },
+            { id: 'm3', type: 'math',
+                cs: { q: "Jak velká je intenzita elektrického pole bodového náboje Q = {{Q}} nC ve vzdálenosti r = {{r}} cm ve vzduchu?", h: "\\(E = k\\dfrac{|Q|}{r^2}\\). Nezapomeňte převést nC na C a cm na m.", e: "E = k·Q/r² = 9,0·10⁹ · {{Q}}·10⁻⁹ / ({{rm}})² ≈ {{res}}." },
+                fr: { q: "Quelle est la valeur du champ électrique créé par une charge ponctuelle Q = {{Q}} nC à la distance r = {{r}} cm, dans l'air ?", h: "\\(E = k\\dfrac{|Q|}{r^2}\\). N'oubliez pas de convertir les nC en C et les cm en m.", e: "E = k·Q/r² = 9,0·10⁹ · {{Q}}·10⁻⁹ / ({{rm}})² ≈ {{res}}." },
+                params: () => ({ Q: randChoice([2, 4, 5, 8, 10, 20]), r: randChoice([10, 20, 30, 50]) }),
+                solve: (p) => { const rm = p.r / 100; const E = K * p.Q * 1e-9 / (rm * rm);
+                                return { correct: E, unit: 'N·C⁻¹', sig: 2, distractors: [E * rm, E * 2, E / 2], vals: { Q: p.Q, r: p.r, rm: fmt(rm, 2) } }; } },
+            { id: 'm4', type: 'math',
+                cs: { q: "Mezi dvěma rovnoběžnými deskami vzdálenými d = {{d}} mm je napětí U = {{U}} V. Jak velká je intenzita homogenního pole mezi deskami?", h: "V homogenním poli platí \\(E = \\dfrac{U}{d}\\); d dosaďte v metrech.", e: "E = U/d = {{U}} V / {{dm}} m = {{res}}." },
+                fr: { q: "Deux plaques parallèles distantes de d = {{d}} mm sont soumises à une tension U = {{U}} V. Quelle est la valeur du champ uniforme entre les plaques ?", h: "Dans un champ uniforme, \\(E = \\dfrac{U}{d}\\) ; exprimez d en mètres.", e: "E = U/d = {{U}} V / {{dm}} m = {{res}}." },
+                params: () => ({ U: randChoice([100, 200, 300, 400, 600]), d: randChoice([2, 4, 5, 10]) }),
+                solve: (p) => { const dm = p.d / 1000; const E = p.U / dm;
+                                return { correct: E, unit: 'V·m⁻¹', sig: 2, distractors: [p.U * dm, E / 1000, E / 2], vals: { U: p.U, d: p.d, dm: fmt(dm, 1) } }; } },
+            { id: 'm5', type: 'math',
+                cs: { q: "Náboj q = {{q}} μC se v homogenním poli o intenzitě E = {{E}} kV·m⁻¹ přemístí o d = {{d}} cm ve směru siločar. Jakou práci vykonají síly pole?", h: "\\(W = qEd\\); převeďte μC na C, kV·m⁻¹ na V·m⁻¹ a cm na m.", e: "W = qEd = {{q}}·10⁻⁶ C · {{E}}·10³ V·m⁻¹ · {{dm}} m = {{res}}." },
+                fr: { q: "Une charge q = {{q}} μC se déplace de d = {{d}} cm dans le sens des lignes d'un champ uniforme E = {{E}} kV·m⁻¹. Quel est le travail de la force électrique ?", h: "\\(W = qEd\\) ; convertissez les μC en C, les kV·m⁻¹ en V·m⁻¹ et les cm en m.", e: "W = qEd = {{q}}·10⁻⁶ C · {{E}}·10³ V·m⁻¹ · {{dm}} m = {{res}}." },
+                params: () => ({ q: randChoice([1, 2, 4, 5]), E: randChoice([2, 5, 10]), d: randChoice([2, 4, 5, 10]) }),
+                solve: (p) => { const dm = p.d / 100; const W = p.q * 1e-6 * p.E * 1e3 * dm;
+                                return { correct: W, unit: 'J', sig: 2, distractors: [W * 100, W / 1000, W * 2], vals: { q: p.q, E: p.E, d: p.d, dm: fmt(dm, 2) } }; } },
+            { id: 'm6', type: 'math',
+                cs: { q: "Elektron, původně v klidu, je urychlen napětím U = {{U}} V. Jakou získá rychlost? (m<sub>e</sub> = 9,109·10⁻³¹ kg)", h: "Práce sil pole se přemění na kinetickou energii: \\(\\tfrac12 m_e v^2 = eU\\).", e: "v = √(2eU/mₑ) = √(2 · 1,602·10⁻¹⁹ · {{U}} / 9,109·10⁻³¹) ≈ {{res}}." },
+                fr: { q: "Un électron, initialement au repos, est accéléré sous une tension U = {{U}} V. Quelle vitesse atteint-il ? (m<sub>e</sub> = 9,109·10⁻³¹ kg)", h: "Le travail de la force électrique se transforme en énergie cinétique : \\(\\tfrac12 m_e v^2 = eU\\).", e: "v = √(2eU/mₑ) = √(2 · 1,602·10⁻¹⁹ · {{U}} / 9,109·10⁻³¹) ≈ {{res}}." },
+                params: () => ({ U: randChoice([100, 200, 400, 500, 800, 1000]) }),
+                solve: (p) => { const v = Math.sqrt(2 * E_CHARGE * p.U / M_E);
+                                return { correct: v, unit: 'm·s⁻¹', sig: 2, distractors: [v / Math.SQRT2, v * Math.SQRT2, v * 10], vals: { U: p.U } }; } },
+            { id: 'm7', type: 'math',
+                cs: { q: "Jaká je kapacita osamocené kovové koule o poloměru R = {{R}} cm ve vzduchu?", h: "\\(C = 4\\pi\\varepsilon_0 R\\), \\(\\varepsilon_0 = 8{,}85\\cdot10^{-12}\\) F·m⁻¹; R dosaďte v metrech.", e: "C = 4π·ε₀·R = 4π · 8,85·10⁻¹² · {{Rm}} ≈ {{res}}." },
+                fr: { q: "Quelle est la capacité d'une sphère métallique isolée de rayon R = {{R}} cm, dans l'air ?", h: "\\(C = 4\\pi\\varepsilon_0 R\\), \\(\\varepsilon_0 = 8{,}85\\cdot10^{-12}\\) F·m⁻¹ ; exprimez R en mètres.", e: "C = 4π·ε₀·R = 4π · 8,85·10⁻¹² · {{Rm}} ≈ {{res}}." },
+                params: () => ({ R: randChoice([5, 10, 20, 50]) }),
+                solve: (p) => { const Rm = p.R / 100; const C = 4 * Math.PI * EPS0 * Rm * 1e12;
+                                return { correct: C, unit: 'pF', sig: 2, distractors: [C * 100, C / (4 * Math.PI), C * 2], vals: { R: p.R, Rm: fmt(Rm, 2) } }; } },
+            { id: 'm8', type: 'math',
+                cs: { q: "Deskový kondenzátor má desky o obsahu S = {{S}} cm² ve vzdálenosti d = {{d}} mm; mezi deskami je dielektrikum s ε<sub>r</sub> = {{er}}. Jaká je jeho kapacita?", h: "\\(C = \\varepsilon_0\\varepsilon_r\\dfrac{S}{d}\\); převeďte cm² na m² (1 cm² = 10⁻⁴ m²) a mm na m.", e: "C = ε₀·εᵣ·S/d = 8,85·10⁻¹² · {{er}} · {{Sm}} m² / {{dm}} m ≈ {{res}}." },
+                fr: { q: "Un condensateur plan possède des armatures d'aire S = {{S}} cm² distantes de d = {{d}} mm ; l'espace entre elles est rempli d'un diélectrique de permittivité relative ε<sub>r</sub> = {{er}}. Quelle est sa capacité ?", h: "\\(C = \\varepsilon_0\\varepsilon_r\\dfrac{S}{d}\\) ; convertissez les cm² en m² (1 cm² = 10⁻⁴ m²) et les mm en m.", e: "C = ε₀·εᵣ·S/d = 8,85·10⁻¹² · {{er}} · {{Sm}} m² / {{dm}} m ≈ {{res}}." },
+                params: () => ({ S: randChoice([100, 200, 250, 500]), d: randChoice([0.5, 1, 2]), er: randChoice([2, 4, 5]) }),
+                solve: (p) => { const Sm = p.S * 1e-4, dm = p.d * 1e-3; const C = EPS0 * p.er * Sm / dm * 1e12;
+                                return { correct: C, unit: 'pF', sig: 2, distractors: [C / p.er, C * 100, C / 100], vals: { S: p.S, d: fmt(p.d, 1), er: p.er, Sm: fmt(Sm, 2), dm: fmt(dm, 1) } }; } }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let sessionQuestions = [];
+        let userAnswers = [];
+        let translationUsedCount = 0;
+        let hintUsedCount = 0;
+        let isTranslated = false;
+        let answered = false;
+
+        function startQuiz() {
+            sessionQuestions = generateBalancedQuiz();
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            translationUsedCount = 0;
+            hintUsedCount = 0;
+            document.getElementById('score-text').textContent = 'Body: 0';
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        function generateBalancedQuiz() {
+            const sTheory = shuffleArray([...theoryPool]);
+            const sMath = shuffleArray([...mathPool]);
+            const selected = [];
+            for (let i = 0; i < N_THEORY; i++) selected.push(prepareQuestion(sTheory[i % sTheory.length], i % 2 === 0 ? 'fr' : 'cs'));
+            for (let i = 0; i < N_MATH; i++) selected.push(prepareQuestion(sMath[i % sMath.length], i % 2 === 0 ? 'cs' : 'fr'));
+            return shuffleArray(selected);
+        }
+
+        // vytvoří 4 různé možnosti: správnou + 3 typické chyby (s pojistkou proti shodě po zaokrouhlení)
+        function buildOptions(sol) {
+            const correctStr = withUnit(sol.correct, sol.unit, sol.sig);
+            const opts = [correctStr];
+            const candidates = sol.distractors.concat([sol.correct * 3, sol.correct / 3, sol.correct * 5, sol.correct / 5, sol.correct * 10]);
+            for (const c of candidates) {
+                if (opts.length >= 4) break;
+                if (!isFinite(c) || c === 0) continue;
+                const s = withUnit(c, sol.unit, sol.sig);
+                if (!opts.includes(s)) opts.push(s);
+            }
+            return { correctStr, opts };
+        }
+
+        function prepareQuestion(template, lang) {
+            const other = lang === 'fr' ? 'cs' : 'fr';
+            const q = JSON.parse(JSON.stringify(template[lang]));
+            const tr = JSON.parse(JSON.stringify(template[other]));
+
+            if (template.type === 'math') {
+                const p = template.params();
+                const sol = template.solve(p);
+                const { correctStr, opts } = buildOptions(sol);
+                const vals = Object.assign({}, sol.vals, { res: correctStr });
+                [q, tr].forEach(obj => {
+                    obj.q = fill(obj.q, vals);
+                    obj.e = fill(obj.e, vals);
+                    obj.h = fill(obj.h, vals);
+                    obj.a = correctStr;
+                    obj.o = opts.slice();
+                });
+            }
+            // stejná permutace možností v obou jazycích (index i odpovídá téže odpovědi)
+            const perm = shuffleArray(q.o.map((_, i) => i));
+            q.o = perm.map(i => q.o[i]);
+            tr.o = perm.map(i => tr.o[i]);
+            return { ...q, type: template.type, lang: lang, translation: tr, id: template.id };
+        }
+
+        function showQuestion() {
+            const q = sessionQuestions[currentQuestionIndex];
+            isTranslated = false;
+            answered = false;
+            document.getElementById('translate-btn').classList.toggle('hidden-el', q.lang !== 'fr');
+            document.getElementById('lang-tag').textContent = q.lang === 'cs' ? '🇨🇿 CZ' : '🇫🇷 FR';
+            document.getElementById('type-tag').textContent = q.type === 'math' ? 'Výpočet' : 'Teorie';
+            document.getElementById('progress-text').textContent = `Otázka ${currentQuestionIndex + 1} / ${TOTAL_QUESTIONS}`;
+            document.getElementById('hint-box').classList.add('hidden');
+            document.getElementById('hint-btn').classList.remove('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('feedback-area').classList.add('hidden');
+            renderContent();
+        }
+
+        function typesetMath(el) {
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise(el ? [el] : undefined).catch(err => console.warn('MathJax typeset failed:', err));
+            }
+        }
+
+        function renderContent() {
+            const q = sessionQuestions[currentQuestionIndex];
+            const data = isTranslated ? q.translation : q;
+
+            const title = document.getElementById('question-title');
+            title.innerHTML = data.q;
+            title.classList.toggle('translated', isTranslated);
+
+            if (!answered) {
+                const grid = document.getElementById('options-grid');
+                grid.innerHTML = '';
+                data.o.forEach((opt) => {
+                    const btn = document.createElement('button');
+                    btn.className = "option-btn fade-in";
+                    btn.innerHTML = opt;
+                    btn.dataset.value = opt;
+                    btn.onclick = () => checkAnswer(btn);
+                    grid.appendChild(btn);
+                });
+            } else {
+                // po odpovědi jen přeložit texty, zachovat barvy
+                document.querySelectorAll('.option-btn').forEach((btn, i) => { btn.innerHTML = data.o[i]; });
+                document.getElementById('feedback-explanation').innerHTML = data.e;
+            }
+
+            const hb = document.getElementById('hint-box');
+            if (!hb.classList.contains('hidden')) hb.innerHTML = data.h;
+
+            typesetMath(document.getElementById('question-container'));
+            typesetMath(hb);
+        }
+
+        function toggleTranslation() {
+            if (!isTranslated) translationUsedCount++;
+            isTranslated = !isTranslated;
+            renderContent();
+        }
+
+        function showHint() {
+            hintUsedCount++;
+            const q = sessionQuestions[currentQuestionIndex];
+            const data = isTranslated ? q.translation : q;
+            const hb = document.getElementById('hint-box');
+            hb.innerHTML = data.h;
+            hb.classList.remove('hidden');
+            document.getElementById('hint-btn').classList.add('hidden');
+            typesetMath(hb);
+        }
+
+        function checkAnswer(btn) {
+            if (answered) return;
+            answered = true;
+            const q = sessionQuestions[currentQuestionIndex];
+            const data = isTranslated ? q.translation : q;
+            const allBtns = [...document.querySelectorAll('.option-btn')];
+            allBtns.forEach(b => b.disabled = true);
+            const correctIdx = data.o.indexOf(data.a);
+
+            const isCorrect = (allBtns.indexOf(btn) === correctIdx);
+            if (isCorrect) { btn.classList.add('correct'); score++; }
+            else {
+                btn.classList.add('wrong');
+                allBtns[correctIdx].classList.add('correct');
+            }
+
+            const st = document.getElementById('feedback-status');
+            st.textContent = isCorrect ? "Správně!" : "Chyba";
+            st.className = isCorrect ? "ok" : "ko";
+            document.getElementById('feedback-explanation').innerHTML = data.e;
+
+            const fa = document.getElementById('feedback-area');
+            fa.className = `fade-in ${isCorrect ? 'ok' : 'ko'}`;
+            typesetMath(fa);
+
+            userAnswers.push({ type: q.type, correct: isCorrect, id: q.id });
+            document.getElementById('score-text').textContent = `Body: ${score}`;
+            document.getElementById('next-btn').classList.remove('hidden');
+            document.getElementById('next-btn').textContent = currentQuestionIndex + 1 < TOTAL_QUESTIONS ? 'Další otázka' : 'Výsledky';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < TOTAL_QUESTIONS) showQuestion(); else finishQuiz();
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            const p = Math.round((score / TOTAL_QUESTIONS) * 100);
+            document.getElementById('final-score').textContent = `${p}%`;
+            document.getElementById('final-grade').textContent = `Známka: ${p >= 85 ? "1" : p >= 70 ? "2" : p >= 50 ? "3" : p >= 30 ? "4" : "5"}`;
+            generateOwnAnalysis(p);
+        }
+
+        // ======== VLASTNÍ ANALÝZA BEZ API ========
+        const TOPIC_NAMES = {
+            m1: "náboj a elementární náboj", m2: "Coulombův zákon", m3: "intenzita pole bodového náboje", m4: "homogenní pole (E = U/d)",
+            m5: "práce sil pole (W = qEd)", m6: "urychlení elektronu (eU = ½mv²)", m7: "kapacita koule", m8: "deskový kondenzátor"
+        };
+
+        function generateOwnAnalysis(percent) {
+            const stats = userAnswers.reduce((acc, curr) => {
+                acc[curr.type].total++;
+                if (curr.correct) acc[curr.type].correct++;
+                return acc;
+            }, { concept: { total: 0, correct: 0 }, math: { total: 0, correct: 0 } });
+
+            const theoryCorrect = stats.concept.correct, theoryTotal = stats.concept.total;
+            const mathCorrect = stats.math.correct, mathTotal = stats.math.total;
+            const theoryPercent = theoryTotal > 0 ? Math.round((theoryCorrect / theoryTotal) * 100) : 0;
+            const mathPercent = mathTotal > 0 ? Math.round((mathCorrect / mathTotal) * 100) : 0;
+            const wrongTopics = userAnswers.filter(a => !a.correct && TOPIC_NAMES[a.id]).map(a => TOPIC_NAMES[a.id]);
+
+            let overallMsg, overallIcon;
+            if (percent >= 85) { overallMsg = "Výborně! Elektrostatika i francouzština ti jdou skvěle."; overallIcon = "🏆"; }
+            else if (percent >= 70) { overallMsg = "Dobrá práce! Máš solidní znalosti, ale ještě je co zlepšovat."; overallIcon = "💪"; }
+            else if (percent >= 50) { overallMsg = "Základní přehled máš, ale doporučuji si zopakovat Coulombův zákon, intenzitu pole a kapacitu."; overallIcon = "📚"; }
+            else { overallMsg = "Je potřeba více trénovat – zaměř se na náboj, intenzitu pole, napětí a kondenzátor."; overallIcon = "🔍"; }
+
+            let strengths = [], weaknesses = [];
+            if (theoryPercent >= 70) strengths.push("Teorii zvládáš dobře – rozumíš pojmům jako elementární náboj, siločáry, ekvipotenciální plochy či kapacita.");
+            else weaknesses.push("Teorie ti dělá potíže – zopakuj si zákon zachování náboje, směr intenzity a síly, náboj na vodiči a kondenzátor s dielektrikem.");
+            if (mathPercent >= 70) strengths.push("Výpočty s Coulombovým zákonem, intenzitou, napětím i kapacitou ti jdou velmi dobře!");
+            else weaknesses.push("Ve výpočtech chybuješ – procvič si vzorce F = kQ₁Q₂/r², E = kQ/r², E = U/d, W = qEd a C = ε₀εᵣS/d a hlídej převody jednotek (μC, nC, cm, mm, cm²).");
+            if (wrongTopics.length) weaknesses.push("Chyby ve výpočtech: " + [...new Set(wrongTopics)].join(", ") + ".");
+            if (theoryPercent < 70 && mathPercent < 70) weaknesses.push("Celkově je potřeba zopakovat základní vztahy z této kapitoly.");
+
+            let recommendations = [];
+            if (weaknesses.length > 0) recommendations.push("Zaměř se na opakování elektrostatiky – projdi si příručku a vzorové příklady.");
+            else recommendations.push("Můžeš se posunout dál – zkus si prostudovat navazující kapitolu o elektrickém proudu.");
+            if (percent < 50) recommendations.push("Doporučuji použít flashcards a sekci Úlohy k procvičení vzorců elektrostatiky.");
+
+            let frenchMsg, frenchIcon;
+            if (translationUsedCount <= 1) { frenchMsg = "Skvěle rozumíš francouzským zadáním – překlad jsi použil/a jen výjimečně."; frenchIcon = "🇫🇷"; }
+            else if (translationUsedCount <= 3) { frenchMsg = "Francouzština ti dělá mírné potíže – zkus si zvykat na odborné termíny ve francouzštině (charge, champ électrique, tension, condensateur)."; frenchIcon = "📖"; }
+            else { frenchMsg = "Hodně jsi spoléhal/a na překlad. Zkus si nejprve přečíst francouzské zadání a teprve pak přeložit."; frenchIcon = "🔁"; }
+
+            const analysisItems = [
+                { icon: overallIcon, title: "Celkové hodnocení", desc: overallMsg },
+                { icon: "📊", title: "Teorie vs. výpočty", desc: `Teorie: ${theoryCorrect}/${theoryTotal} (${theoryPercent}%) – Výpočty: ${mathCorrect}/${mathTotal} (${mathPercent}%)` },
+                { icon: "🎯", title: "Silné stránky", desc: strengths.length ? strengths.join(" ") : "Zatím nejsou zřetelné – zaměř se na systematické procvičování." },
+                { icon: "⚠️", title: "Slabé stránky", desc: weaknesses.length ? weaknesses.join(" ") : "Žádné výrazné slabiny – skvělá práce!" },
+                { icon: "💡", title: "Doporučení", desc: recommendations.join(" ") },
+                { icon: frenchIcon, title: "Práce s francouzštinou", desc: `${frenchMsg} (překlad použit ${translationUsedCount}x z otázek ve francouzštině)` },
+                { icon: "🧠", title: "Použití nápověd", desc: `Nápovědu jsi využil/a ${hintUsedCount}x. ${hintUsedCount > 3 ? "Zkus se více spolehnout na vlastní úvahu." : "Dobře, že jsi nápovědu používal/a uvážlivě."}` }
+            ];
+
+            document.getElementById('ai-analysis').innerHTML = analysisItems.map(item => `
+                <div class="an-item fade-in">
+                    <span class="icon">${item.icon}</span>
+                    <div>
+                        <h4>${item.title}</h4>
+                        <p>${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+
+</body>
+</html>

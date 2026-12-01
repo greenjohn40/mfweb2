@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards: Elektrický náboj a elektrické pole / Charge électrique et champ électrique</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+            background: #f1f5f9; color: #1e293b;
+            font-family: ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        header { background: #1e40af; color: white; padding: 24px; text-align: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1); }
+        header h1 { font-size: 1.5rem; font-weight: 700; margin: 0; }
+        header p { color: #dbeafe; font-size: .875rem; margin: 4px 0 0; }
+        main { flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
+
+        .lang-row { display: flex; gap: 16px; margin-bottom: 32px; }
+        .lang-btn {
+            font: inherit; padding: 8px 16px; background: white; border-radius: 9999px; cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,.05); border: 2px solid transparent; color: #475569; transition: all .15s;
+        }
+        .lang-btn:hover { background: #f8fafc; }
+        .lang-btn.active { border-color: #1d4ed8; color: #1d4ed8; font-weight: 700; }
+
+        .card-wrap { width: 100%; max-width: 28rem; aspect-ratio: 4 / 3; perspective: 1000px; }
+        .card-inner {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); border-radius: 1rem;
+        }
+        .card-flipped { transform: rotateY(180deg); }
+        .card-face {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; -webkit-backface-visibility: hidden;
+            display: flex; align-items: center; justify-content: center;
+            padding: 2rem; border-radius: 1rem; text-align: center; overflow-y: auto;
+        }
+        .card-face p { margin: auto 0; }
+        .card-front { background: white; border: 4px solid #2563eb; font-size: 1.25rem; font-weight: 600; color: #1e293b; }
+        .card-back { background: #eff6ff; border: 4px solid #10b981; font-size: 1.125rem; color: #334155; transform: rotateY(180deg); }
+        .hint { font-size: .75rem; color: #94a3b8; margin-top: 10px; }
+
+        .controls { margin-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+        .nav-row { display: flex; gap: 16px; }
+        .nav-btn { font: inherit; padding: 8px 24px; border: none; border-radius: .5rem; color: white; cursor: pointer; transition: background .15s; }
+        #prev { background: #1e293b; }
+        #prev:hover:not(:disabled) { background: #334155; }
+        #prev:disabled { opacity: .3; cursor: default; }
+        #next { background: #1d4ed8; font-weight: 700; }
+        #next:hover { background: #2563eb; }
+        #counter { color: #64748b; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .875rem; margin: 0; }
+        #shuffle { font: inherit; background: none; border: none; color: #1d4ed8; font-size: .875rem; cursor: pointer; margin-top: 8px; }
+        #shuffle:hover { text-decoration: underline; }
+        footer { padding: 24px; text-align: center; color: #94a3b8; font-size: .75rem; }
+
+        @media (max-width: 480px) {
+            .card-face { padding: 1.25rem; }
+            .card-front { font-size: 1.1rem; }
+            .card-back { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="title">Flashcards: Elektrický náboj a elektrické pole</h1>
+        <p id="subtitle">Interaktivní porovnávání jazyků (synchronizované pořadí)</p>
+    </header>
+
+    <main>
+        <div class="lang-row">
+            <button id="lang-cs" class="lang-btn active">Čeština</button>
+            <button id="lang-fr" class="lang-btn">Français</button>
+        </div>
+
+        <div class="card-wrap">
+            <div id="card" class="card-inner">
+                <div class="card-face card-front">
+                    <p id="question-text"></p>
+                </div>
+                <div class="card-face card-back">
+                    <p id="answer-text"></p>
+                </div>
+            </div>
+        </div>
+        <p class="hint" id="hint">Kliknutím kartu otočíte</p>
+
+        <div class="controls">
+            <div class="nav-row">
+                <button id="prev" class="nav-btn" disabled>← Předchozí</button>
+                <button id="next" class="nav-btn">Další →</button>
+            </div>
+            <p id="counter">Karta: 1 / 40</p>
+            <button id="shuffle">Nové zamíchání (reset)</button>
+        </div>
+    </main>
+
+    <footer>
+        © Guide d'étude interactif - Fyzika / Physique
+    </footer>
+
+    <script>
+        // ========== DATA ==========
+        const rawData = {
+            cs: [
+                { q: "Co je elektrický náboj?", a: "Fyzikální veličina Q popisující elektrický stav tělesa; jednotkou je coulomb (C)." },
+                { q: "Jaké dva druhy elektrického náboje rozlišujeme?", a: "Kladný a záporný náboj." },
+                { q: "Jak na sebe působí tělesa se souhlasnými a s nesouhlasnými náboji?", a: "Souhlasné náboje se odpuzují, nesouhlasné se přitahují." },
+                { q: "Jak je definován 1 coulomb?", a: "Náboj, který projde průřezem vodiče při stálém proudu 1 A za 1 s: 1 C = 1 A·s." },
+                { q: "Co jsou nositelé náboje v atomu?", a: "Kladně nabité protony v jádře a záporně nabité elektrony v obalu." },
+                { q: "Jak velký je elementární náboj e?", a: "e = 1,602·10<sup>−19</sup> C (proton +e, elektron −e)." },
+                { q: "Co znamená, že náboj je kvantován?", a: "Náboj každého tělesa je celistvým násobkem elementárního náboje: Q = n·e." },
+                { q: "Kdy je těleso nabité záporně a kdy kladně?", a: "Záporně, když má přebytek elektronů; kladně, když mu elektrony chybí." },
+                { q: "Jakými způsoby lze těleso zelektrovat?", a: "Třením, dotykem a elektrostatickou indukcí." },
+                { q: "Co je elektrostatická indukce?", a: "Přesun volných elektronů ve vodiči po přiblížení nabitého tělesa — na bližší straně vznikne náboj opačného, na vzdálenější straně stejného znaménka." },
+                { q: "Jaký je rozdíl mezi vodičem a izolantem?", a: "Vodič obsahuje volné nositele náboje, které se v něm mohou pohybovat; izolant je prakticky neobsahuje." },
+                { q: "K čemu slouží elektroskop a jak funguje?", a: "Ukazuje přítomnost náboje: náboj se rozšíří na lístky, které se jako souhlasně nabité odpuzují a rozevřou." },
+                { q: "Jak zní zákon zachování elektrického náboje?", a: "V izolované soustavě je celkový elektrický náboj stálý; náboj nevzniká ani nezaniká, jen se přemísťuje." },
+                { q: "Jak se rozdělí náboj, dotknou-li se dvě stejné vodivé koule?", a: "Rovným dílem: každá koule má po oddělení náboj (Q<sub>A</sub> + Q<sub>B</sub>)/2." },
+                { q: "Jak zní Coulombův zákon?", a: "F = k·|Q<sub>1</sub>Q<sub>2</sub>|/r², kde k = 1/(4πε<sub>0</sub>) ≈ 9·10<sup>9</sup>&nbsp;N·m²·C<sup>−2</sup>." },
+                { q: "Jaká je hodnota permitivity vakua ε<sub>0</sub>?", a: "ε<sub>0</sub> = 8,85·10<sup>−12</sup> F·m<sup>−1</sup> (C²·N<sup>−1</sup>·m<sup>−2</sup>)." },
+                { q: "Co vyjadřuje relativní permitivita ε<sub>r</sub>?", a: "Kolikrát je elektrická síla mezi náboji v daném prostředí menší než ve vakuu (ε<sub>r</sub> ≥ 1)." },
+                { q: "Jak se změní elektrická síla, zvětší-li se vzdálenost nábojů dvakrát?", a: "Zmenší se čtyřikrát (F ~ 1/r²)." },
+                { q: "Co je elektrické pole?", a: "Forma hmoty v okolí nabitých těles, jejímž prostřednictvím na sebe náboje působí silou." },
+                { q: "Jak je definována intenzita elektrického pole?", a: "E = F<sub>e</sub>/q — síla působící na kladný zkušební náboj dělená tímto nábojem." },
+                { q: "Jaká je jednotka intenzity elektrického pole?", a: "N·C<sup>−1</sup>, což je totéž jako V·m<sup>−1</sup>." },
+                { q: "Jak velká je intenzita pole bodového náboje Q ve vzdálenosti r?", a: "E = k·|Q|/r² = |Q|/(4πε<sub>0</sub>r²)." },
+                { q: "Jaký směr má síla působící na elektron v elektrickém poli?", a: "Opačný než intenzita elektrického pole (elektron má záporný náboj)." },
+                { q: "Co je princip superpozice elektrických polí?", a: "Výsledná intenzita je vektorovým součtem intenzit polí jednotlivých nábojů." },
+                { q: "Co jsou elektrické siločáry?", a: "Myšlené orientované čáry, jejichž tečna má v každém bodě směr intenzity elektrického pole." },
+                { q: "Jaké jsou vlastnosti siločar?", a: "Vycházejí z kladného a končí v záporném náboji, neprotínají se a jsou hustší tam, kde je pole silnější." },
+                { q: "Co je homogenní elektrické pole?", a: "Pole, jehož intenzita má ve všech místech stejný směr i velikost (např. mezi rovnoběžnými opačně nabitými deskami)." },
+                { q: "Jakou práci vykonají síly homogenního pole při posunutí náboje q o d ve směru siločar?", a: "W = q·E·d." },
+                { q: "Závisí práce sil elektrostatického pole na trajektorii?", a: "Ne, jen na počáteční a koncové poloze náboje — pole je konzervativní." },
+                { q: "Co je elektrický potenciál?", a: "φ = E<sub>p</sub>/q — elektrická potenciální energie náboje dělená tímto nábojem; jednotka volt." },
+                { q: "Jak je definováno elektrické napětí?", a: "U<sub>AB</sub> = W<sub>AB</sub>/q = φ<sub>A</sub> − φ<sub>B</sub> — práce sil pole na jednotkový náboj, rozdíl potenciálů." },
+                { q: "Jaký je vztah mezi napětím a intenzitou v homogenním poli?", a: "U = E·d (d je vzdálenost ve směru siločar)." },
+                { q: "Co jsou ekvipotenciální plochy?", a: "Plochy se stejným potenciálem; jsou kolmé k siločarám a při pohybu po nich pole nekoná práci." },
+                { q: "Co je elektronvolt?", a: "Energie, kterou získá elektron urychlený napětím 1 V: 1 eV = 1,602·10<sup>−19</sup> J." },
+                { q: "Kde je rozmístěn náboj na vodiči a jaká je intenzita uvnitř vodiče?", a: "Náboj je na povrchu vodiče; uvnitř vodiče je intenzita nulová." },
+                { q: "Co je Faradayova klec?", a: "Uzavřený vodivý obal, uvnitř kterého vnější elektrické pole nepůsobí (elektrostatické stínění)." },
+                { q: "Jak je definována elektrická kapacita vodiče?", a: "C = Q/U; jednotkou je farad (F)." },
+                { q: "Jaká je kapacita osamocené vodivé koule o poloměru R?", a: "C = 4πε<sub>0</sub>ε<sub>r</sub>R." },
+                { q: "Z čeho se skládá kondenzátor?", a: "Ze dvou vodivých elektrod oddělených izolantem (dielektrikem); elektrody nesou náboje +Q a −Q." },
+                { q: "Jaká je kapacita deskového kondenzátoru?", a: "C = ε<sub>0</sub>ε<sub>r</sub>S/d — roste s obsahem desek S, klesá s jejich vzdáleností d a zvětší se ε<sub>r</sub>krát vložením dielektrika." }
+            ],
+            fr: [
+                { q: "Qu'est-ce que la charge électrique ?", a: "Une grandeur physique Q qui décrit l'état électrique d'un corps ; son unité est le coulomb (C)." },
+                { q: "Quelles sont les deux sortes de charges électriques ?", a: "La charge positive et la charge négative." },
+                { q: "Comment interagissent deux corps chargés de même signe, puis de signes opposés ?", a: "Les charges de même signe se repoussent, les charges de signes opposés s'attirent." },
+                { q: "Comment le coulomb est-il défini ?", a: "C'est la charge qui traverse une section d'un conducteur parcouru par un courant constant de 1 A pendant 1 s : 1 C = 1 A·s." },
+                { q: "Quels sont les porteurs de charge dans l'atome ?", a: "Les protons chargés positivement dans le noyau et les électrons chargés négativement dans le cortège électronique." },
+                { q: "Quelle est la valeur de la charge élémentaire e ?", a: "e = 1,602·10<sup>−19</sup> C (proton +e, électron −e)." },
+                { q: "Que signifie « la charge est quantifiée » ?", a: "La charge de tout corps est un multiple entier de la charge élémentaire : Q = n·e." },
+                { q: "Quand un corps est-il chargé négativement, et quand positivement ?", a: "Négativement lorsqu'il a un excès d'électrons ; positivement lorsqu'il lui manque des électrons." },
+                { q: "De quelles manières peut-on électriser un corps ?", a: "Par frottement, par contact et par influence." },
+                { q: "Qu'est-ce que l'électrisation par influence ?", a: "Le déplacement des électrons libres d'un conducteur à l'approche d'un corps chargé — la face proche prend une charge de signe opposé, la face éloignée une charge de même signe." },
+                { q: "Quelle est la différence entre un conducteur et un isolant ?", a: "Un conducteur contient des porteurs de charge libres de se déplacer ; un isolant n'en contient pratiquement pas." },
+                { q: "À quoi sert un électroscope et comment fonctionne-t-il ?", a: "Il révèle la présence d'une charge : la charge se répartit sur les feuilles qui, chargées de même signe, se repoussent et s'écartent." },
+                { q: "Que dit la loi de conservation de la charge électrique ?", a: "Dans un système isolé, la charge électrique totale est constante ; la charge n'est ni créée ni détruite, elle ne fait que se déplacer." },
+                { q: "Comment se partage la charge lorsque deux sphères conductrices identiques se touchent ?", a: "À parts égales : après séparation, chaque sphère porte la charge (Q<sub>A</sub> + Q<sub>B</sub>)/2." },
+                { q: "Quelle est l'expression de la loi de Coulomb ?", a: "F = k·|Q<sub>1</sub>Q<sub>2</sub>|/r², avec k = 1/(4πε<sub>0</sub>) ≈ 9·10<sup>9</sup>&nbsp;N·m²·C<sup>−2</sup>." },
+                { q: "Quelle est la valeur de la permittivité du vide ε<sub>0</sub> ?", a: "ε<sub>0</sub> = 8,85·10<sup>−12</sup> F·m<sup>−1</sup> (C²·N<sup>−1</sup>·m<sup>−2</sup>)." },
+                { q: "Qu'exprime la permittivité relative ε<sub>r</sub> ?", a: "Combien de fois la force électrique entre deux charges est plus faible dans le milieu que dans le vide (ε<sub>r</sub> ≥ 1)." },
+                { q: "Comment varie la force électrique si la distance entre les charges double ?", a: "Elle est divisée par quatre (F ~ 1/r²)." },
+                { q: "Qu'est-ce que le champ électrique ?", a: "Une forme de la matière entourant les corps chargés, par l'intermédiaire de laquelle les charges exercent des forces les unes sur les autres." },
+                { q: "Comment le vecteur champ électrique est-il défini ?", a: "E = F<sub>e</sub>/q — la force exercée sur une charge d'essai positive divisée par cette charge." },
+                { q: "Quelle est l'unité du champ électrique ?", a: "N·C<sup>−1</sup>, ce qui équivaut à V·m<sup>−1</sup>." },
+                { q: "Quelle est la valeur du champ créé par une charge ponctuelle Q à la distance r ?", a: "E = k·|Q|/r² = |Q|/(4πε<sub>0</sub>r²)." },
+                { q: "Quel est le sens de la force exercée sur un électron dans un champ électrique ?", a: "Le sens opposé au champ électrique (l'électron a une charge négative)." },
+                { q: "Qu'est-ce que le principe de superposition des champs électriques ?", a: "Le champ résultant est la somme vectorielle des champs créés par chacune des charges." },
+                { q: "Que sont les lignes de champ électrique ?", a: "Des lignes orientées imaginaires, tangentes en chaque point au vecteur champ électrique." },
+                { q: "Quelles sont les propriétés des lignes de champ ?", a: "Elles partent des charges positives et aboutissent aux charges négatives, ne se coupent jamais et sont plus serrées là où le champ est plus intense." },
+                { q: "Qu'est-ce qu'un champ électrique uniforme ?", a: "Un champ qui a partout la même direction, le même sens et la même valeur (par exemple entre deux plaques parallèles de charges opposées)." },
+                { q: "Quel travail effectue la force d'un champ uniforme lorsqu'une charge q se déplace de d dans le sens des lignes de champ ?", a: "W = q·E·d." },
+                { q: "Le travail de la force électrostatique dépend-il du chemin suivi ?", a: "Non, seulement des positions initiale et finale de la charge — le champ est conservatif." },
+                { q: "Qu'est-ce que le potentiel électrique ?", a: "φ = E<sub>p</sub>/q — l'énergie potentielle électrique de la charge divisée par cette charge ; unité : le volt." },
+                { q: "Comment la tension électrique est-elle définie ?", a: "U<sub>AB</sub> = W<sub>AB</sub>/q = φ<sub>A</sub> − φ<sub>B</sub> — le travail de la force électrique par unité de charge, égal à la différence de potentiel." },
+                { q: "Quelle est la relation entre la tension et le champ dans un champ uniforme ?", a: "U = E·d (d est la distance mesurée dans le sens des lignes de champ)." },
+                { q: "Que sont les surfaces équipotentielles ?", a: "Des surfaces de même potentiel ; elles sont perpendiculaires aux lignes de champ et la force électrique ne travaille pas lors d'un déplacement sur elles." },
+                { q: "Qu'est-ce que l'électronvolt ?", a: "L'énergie acquise par un électron accéléré sous une tension de 1 V : 1 eV = 1,602·10<sup>−19</sup> J." },
+                { q: "Où se trouve la charge d'un conducteur et quelle est la valeur du champ à l'intérieur ?", a: "La charge se trouve à la surface du conducteur ; à l'intérieur, le champ est nul." },
+                { q: "Qu'est-ce qu'une cage de Faraday ?", a: "Une enveloppe conductrice fermée à l'intérieur de laquelle un champ électrique extérieur n'agit pas (blindage électrostatique)." },
+                { q: "Comment la capacité électrique d'un conducteur est-elle définie ?", a: "C = Q/U ; son unité est le farad (F)." },
+                { q: "Quelle est la capacité d'une sphère conductrice isolée de rayon R ?", a: "C = 4πε<sub>0</sub>ε<sub>r</sub>R." },
+                { q: "De quoi est constitué un condensateur ?", a: "De deux conducteurs, les armatures, séparés par un isolant (diélectrique) ; les armatures portent les charges +Q et −Q." },
+                { q: "Quelle est la capacité d'un condensateur plan ?", a: "C = ε<sub>0</sub>ε<sub>r</sub>S/d — elle augmente avec l'aire S des armatures, diminue avec leur distance d et est multipliée par ε<sub>r</sub> si l'on introduit un diélectrique." }
+            ]
+        };
+        const N_CARDS = rawData.cs.length;
+
+        const UI = {
+            cs: { title: "Flashcards: Elektrický náboj a elektrické pole", subtitle: "Interaktivní porovnávání jazyků (synchronizované pořadí)",
+                  prev: "← Předchozí", next: "Další →", card: "Karta", shuffle: "Nové zamíchání (reset)", hint: "Kliknutím kartu otočíte" },
+            fr: { title: "Flashcards : Charge électrique et champ électrique", subtitle: "Comparaison interactive des langues (ordre synchronisé)",
+                  prev: "← Précédente", next: "Suivante →", card: "Carte", shuffle: "Nouveau mélange (réinitialiser)", hint: "Cliquez sur la carte pour la retourner" }
+        };
+
+        // ========== KÓD FLASHCARD ==========
+        let currentLang = 'cs';
+        let currentIndex = 0;
+        let order = [];
+
+        const card = document.getElementById('card');
+        const qText = document.getElementById('question-text');
+        const aText = document.getElementById('answer-text');
+        const counter = document.getElementById('counter');
+        const nextBtn = document.getElementById('next');
+        const prevBtn = document.getElementById('prev');
+        const btnCs = document.getElementById('lang-cs');
+        const btnFr = document.getElementById('lang-fr');
+        const shuffleBtn = document.getElementById('shuffle');
+
+        function generateOrder() {
+            const arr = Array.from({ length: N_CARDS }, (_, i) => i);
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            order = arr;
+            currentIndex = 0;
+            updateCard();
+        }
+
+        function updateCard() {
+            card.classList.remove('card-flipped');
+            const data = rawData[currentLang][order[currentIndex]];
+            qText.innerHTML = data.q;
+            aText.innerHTML = data.a;
+            const t = UI[currentLang];
+            counter.textContent = `${t.card}: ${currentIndex + 1} / ${N_CARDS}`;
+            prevBtn.disabled = currentIndex === 0;
+        }
+
+        function setLang(lang) {
+            currentLang = lang;
+            btnCs.classList.toggle('active', lang === 'cs');
+            btnFr.classList.toggle('active', lang === 'fr');
+            document.documentElement.lang = lang;
+            const t = UI[lang];
+            document.getElementById('title').textContent = t.title;
+            document.getElementById('subtitle').textContent = t.subtitle;
+            document.getElementById('hint').textContent = t.hint;
+            prevBtn.textContent = t.prev;
+            nextBtn.textContent = t.next;
+            shuffleBtn.textContent = t.shuffle;
+            updateCard();   // stejná karta (stejný index v pořadí), jen v druhém jazyce
+        }
+
+        card.addEventListener('click', () => card.classList.toggle('card-flipped'));
+        nextBtn.addEventListener('click', () => { currentIndex = (currentIndex + 1) % N_CARDS; updateCard(); });
+        prevBtn.addEventListener('click', () => { if (currentIndex > 0) { currentIndex--; updateCard(); } });
+        btnCs.addEventListener('click', () => setLang('cs'));
+        btnFr.addEventListener('click', () => setLang('fr'));
+        shuffleBtn.addEventListener('click', generateOrder);
+
+        generateOrder();
+    </script>
+
+</body>
+</html>

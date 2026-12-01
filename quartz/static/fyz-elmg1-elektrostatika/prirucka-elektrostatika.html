@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elektrický náboj a elektrické pole / Charge électrique et champ électrique</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'local' },
+            options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js" crossorigin="anonymous">
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', 'Google Sans', Arial, sans-serif;
+            margin: 20px auto; padding: 0 20px; max-width: 720px;
+            background: #fff; color: #1f1f1f; line-height: 1.6; font-weight: 400;
+            -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+            padding-top: 80px;
+        }
+        h1, h2, h3, h4, h5, h6 { margin: 1.75rem 0 0.5rem; font-weight: 600; }
+        p { margin: 0 0 1rem; }
+        ul, ol { margin: 0.5rem 0; padding-left: 1.75rem; }
+        strong { font-weight: 600; }
+        .MathJax_Display { margin: 1em 0; text-align: center; }
+        mjx-container svg { display: inline !important; }
+        mjx-container { display: inline-block !important; }
+        mjx-container[display="true"] { display: block !important; margin: 1em auto !important; overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+        p { overflow-x: auto; overflow-y: hidden; }
+        table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.9rem; }
+        th, td { border: 1px solid #e0e0e0; padding: 5px 8px; text-align: left; }
+        th { background: #f5f5f5; }
+        .law-box { background: #eff6ff; border-left: 4px solid #1d4ed8; padding: 12px 16px; margin: 1rem 0; border-radius: 6px; }
+
+        #content-cs { display: block; }
+        #content-fr { display: none; }
+        body.lang-fr #content-cs { display: none; }
+        body.lang-fr #content-fr { display: block; }
+
+        .lang-switcher {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: #fff; border-bottom: 1px solid #e0e0e0;
+            padding: 12px 20px; display: flex; justify-content: flex-end; align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .lang-switcher button {
+            font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 500;
+            padding: 6px 16px; border: 1px solid #ccc; background: #f5f5f5;
+            border-radius: 20px; cursor: pointer; transition: background 0.2s, border-color 0.2s;
+            color: #1f1f1f;
+        }
+        .lang-switcher button:hover { background: #e8e8e8; }
+        .lang-switcher button:active { background: #d0d0d0; }
+        .lang-switcher button.active { background: #1f1f1f; color: #fff; border-color: #1f1f1f; }
+        .lang-switcher .lang-label { margin-right: 12px; font-size: 0.85rem; color: #555; }
+        .lang-switcher .lang-buttons { display: flex; gap: 6px; }
+        @media (max-width: 480px) {
+            .lang-switcher { padding: 8px 12px; }
+            .lang-switcher .lang-label { font-size: 0.75rem; margin-right: 8px; }
+            body { padding-top: 70px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lang-switcher">
+        <span class="lang-label">Jazyk / Langue :</span>
+        <div class="lang-buttons">
+            <button id="btn-cs" class="active" data-lang="cs">Čeština</button>
+            <button id="btn-fr" data-lang="fr">Français</button>
+        </div>
+    </div>
+
+    <!-- ===== ČESKÝ OBSAH ===== -->
+    <div id="content-cs">
+        <h1>Elektrický náboj a elektrické pole</h1>
+        <p><strong>Předmět:</strong> Fyzika
+            <strong>Úroveň:</strong> Gymnázium / Střední škola
+        </p>
+
+        <h2>1. Elektrický náboj</h2>
+        <p>Elektrický stav tělesa popisuje <strong>elektrický náboj</strong> $Q$. Existují dva druhy náboje — <strong>kladný</strong> a <strong>záporný</strong>; tělesa se souhlasnými náboji se odpuzují, s nesouhlasnými se přitahují. Jednotkou je <strong>coulomb</strong>: $1\,\text{C}=1\,\text{A}\cdot\text{s}$.</p>
+        <p>Nositeli náboje jsou <strong>protony</strong> ($+e$) v jádře a <strong>elektrony</strong> ($-e$) v obalu atomu. Náboj je <strong>kvantován</strong> — je vždy celistvým násobkem elementárního náboje:</p>
+        $$ Q = n\,e, \qquad e = 1{,}602\cdot10^{-19}\,\text{C}, \quad n = 0,\pm1,\pm2,\dots $$
+        <p>Těleso se nabije záporně, když elektrony <strong>získá</strong>, a kladně, když je <strong>ztratí</strong>. Elektrovat lze <strong>třením</strong>, <strong>dotykem</strong> nebo <strong>elektrostatickou indukcí</strong>. <strong>Vodiče</strong> obsahují volné nositele náboje (kovy, elektrolyty), <strong>izolanty (dielektrika)</strong> je prakticky neobsahují.</p>
+        <div class="law-box"><strong>Elektroskop</strong> ukazuje přítomnost náboje: náboj se rozšíří po tyčince na lístky, které se jako souhlasně nabité odpuzují a rozevřou.</div>
+
+        <h4>Vzorový příklad 1</h4>
+        <p><strong>Zadání:</strong> Kovová kulička má náboj $Q=+3{,}2\,\text{nC}$. Kolik elektronů jí chybí?</p>
+        <p><strong>Řešení:</strong> $n=Q/e=3{,}2\cdot10^{-9}/(1{,}6\cdot10^{-19})=2{,}0\cdot10^{10}$ elektronů.</p>
+
+        <h2>2. Zákon zachování elektrického náboje</h2>
+        <p>Elektrický náboj nevzniká ani nezaniká, může se jen přemísťovat. V <strong>izolované soustavě</strong> je celkový náboj stálý:</p>
+        $$ Q_1 + Q_2 + \dots + Q_n = \text{konst.} $$
+        <p>Při elektrování třením se obě tělesa nabijí stejně velkými náboji opačného znaménka. Dotknou-li se dvě <strong>stejné</strong> vodivé koule, náboj se mezi ně rozdělí rovným dílem: $Q' = (Q_A+Q_B)/2$.</p>
+
+        <h4>Vzorový příklad 2</h4>
+        <p><strong>Zadání:</strong> Stejné vodivé koule s náboji $Q_A=+6{,}0\,\text{nC}$ a $Q_B=-2{,}0\,\text{nC}$ se dotknou a oddělí. Jaký náboj má každá z nich?</p>
+        <p><strong>Řešení:</strong> $Q_A'=Q_B'=(6{,}0-2{,}0)/2=+2{,}0\,\text{nC}$; z koule B přešlo na kouli A $n=4{,}0\cdot10^{-9}/(1{,}6\cdot10^{-19})=2{,}5\cdot10^{10}$ elektronů.</p>
+
+        <h2>3. Coulombův zákon</h2>
+        <p>Dva bodové náboje na sebe působí silami stejné velikosti a opačného směru, ležícími na jejich spojnici. Velikost síly je</p>
+        $$ F = \frac{1}{4\pi\varepsilon_0\varepsilon_r}\,\frac{|Q_1Q_2|}{r^2}, \qquad k=\frac{1}{4\pi\varepsilon_0}\approx 9{,}0\cdot10^{9}\,\text{N}\cdot\text{m}^2\cdot\text{C}^{-2} $$
+        <p>$\varepsilon_0 = 8{,}85\cdot10^{-12}\,\text{F}\cdot\text{m}^{-1}$ je <strong>permitivita vakua</strong>, $\varepsilon_r\ge1$ <strong>relativní permitivita</strong> prostředí (vzduch $\approx1$, voda $\approx81$). Síla je odpudivá pro souhlasné a přitažlivá pro nesouhlasné náboje.</p>
+
+        <h4>Vzorový příklad 3</h4>
+        <p><strong>Zadání:</strong> Náboje $Q_1=+2{,}0\,\mu\text{C}$ a $Q_2=-3{,}0\,\mu\text{C}$ jsou ve vzduchu ve vzdálenosti $r=30\,\text{cm}$. Určete sílu mezi nimi.</p>
+        <p><strong>Řešení:</strong> $F=9{,}0\cdot10^{9}\cdot\dfrac{2{,}0\cdot10^{-6}\cdot3{,}0\cdot10^{-6}}{0{,}30^2}=0{,}60\,\text{N}$, síla je <strong>přitažlivá</strong>.</p>
+
+        <h2>4. Elektrické pole a jeho intenzita</h2>
+        <p>Nabité těleso je obklopeno <strong>elektrickým polem</strong>, které působí silou na jiné náboje. Silové působení pole popisuje vektor <strong>intenzity elektrického pole</strong> — síla působící na kladný zkušební náboj $q$ dělená tímto nábojem:</p>
+        $$ \vec E = \frac{\vec F_e}{q}, \qquad [E]=\text{N}\cdot\text{C}^{-1}=\text{V}\cdot\text{m}^{-1}; \qquad E = \frac{1}{4\pi\varepsilon_0\varepsilon_r}\,\frac{|Q|}{r^2}\ \text{(bodový náboj)} $$
+        <p>Na záporný náboj působí síla proti směru intenzity. Intenzity polí více nábojů se sčítají vektorově (<strong>princip superpozice</strong>).</p>
+        <div class="law-box"><strong>Siločáry</strong> mají v každém bodě směr intenzity, vycházejí z kladného a končí v záporném náboji, neprotínají se a jsou hustší tam, kde je pole silnější. Pole bodového náboje je <strong>radiální</strong>, pole mezi opačně nabitými rovnoběžnými deskami je <strong>homogenní</strong> ($\vec E$ všude stejné).</div>
+
+        <h4>Vzorový příklad 4</h4>
+        <p><strong>Zadání:</strong> Určete intenzitu pole bodového náboje $Q=4{,}0\,\text{nC}$ ve vzdálenosti $r=20\,\text{cm}$ ve vzduchu.</p>
+        <p><strong>Řešení:</strong> $E=kQ/r^2=9{,}0\cdot10^{9}\cdot4{,}0\cdot10^{-9}/0{,}20^2=900\,\text{N}\cdot\text{C}^{-1}$.</p>
+
+        <h2>5. Práce sil elektrického pole</h2>
+        <p>Posune-li se náboj $q$ v <strong>homogenním poli</strong> o vzdálenost $d$ ve směru siločar, vykonají síly pole práci</p>
+        $$ W = qEd $$
+        <p>Práce <strong>nezávisí na trajektorii</strong>, jen na počáteční a koncové poloze (pole je <strong>konzervativní</strong>, stejně jako tíhové pole: $W=mgh$). Při pohybu kolmo k siločarám je práce nulová.</p>
+        <p>Náboji lze přiřadit <strong>elektrickou potenciální energii</strong> $E_p$; práce sil pole je rovna jejímu úbytku. Podíl $\varphi=E_p/q$ je <strong>elektrický potenciál</strong> (jednotka volt), který ve směru siločar klesá.</p>
+
+        <h4>Vzorový příklad 5</h4>
+        <p><strong>Zadání:</strong> Náboj $q=2{,}0\,\mu\text{C}$ se v homogenním poli $E=5{,}0\,\text{kV}\cdot\text{m}^{-1}$ přemístí o $d=4{,}0\,\text{cm}$ ve směru siločar. Jakou práci vykonají síly pole?</p>
+        <p><strong>Řešení:</strong> $W=qEd=2{,}0\cdot10^{-6}\cdot5{,}0\cdot10^{3}\cdot0{,}040=4{,}0\cdot10^{-4}\,\text{J}$.</p>
+
+        <h2>6. Elektrické napětí</h2>
+        <p><strong>Elektrické napětí</strong> mezi body A a B je práce sil pole při přenesení náboje z A do B dělená tímto nábojem; je rovno rozdílu potenciálů:</p>
+        $$ U_{AB} = \frac{W_{AB}}{q} = \varphi_A - \varphi_B, \qquad [U]=\text{V}; \qquad U = Ed\ \text{(homogenní pole)} $$
+        <p><strong>Ekvipotenciální plochy</strong> (body se stejným potenciálem) jsou kolmé k siločarám; povrch vodiče je vždy ekvipotenciální plochou. Částice s nábojem $q$ urychlená napětím $U$ získá kinetickou energii $E_k=qU$; odtud jednotka <strong>elektronvolt</strong>: $1\,\text{eV}=1{,}602\cdot10^{-19}\,\text{J}$.</p>
+
+        <h4>Vzorový příklad 6</h4>
+        <p><strong>Zadání:</strong> Elektron je urychlen z klidu napětím $U=100\,\text{V}$. Jakou získá rychlost? ($m_e=9{,}109\cdot10^{-31}\,\text{kg}$)</p>
+        <p><strong>Řešení:</strong> $\tfrac12 m_ev^2=eU$, odtud</p>
+        $$ v=\sqrt{\frac{2eU}{m_e}}=\sqrt{\frac{2\cdot1{,}602\cdot10^{-19}\cdot100}{9{,}109\cdot10^{-31}}}\approx5{,}9\cdot10^{6}\,\text{m}\cdot\text{s}^{-1} $$
+
+        <h2>7. Elektrická kapacita vodiče</h2>
+        <p>Náboj dodaný vodiči se rozmístí na jeho <strong>povrchu</strong>; uvnitř vodiče je intenzita nulová (<strong>Faradayova klec</strong>, elektrostatické stínění). Náboj a napětí osamoceného vodiče jsou úměrné; jejich podíl je <strong>elektrická kapacita</strong>:</p>
+        $$ C = \frac{Q}{U}, \qquad [C]=\text{F (farad)}; \qquad C = 4\pi\varepsilon_0\varepsilon_r R\ \text{(koule)} $$
+        <div class="law-box">Farad je velmi velká jednotka — i Země má kapacitu jen asi $0{,}7\,\text{mF}$. Prakticky se používají $\mu\text{F}$, $\text{nF}$ a $\text{pF}$.</div>
+
+        <h4>Vzorový příklad 7</h4>
+        <p><strong>Zadání:</strong> Určete kapacitu kovové koule o poloměru $R=10\,\text{cm}$ ve vzduchu a náboj na ní při napětí $U=3{,}0\,\text{kV}$.</p>
+        <p><strong>Řešení:</strong> $C=4\pi\varepsilon_0R\approx1{,}1\cdot10^{-11}\,\text{F}=11\,\text{pF}$; $Q=CU\approx3{,}3\cdot10^{-8}\,\text{C}=33\,\text{nC}$.</p>
+
+        <h2>8. Kondenzátor</h2>
+        <p><strong>Kondenzátor</strong> tvoří dvě vodivé elektrody oddělené <strong>dielektrikem</strong>; nabité jsou náboji $+Q$ a $-Q$ a jeho kapacita je $C=Q/U$. Pro <strong>deskový kondenzátor</strong> s deskami o obsahu $S$ ve vzdálenosti $d$ platí</p>
+        $$ C = \varepsilon_0\varepsilon_r\,\frac{S}{d} $$
+        <p>Dielektrikum se v poli <strong>polarizuje</strong>, zeslabí pole mezi deskami a zvětší kapacitu <span style="white-space:nowrap">$\varepsilon_r$krát</span>.</p>
+        <div class="law-box"><strong>Využití:</strong> blesk fotoaparátu a defibrilátor, vyhlazování napětí ve zdrojích, dotykové displeje, paměti DRAM, ladění rozhlasového přijímače.</div>
+
+        <h4>Vzorový příklad 8</h4>
+        <p><strong>Zadání:</strong> Deskový kondenzátor má desky o obsahu $S=200\,\text{cm}^2$ ve vzdálenosti $d=1{,}0\,\text{mm}$, mezi nimi je dielektrikum s $\varepsilon_r=5{,}0$. Určete kapacitu a náboj na deskách při $U=12\,\text{V}$.</p>
+        <p><strong>Řešení:</strong> $C=\varepsilon_0\varepsilon_rS/d=8{,}85\cdot10^{-12}\cdot5{,}0\cdot2{,}0\cdot10^{-2}/(1{,}0\cdot10^{-3})\approx8{,}9\cdot10^{-10}\,\text{F}=0{,}89\,\text{nF}$; $Q=CU\approx1{,}1\cdot10^{-8}\,\text{C}=11\,\text{nC}$.</p>
+
+        <h2>9. Shrnutí k maturitě</h2>
+        <ul>
+            <li><strong>Elementární náboj:</strong> $Q=ne$, $e=1{,}602\cdot10^{-19}\,\text{C}$.</li>
+            <li><strong>Zákon zachování náboje:</strong> v izolované soustavě $\sum Q_i=\text{konst.}$</li>
+            <li><strong>Coulombův zákon:</strong> $F=\dfrac{1}{4\pi\varepsilon_0\varepsilon_r}\dfrac{|Q_1Q_2|}{r^2}$.</li>
+            <li><strong>Intenzita pole:</strong> $\vec E=\vec F_e/q$; bodový náboj $E=k|Q|/r^2$.</li>
+            <li><strong>Práce v homogenním poli:</strong> $W=qEd$ — nezávisí na dráze.</li>
+            <li><strong>Potenciál a napětí:</strong> $\varphi=E_p/q$, $U_{AB}=W_{AB}/q=\varphi_A-\varphi_B$, v homogenním poli $U=Ed$.</li>
+            <li><strong>Kapacita:</strong> $C=Q/U$; koule $C=4\pi\varepsilon_0\varepsilon_rR$.</li>
+            <li><strong>Deskový kondenzátor:</strong> $C=\varepsilon_0\varepsilon_rS/d$.</li>
+        </ul>
+    </div>
+
+    <!-- ===== FRANCOUZSKÝ OBSAH ===== -->
+    <div id="content-fr">
+        <h1>Charge électrique et champ électrique</h1>
+        <p><strong>Matière :</strong> Physique
+            <strong>Niveau :</strong> Lycée
+        </p>
+
+        <h2>1. La charge électrique</h2>
+        <p>L'état électrique d'un corps est décrit par sa <strong>charge électrique</strong> $Q$. Il existe deux sortes de charges — <strong>positive</strong> et <strong>négative</strong> ; deux corps chargés de même signe se repoussent, de signes opposés s'attirent. L'unité est le <strong>coulomb</strong> : $1\,\text{C}=1\,\text{A}\cdot\text{s}$.</p>
+        <p>Les porteurs de charge sont les <strong>protons</strong> ($+e$) dans le noyau et les <strong>électrons</strong> ($-e$) du cortège électronique. La charge est <strong>quantifiée</strong> — elle est toujours un multiple entier de la charge élémentaire :</p>
+        $$ Q = n\,e, \qquad e = 1{,}602\cdot10^{-19}\,\text{C}, \quad n = 0,\pm1,\pm2,\dots $$
+        <p>Un corps se charge négativement lorsqu'il <strong>gagne</strong> des électrons, positivement lorsqu'il en <strong>perd</strong>. On peut électriser un corps <strong>par frottement</strong>, <strong>par contact</strong> ou <strong>par influence</strong>. Les <strong>conducteurs</strong> contiennent des porteurs de charge libres (métaux, électrolytes), les <strong>isolants (diélectriques)</strong> n'en contiennent pratiquement pas.</p>
+        <div class="law-box">L'<strong>électroscope</strong> révèle la présence d'une charge : la charge se répartit le long de la tige jusqu'aux feuilles qui, chargées de même signe, se repoussent et s'écartent.</div>
+
+        <h4>Exemple type 1</h4>
+        <p><strong>Énoncé :</strong> Une petite boule métallique porte la charge $Q=+3{,}2\,\text{nC}$. Combien d'électrons lui manque-t-il ?</p>
+        <p><strong>Solution :</strong> $n=Q/e=3{,}2\cdot10^{-9}/(1{,}6\cdot10^{-19})=2{,}0\cdot10^{10}$ électrons.</p>
+
+        <h2>2. Loi de conservation de la charge électrique</h2>
+        <p>La charge électrique ne peut être ni créée ni détruite, elle peut seulement se déplacer. Dans un <strong>système isolé</strong>, la charge totale est constante :</p>
+        $$ Q_1 + Q_2 + \dots + Q_n = \text{cste} $$
+        <p>Lors de l'électrisation par frottement, les deux corps se chargent de charges de même valeur et de signes opposés. Si deux sphères conductrices <strong>identiques</strong> se touchent, la charge se partage à parts égales : $Q' = (Q_A+Q_B)/2$.</p>
+
+        <h4>Exemple type 2</h4>
+        <p><strong>Énoncé :</strong> Deux sphères conductrices identiques de charges $Q_A=+6{,}0\,\text{nC}$ et $Q_B=-2{,}0\,\text{nC}$ sont mises en contact puis séparées. Quelle est la charge de chacune ?</p>
+        <p><strong>Solution :</strong> $Q_A'=Q_B'=(6{,}0-2{,}0)/2=+2{,}0\,\text{nC}$ ; $n=4{,}0\cdot10^{-9}/(1{,}6\cdot10^{-19})=2{,}5\cdot10^{10}$ électrons sont passés de la sphère B à la sphère A.</p>
+
+        <h2>3. La loi de Coulomb</h2>
+        <p>Deux charges ponctuelles exercent l'une sur l'autre des forces de même valeur et de sens opposés, portées par la droite qui les joint. La valeur de la force est</p>
+        $$ F = \frac{1}{4\pi\varepsilon_0\varepsilon_r}\,\frac{|Q_1Q_2|}{r^2}, \qquad k=\frac{1}{4\pi\varepsilon_0}\approx 9{,}0\cdot10^{9}\,\text{N}\cdot\text{m}^2\cdot\text{C}^{-2} $$
+        <p>$\varepsilon_0 = 8{,}85\cdot10^{-12}\,\text{F}\cdot\text{m}^{-1}$ est la <strong>permittivité du vide</strong>, $\varepsilon_r\ge1$ la <strong>permittivité relative</strong> du milieu (air $\approx1$, eau $\approx81$). La force est répulsive pour des charges de même signe, attractive pour des charges de signes opposés.</p>
+
+        <h4>Exemple type 3</h4>
+        <p><strong>Énoncé :</strong> Les charges $Q_1=+2{,}0\,\mu\text{C}$ et $Q_2=-3{,}0\,\mu\text{C}$ sont placées dans l'air à la distance $r=30\,\text{cm}$. Déterminez la force qui s'exerce entre elles.</p>
+        <p><strong>Solution :</strong> $F=9{,}0\cdot10^{9}\cdot\dfrac{2{,}0\cdot10^{-6}\cdot3{,}0\cdot10^{-6}}{0{,}30^2}=0{,}60\,\text{N}$, la force est <strong>attractive</strong>.</p>
+
+        <h2>4. Le champ électrique</h2>
+        <p>Un corps chargé est entouré d'un <strong>champ électrique</strong> qui exerce une force sur les autres charges. L'action du champ est décrite par le vecteur <strong>champ électrique</strong> — la force exercée sur une charge d'essai positive $q$ divisée par cette charge :</p>
+        $$ \vec E = \frac{\vec F_e}{q}, \qquad [E]=\text{N}\cdot\text{C}^{-1}=\text{V}\cdot\text{m}^{-1}; \qquad E = \frac{1}{4\pi\varepsilon_0\varepsilon_r}\,\frac{|Q|}{r^2}\ \text{(charge ponctuelle)} $$
+        <p>Sur une charge négative, la force est de sens opposé au champ. Les champs créés par plusieurs charges s'additionnent vectoriellement (<strong>principe de superposition</strong>).</p>
+        <div class="law-box">Les <strong>lignes de champ</strong> sont tangentes en chaque point au vecteur champ, partent des charges positives et aboutissent aux charges négatives, ne se coupent jamais et sont plus serrées là où le champ est plus intense. Le champ d'une charge ponctuelle est <strong>radial</strong>, le champ entre deux plaques parallèles de charges opposées est <strong>uniforme</strong> ($\vec E$ identique partout).</div>
+
+        <h4>Exemple type 4</h4>
+        <p><strong>Énoncé :</strong> Déterminez la valeur du champ créé par une charge ponctuelle $Q=4{,}0\,\text{nC}$ à la distance $r=20\,\text{cm}$, dans l'air.</p>
+        <p><strong>Solution :</strong> $E=kQ/r^2=9{,}0\cdot10^{9}\cdot4{,}0\cdot10^{-9}/0{,}20^2=900\,\text{N}\cdot\text{C}^{-1}$.</p>
+
+        <h2>5. Travail de la force électrique</h2>
+        <p>Si une charge $q$ se déplace dans un <strong>champ uniforme</strong> d'une distance $d$ dans le sens des lignes de champ, la force électrique effectue le travail</p>
+        $$ W = qEd $$
+        <p>Ce travail <strong>ne dépend pas du chemin suivi</strong>, mais seulement des positions initiale et finale (le champ est <strong>conservatif</strong>, comme le champ de pesanteur : $W=mgh$). Pour un déplacement perpendiculaire aux lignes de champ, le travail est nul.</p>
+        <p>On associe à la charge une <strong>énergie potentielle électrique</strong> $E_p$ ; le travail de la force électrique est égal à sa diminution. Le quotient $\varphi=E_p/q$ est le <strong>potentiel électrique</strong> (unité : le volt), qui diminue dans le sens des lignes de champ.</p>
+
+        <h4>Exemple type 5</h4>
+        <p><strong>Énoncé :</strong> Une charge $q=2{,}0\,\mu\text{C}$ se déplace de $d=4{,}0\,\text{cm}$ dans le sens des lignes d'un champ uniforme $E=5{,}0\,\text{kV}\cdot\text{m}^{-1}$. Quel est le travail de la force électrique ?</p>
+        <p><strong>Solution :</strong> $W=qEd=2{,}0\cdot10^{-6}\cdot5{,}0\cdot10^{3}\cdot0{,}040=4{,}0\cdot10^{-4}\,\text{J}$.</p>
+
+        <h2>6. La tension électrique</h2>
+        <p>La <strong>tension électrique</strong> entre les points A et B est le travail de la force électrique lors du déplacement d'une charge de A à B, divisé par cette charge ; elle est égale à la différence de potentiel :</p>
+        $$ U_{AB} = \frac{W_{AB}}{q} = \varphi_A - \varphi_B, \qquad [U]=\text{V}; \qquad U = Ed\ \text{(champ uniforme)} $$
+        <p>Les <strong>surfaces équipotentielles</strong> (points de même potentiel) sont perpendiculaires aux lignes de champ ; la surface d'un conducteur est toujours une surface équipotentielle. Une particule de charge $q$ accélérée sous une tension $U$ acquiert l'énergie cinétique $E_c=qU$ ; d'où l'unité <strong>électronvolt</strong> : $1\,\text{eV}=1{,}602\cdot10^{-19}\,\text{J}$.</p>
+
+        <h4>Exemple type 6</h4>
+        <p><strong>Énoncé :</strong> Un électron, initialement au repos, est accéléré sous une tension $U=100\,\text{V}$. Quelle vitesse atteint-il ? ($m_e=9{,}109\cdot10^{-31}\,\text{kg}$)</p>
+        <p><strong>Solution :</strong> $\tfrac12 m_ev^2=eU$, d'où</p>
+        $$ v=\sqrt{\frac{2eU}{m_e}}=\sqrt{\frac{2\cdot1{,}602\cdot10^{-19}\cdot100}{9{,}109\cdot10^{-31}}}\approx5{,}9\cdot10^{6}\,\text{m}\cdot\text{s}^{-1} $$
+
+        <h2>7. Capacité électrique d'un conducteur</h2>
+        <p>La charge apportée à un conducteur se répartit à sa <strong>surface</strong> ; à l'intérieur du conducteur, le champ est nul (<strong>cage de Faraday</strong>, blindage électrostatique). La charge et la tension d'un conducteur isolé sont proportionnelles ; leur quotient est la <strong>capacité électrique</strong> :</p>
+        $$ C = \frac{Q}{U}, \qquad [C]=\text{F (farad)}; \qquad C = 4\pi\varepsilon_0\varepsilon_r R\ \text{(sphère)} $$
+        <div class="law-box">Le farad est une très grande unité — même la Terre n'a qu'une capacité d'environ $0{,}7\,\text{mF}$. En pratique on utilise le $\mu\text{F}$, le $\text{nF}$ et le $\text{pF}$.</div>
+
+        <h4>Exemple type 7</h4>
+        <p><strong>Énoncé :</strong> Déterminez la capacité d'une sphère métallique de rayon $R=10\,\text{cm}$ dans l'air, et sa charge sous une tension $U=3{,}0\,\text{kV}$.</p>
+        <p><strong>Solution :</strong> $C=4\pi\varepsilon_0R\approx1{,}1\cdot10^{-11}\,\text{F}=11\,\text{pF}$ ; $Q=CU\approx3{,}3\cdot10^{-8}\,\text{C}=33\,\text{nC}$.</p>
+
+        <h2>8. Le condensateur</h2>
+        <p>Un <strong>condensateur</strong> est constitué de deux conducteurs, les <strong>armatures</strong>, séparés par un <strong>diélectrique</strong> ; ses armatures portent les charges $+Q$ et $-Q$ et sa capacité vaut $C=Q/U$. Pour un <strong>condensateur plan</strong> d'armatures d'aire $S$ distantes de $d$ :</p>
+        $$ C = \varepsilon_0\varepsilon_r\,\frac{S}{d} $$
+        <p>Dans le champ, le diélectrique se <strong>polarise</strong>, affaiblit le champ entre les armatures et multiplie la capacité par $\varepsilon_r$.</p>
+        <div class="law-box"><strong>Applications :</strong> flash d'appareil photo et défibrillateur, lissage de la tension dans les alimentations, écrans tactiles, mémoires DRAM, accord d'un récepteur radio.</div>
+
+        <h4>Exemple type 8</h4>
+        <p><strong>Énoncé :</strong> Un condensateur plan possède des armatures d'aire $S=200\,\text{cm}^2$ distantes de $d=1{,}0\,\text{mm}$, séparées par un diélectrique de permittivité relative $\varepsilon_r=5{,}0$. Déterminez sa capacité et la charge des armatures sous $U=12\,\text{V}$.</p>
+        <p><strong>Solution :</strong> $C=\varepsilon_0\varepsilon_rS/d=8{,}85\cdot10^{-12}\cdot5{,}0\cdot2{,}0\cdot10^{-2}/(1{,}0\cdot10^{-3})\approx8{,}9\cdot10^{-10}\,\text{F}=0{,}89\,\text{nF}$ ; $Q=CU\approx1{,}1\cdot10^{-8}\,\text{C}=11\,\text{nC}$.</p>
+
+        <h2>9. Résumé pour le baccalauréat</h2>
+        <ul>
+            <li><strong>Charge élémentaire :</strong> $Q=ne$, $e=1{,}602\cdot10^{-19}\,\text{C}$.</li>
+            <li><strong>Conservation de la charge :</strong> dans un système isolé $\sum Q_i=\text{cste}$.</li>
+            <li><strong>Loi de Coulomb :</strong> $F=\dfrac{1}{4\pi\varepsilon_0\varepsilon_r}\dfrac{|Q_1Q_2|}{r^2}$.</li>
+            <li><strong>Champ électrique :</strong> $\vec E=\vec F_e/q$ ; charge ponctuelle $E=k|Q|/r^2$.</li>
+            <li><strong>Travail dans un champ uniforme :</strong> $W=qEd$ — indépendant du chemin.</li>
+            <li><strong>Potentiel et tension :</strong> $\varphi=E_p/q$, $U_{AB}=W_{AB}/q=\varphi_A-\varphi_B$, dans un champ uniforme $U=Ed$.</li>
+            <li><strong>Capacité :</strong> $C=Q/U$ ; sphère $C=4\pi\varepsilon_0\varepsilon_rR$.</li>
+            <li><strong>Condensateur plan :</strong> $C=\varepsilon_0\varepsilon_rS/d$.</li>
+        </ul>
+    </div>
+
+    <script>
+        (function() {
+            var body = document.body;
+            var btnCs = document.getElementById('btn-cs');
+            var btnFr = document.getElementById('btn-fr');
+            var STORAGE_KEY = 'preferredLangElektrostatika';
+
+            function setLanguage(lang) {
+                body.classList.remove('lang-cs', 'lang-fr');
+                if (lang === 'fr') {
+                    body.classList.add('lang-fr');
+                    btnFr.classList.add('active');
+                    btnCs.classList.remove('active');
+                } else {
+                    body.classList.add('lang-cs');
+                    btnCs.classList.add('active');
+                    btnFr.classList.remove('active');
+                }
+                document.documentElement.lang = (lang === 'fr') ? 'fr' : 'cs';
+                try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* úložiště nemusí být dostupné */ }
+
+                // Přetypografovat jen nově zobrazený blok a jen pokud v něm zbyl nevysázaný TeX
+                // (opakované volání na celý dokument by již vysázané vzorce vnořilo).
+                var shown = document.getElementById(lang === 'fr' ? 'content-fr' : 'content-cs');
+                if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                    setTimeout(function() {
+                        if (/\$[^$]+\$/.test(shown.innerText)) {
+                            MathJax.typesetPromise([shown]).catch(function (e) { console.warn('MathJax typeset failed:', e); });
+                        }
+                    }, 50);
+                }
+            }
+
+            var saved = null;
+            try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { saved = null; }
+            setLanguage(saved === 'fr' ? 'fr' : 'cs');
+
+            btnCs.addEventListener('click', function() { setLanguage('cs'); });
+            btnFr.addEventListener('click', function() { setLanguage('fr'); });
+        })();
+    </script>
+
+</body>
+</html>
