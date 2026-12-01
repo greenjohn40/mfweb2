@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kvíz: Lineární lomená funkce (CLIL)</title>
+    <script>
+        (function() {
+            var originalWarn = console.warn;
+            console.warn = function() {
+                if (typeof arguments[0] === 'string' && arguments[0].indexOf('cdn.tailwindcss.com') !== -1) return;
+                originalWarn.apply(console, arguments);
+            };
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+            chtml: { scale: 0.85 },
+            options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+        .option-btn { transition: all 0.2s; }
+        .correct { background-color: #10b981 !important; color: white; border-color: #059669; }
+        .wrong { background-color: #ef4444 !important; color: white; border-color: #dc2626; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden-el { display: none !important; }
+        mjx-container { display: inline-block !important; white-space: nowrap; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-900">
+
+    <div id="app" class="max-w-2xl mx-auto px-4 py-8">
+        <!-- Start Screen -->
+        <div id="start-screen" class="bg-white p-8 rounded-2xl shadow-xl text-center border-t-4 border-violet-700">
+            <a href="rozcestnik-lomena.html" class="text-violet-600 hover:text-violet-800 text-sm block mb-4">← Rozcestník</a>
+            <h1 class="text-3xl font-bold text-violet-800 mb-4">Matematický kvíz: Lineární lomená funkce</h1>
+            <p class="text-slate-600 mb-8 leading-relaxed">
+                Kombinace matematiky a francouzštiny (CLIL).<br>
+                <span class="text-sm italic text-violet-600">Test obsahuje 4 teoretické otázky a 6 úloh (nepřímá úměrnost, asymptoty, průsečíky s osami, nerovnice v podílovém tvaru).</span>
+            </p>
+            <button onclick="startQuiz()" class="bg-violet-700 hover:bg-violet-800 text-white font-bold py-3 px-10 rounded-full text-lg shadow-lg transition-transform hover:scale-105">
+                Spustit test
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden bg-white p-6 rounded-2xl shadow-xl">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <div>
+                    <span id="progress-text" class="font-mono text-xs text-slate-400 uppercase tracking-widest block">Otázka 1 / 10</span>
+                    <span id="type-tag" class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter bg-slate-100 px-2 py-0.5 rounded"></span>
+                </div>
+                <div class="text-right">
+                    <span id="lang-tag" class="inline-block text-[10px] font-bold px-2 py-0.5 rounded mb-1 uppercase tracking-tighter"></span>
+                    <div id="score-text" class="font-bold text-violet-700 text-sm">Body: 0</div>
+                </div>
+            </div>
+
+            <div id="question-container" class="mb-8 min-h-[300px]">
+                <div class="flex justify-between items-start mb-6">
+                    <h2 id="question-title" class="text-xl font-bold leading-snug text-slate-900">Načítání...</h2>
+                    <button id="translate-btn" onclick="toggleTranslation()" class="shrink-0 ml-4 bg-violet-50 hover:bg-violet-100 text-violet-700 text-[10px] font-bold py-2 px-3 rounded-lg border border-violet-200 transition-all uppercase shadow-sm">
+                        🔄 Přeložit / Traduire
+                    </button>
+                </div>
+
+                <div id="options-grid" class="grid grid-cols-1 gap-3"></div>
+
+                <div id="feedback-area" class="hidden mt-6 p-4 rounded-xl border-2">
+                    <p id="feedback-status" class="font-bold mb-1"></p>
+                    <p id="feedback-explanation" class="text-sm italic opacity-90"></p>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center border-t pt-6">
+                <button id="hint-btn" onclick="showHint()" class="text-amber-600 text-sm font-semibold hover:text-amber-700 transition-colors">
+                    💡 Nápověda
+                </button>
+                <div id="hint-box" class="hidden text-sm italic text-slate-500 max-w-[65%] text-right bg-slate-50 p-2 rounded"></div>
+                <button id="next-btn" onclick="nextQuestion()" class="hidden bg-violet-700 text-white px-8 py-2 rounded-lg font-bold shadow-md hover:bg-violet-800 transition-all">
+                    Další otázka
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden">
+            <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-violet-700">
+                <h2 class="text-3xl font-bold mb-2 text-slate-800 text-center">Tvé výsledky</h2>
+                <div class="flex justify-center items-baseline gap-4 my-6">
+                    <div id="final-score" class="text-6xl font-black text-violet-700">0%</div>
+                    <div id="final-grade" class="text-2xl font-bold text-slate-400">Známka: -</div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-2 border-b pb-2">
+                        ⭐ Analýza tvého výkonu
+                    </h3>
+                    <div id="ai-analysis" class="grid grid-cols-1 gap-3 text-left">
+                    </div>
+                </div>
+
+                <button onclick="restartQuiz()" class="w-full mt-8 bg-slate-800 text-white px-10 py-4 rounded-xl font-bold hover:bg-slate-700 transition-all shadow-lg">
+                    Zkusit test znovu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+const TOTAL_QUESTIONS = 10;
+const N_THEORY = 4;
+const N_MATH = 6;
+
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function randChoice(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function fmt(x) {
+    if (typeof x !== 'number') return x;
+    if (Number.isInteger(x)) return x.toString();
+    return x.toFixed(2).replace(/\.?0+$/, '').replace('.', '{,}');
+}
+function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+// ======== TEORETICKE OTAZKY ========
+const theoryPool = [
+    {
+        "id": "t1",
+        "type": "concept",
+        "cs": {
+            "q": "Co platí pro souřadnice každého bodu grafu nepřímé úměrnosti $y=\\frac kx$?",
+            "o": [
+                "součin $x\\cdot y$ je roven $k$",
+                "podíl $\\frac yx$ je roven $k$",
+                "součet $x+y$ je roven $k$",
+                "rozdíl $y-x$ je roven $k$"
+            ],
+            "h": "Z předpisu y = k/x vynásob obě strany číslem x.",
+            "e": "Vynásobením rovnosti $y=\\frac kx$ číslem $x$ dostaneme $x\\cdot y=k$: součin souřadnic je stálý. Stálý podíl $\\frac yx$ má přímá úměrnost.",
+            "a": "součin $x\\cdot y$ je roven $k$"
+        },
+        "fr": {
+            "q": "Que vérifient les coordonnées de tout point de la courbe d'une proportionnalité inverse $y=\\frac kx$ ?",
+            "o": [
+                "le produit $x\\cdot y$ est égal à $k$",
+                "le quotient $\\frac yx$ est égal à $k$",
+                "la somme $x+y$ est égale à $k$",
+                "la différence $y-x$ est égale à $k$"
+            ],
+            "h": "Dans l'expression y = k/x, multiplie les deux membres par x.",
+            "e": "En multipliant l'égalité $y=\\frac kx$ par $x$, on obtient $x\\cdot y=k$ : le produit des coordonnées est constant. C'est pour la proportionnalité que le quotient $\\frac yx$ est constant.",
+            "a": "le produit $x\\cdot y$ est égal à $k$"
+        }
+    },
+    {
+        "id": "t2",
+        "type": "concept",
+        "cs": {
+            "q": "Ve kterých kvadrantech leží graf funkce $y=\\frac kx$ pro $k\\lt0$?",
+            "o": [
+                "ve II. a IV. kvadrantu",
+                "v I. a III. kvadrantu",
+                "v I. a II. kvadrantu",
+                "ve III. a IV. kvadrantu"
+            ],
+            "h": "Pro k < 0 mají souřadnice x a y opačná znaménka.",
+            "e": "Z rovnosti $x\\cdot y=k\\lt0$ plyne, že $x$ a $y$ mají opačná znaménka. Takové body leží ve II. kvadrantu ($x\\lt0$, $y\\gt0$) a ve IV. kvadrantu ($x\\gt0$, $y\\lt0$).",
+            "a": "ve II. a IV. kvadrantu"
+        },
+        "fr": {
+            "q": "Dans quels quadrants se trouve la courbe de la fonction $y=\\frac kx$ pour $k\\lt0$ ?",
+            "o": [
+                "dans les quadrants II et IV",
+                "dans les quadrants I et III",
+                "dans les quadrants I et II",
+                "dans les quadrants III et IV"
+            ],
+            "h": "Pour k < 0, les coordonnées x et y sont de signes contraires.",
+            "e": "L'égalité $x\\cdot y=k\\lt0$ montre que $x$ et $y$ sont de signes contraires. Ces points sont situés dans le quadrant II ($x\\lt0$, $y\\gt0$) et dans le quadrant IV ($x\\gt0$, $y\\lt0$).",
+            "a": "dans les quadrants II et IV"
+        }
+    },
+    {
+        "id": "t3",
+        "type": "concept",
+        "cs": {
+            "q": "Které tvrzení o funkci $y=\\frac2x$ je pravdivé?",
+            "o": [
+                "je klesající na každém z intervalů $(-\\infty;0)$ a $(0;\\infty)$, ale ne na celém $\\mathbb R\\setminus\\{0\\}$",
+                "je klesající na celém definičním oboru $\\mathbb R\\setminus\\{0\\}$",
+                "je rostoucí na každém z intervalů $(-\\infty;0)$ a $(0;\\infty)$",
+                "má maximum v bodě $x=1$"
+            ],
+            "h": "Porovnej hodnoty f(−1) a f(1).",
+            "e": "Na každém z intervalů hodnoty klesají, ale $-1\\lt1$ a přitom $f(-1)=-2\\lt f(1)=2$. Funkce proto není klesající na celém definičním oboru. Extrémy nepřímá úměrnost nemá.",
+            "a": "je klesající na každém z intervalů $(-\\infty;0)$ a $(0;\\infty)$, ale ne na celém $\\mathbb R\\setminus\\{0\\}$"
+        },
+        "fr": {
+            "q": "Quelle affirmation sur la fonction $y=\\frac2x$ est vraie ?",
+            "o": [
+                "elle est décroissante sur chacun des intervalles $(-\\infty;0)$ et $(0;\\infty)$, mais pas sur tout $\\mathbb R\\setminus\\{0\\}$",
+                "elle est décroissante sur tout son ensemble de définition $\\mathbb R\\setminus\\{0\\}$",
+                "elle est croissante sur chacun des intervalles $(-\\infty;0)$ et $(0;\\infty)$",
+                "elle a un maximum en $x=1$"
+            ],
+            "h": "Compare les valeurs f(−1) et f(1).",
+            "e": "Sur chacun des intervalles, les valeurs diminuent, mais $-1\\lt1$ et pourtant $f(-1)=-2\\lt f(1)=2$. La fonction n'est donc pas décroissante sur tout son ensemble de définition. Une proportionnalité inverse n'a pas d'extremum.",
+            "a": "elle est décroissante sur chacun des intervalles $(-\\infty;0)$ et $(0;\\infty)$, mais pas sur tout $\\mathbb R\\setminus\\{0\\}$"
+        }
+    },
+    {
+        "id": "t4",
+        "type": "concept",
+        "cs": {
+            "q": "Ve kterých kvadrantech leží graf funkce $y=\\left|\\frac kx\\right|$ (pro libovolné $k\\neq0$)?",
+            "o": [
+                "v I. a II. kvadrantu",
+                "v I. a III. kvadrantu",
+                "ve II. a IV. kvadrantu",
+                "záleží na znaménku $k$"
+            ],
+            "h": "Absolutní hodnota je vždy nezáporná.",
+            "e": "Hodnoty $\\left|\\frac kx\\right|$ jsou kladné, graf proto leží nad osou $x$, tedy v I. a II. kvadrantu. Část grafu pod osou $x$ se překlopí nahoru, na znaménku $k$ nezáleží.",
+            "a": "v I. a II. kvadrantu"
+        },
+        "fr": {
+            "q": "Dans quels quadrants se trouve la courbe de la fonction $y=\\left|\\frac kx\\right|$ (pour tout $k\\neq0$) ?",
+            "o": [
+                "dans les quadrants I et II",
+                "dans les quadrants I et III",
+                "dans les quadrants II et IV",
+                "cela dépend du signe de $k$"
+            ],
+            "h": "Une valeur absolue est toujours positive ou nulle.",
+            "e": "Les valeurs $\\left|\\frac kx\\right|$ sont positives : la courbe est donc au-dessus de l'axe des abscisses, dans les quadrants I et II. La partie située au-dessous de l'axe est repliée vers le haut ; le signe de $k$ n'a pas d'importance.",
+            "a": "dans les quadrants I et II"
+        }
+    },
+    {
+        "id": "t5",
+        "type": "concept",
+        "cs": {
+            "q": "Co vznikne, je-li v předpisu $y=\\frac{ax+b}{cx+d}$ splněno $c\\neq0$, ale $ad-bc=0$?",
+            "o": [
+                "konstantní funkce, jejímž grafem je přímka bez jednoho bodu",
+                "hyperbola",
+                "lineární funkce s nenulovou směrnicí",
+                "nepřímá úměrnost"
+            ],
+            "h": "Zkus například y = (2x + 8)/(x + 4).",
+            "e": "Je-li $ad-bc=0$, je čitatel násobkem jmenovatele a zlomek lze zkrátit, např. $\\frac{2x+8}{x+4}=2$ pro $x\\neq-4$. Grafem je přímka bez bodu $[-4;2]$, nikoli hyperbola.",
+            "a": "konstantní funkce, jejímž grafem je přímka bez jednoho bodu"
+        },
+        "fr": {
+            "q": "Qu'obtient-on si, dans l'expression $y=\\frac{ax+b}{cx+d}$, on a $c\\neq0$ mais $ad-bc=0$ ?",
+            "o": [
+                "une fonction constante, dont la courbe est une droite privée d'un point",
+                "une hyperbole",
+                "une fonction affine de coefficient directeur non nul",
+                "une proportionnalité inverse"
+            ],
+            "h": "Essaie par exemple y = (2x + 8)/(x + 4).",
+            "e": "Si $ad-bc=0$, le numérateur est un multiple du dénominateur et la fraction se simplifie, par exemple $\\frac{2x+8}{x+4}=2$ pour $x\\neq-4$. La courbe est une droite privée du point $[-4;2]$, et non une hyperbole.",
+            "a": "une fonction constante, dont la courbe est une droite privée d'un point"
+        }
+    },
+    {
+        "id": "t6",
+        "type": "concept",
+        "cs": {
+            "q": "Jaké asymptoty má graf funkce $y=\\frac{k}{x-m}+n$?",
+            "o": [
+                "$x=m$ a $y=n$",
+                "$x=n$ a $y=m$",
+                "$x=-m$ a $y=n$",
+                "osy $x$ a $y$"
+            ],
+            "h": "Graf vznikl posunutím hyperboly y = k/x, jejíž asymptoty jsou osy.",
+            "e": "Graf vznikne posunutím hyperboly $y=\\frac kx$ o $m$ ve směru osy $x$ a o $n$ ve směru osy $y$. Spolu s ním se posunou i asymptoty: $x=m$ a $y=n$.",
+            "a": "$x=m$ a $y=n$"
+        },
+        "fr": {
+            "q": "Quelles sont les asymptotes de la courbe de la fonction $y=\\frac{k}{x-m}+n$ ?",
+            "o": [
+                "$x=m$ et $y=n$",
+                "$x=n$ et $y=m$",
+                "$x=-m$ et $y=n$",
+                "les axes du repère"
+            ],
+            "h": "La courbe est obtenue par translation de l'hyperbole y = k/x, dont les asymptotes sont les axes.",
+            "e": "La courbe s'obtient par translation de l'hyperbole $y=\\frac kx$ de $m$ dans la direction de l'axe des abscisses et de $n$ dans celle de l'axe des ordonnées. Les asymptotes sont translatées de la même façon : $x=m$ et $y=n$.",
+            "a": "$x=m$ et $y=n$"
+        }
+    },
+    {
+        "id": "t7",
+        "type": "concept",
+        "cs": {
+            "q": "Jak vznikne graf funkce $y=\\frac{3}{x+2}$ z grafu funkce $y=\\frac3x$?",
+            "o": [
+                "posunutím o $2$ doleva",
+                "posunutím o $2$ doprava",
+                "posunutím o $2$ nahoru",
+                "posunutím o $2$ dolů"
+            ],
+            "h": "Zapiš jmenovatel ve tvaru x − m.",
+            "e": "Platí $x+2=x-(-2)$, tedy $m=-2$. Graf se posune o $2$ ve směru osy $x$ doleva; svislou asymptotou je přímka $x=-2$.",
+            "a": "posunutím o $2$ doleva"
+        },
+        "fr": {
+            "q": "Comment obtient-on la courbe de la fonction $y=\\frac{3}{x+2}$ à partir de celle de $y=\\frac3x$ ?",
+            "o": [
+                "par une translation de $2$ vers la gauche",
+                "par une translation de $2$ vers la droite",
+                "par une translation de $2$ vers le haut",
+                "par une translation de $2$ vers le bas"
+            ],
+            "h": "Écris le dénominateur sous la forme x − m.",
+            "e": "On a $x+2=x-(-2)$, donc $m=-2$. La courbe est translatée de $2$ vers la gauche ; l'asymptote verticale est la droite $x=-2$.",
+            "a": "par une translation de $2$ vers la gauche"
+        }
+    },
+    {
+        "id": "t8",
+        "type": "concept",
+        "cs": {
+            "q": "Patří nulový bod jmenovatele do řešení nerovnice $\\frac{ax+b}{cx+d}\\geq0$?",
+            "o": [
+                "ne, nikdy – funkce v něm není definována",
+                "ano, vždy",
+                "ano, ale jen u neostré nerovnosti",
+                "záleží na znaménku čitatele"
+            ],
+            "h": "Lze zlomek se jmenovatelem rovným nule vůbec vyčíslit?",
+            "e": "V nulovém bodě jmenovatele výraz není definován, takové číslo proto nikdy není řešením nerovnice. Do řešení neostré nerovnice může patřit jen nulový bod čitatele.",
+            "a": "ne, nikdy – funkce v něm není definována"
+        },
+        "fr": {
+            "q": "La valeur qui annule le dénominateur est-elle une solution de l'inéquation $\\frac{ax+b}{cx+d}\\geq0$ ?",
+            "o": [
+                "non, jamais – la fonction n'y est pas définie",
+                "oui, toujours",
+                "oui, mais seulement pour une inéquation large",
+                "cela dépend du signe du numérateur"
+            ],
+            "h": "Peut-on calculer une fraction dont le dénominateur est nul ?",
+            "e": "En la valeur qui annule le dénominateur, l'expression n'est pas définie : ce nombre n'est donc jamais une solution de l'inéquation. Seule la valeur qui annule le numérateur peut être une solution d'une inéquation large.",
+            "a": "non, jamais – la fonction n'y est pas définie"
+        }
+    }
+];
+
+// ======== VYPOCETNI ULOHY ========
+function sgnTerm(k, body, first){
+    if (k === 0) return '';
+    const coef = body === '' ? String(Math.abs(k)) : (Math.abs(k) === 1 ? '' : String(Math.abs(k)));
+    if (first) return (k < 0 ? '-' : '') + coef + body;
+    return (k < 0 ? '-' : '+') + coef + body;
+}
+function polyLin(a, b){ const s = sgnTerm(a, 'x', true) + sgnTerm(b, '', a === 0); return s === '' ? '0' : s; }
+function gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ [a, b] = [b, a % b]; } return a || 1; }
+function frac(p, q){ if (q < 0){ p = -p; q = -q; } const g = gcd(p, q); p /= g; q /= g; return q === 1 ? String(p) : (p < 0 ? '-' : '') + '\\frac{' + Math.abs(p) + '}{' + q + '}'; }
+function ratTex(a, b, c, d){ return '\\dfrac{' + polyLin(a, b) + '}{' + polyLin(c, d) + '}'; }
+function xm(m){ return m === 0 ? 'x' : 'x' + (m > 0 ? '-' : '+') + Math.abs(m); }
+function nTerm(n){ return n === 0 ? '' : (n > 0 ? '+' : '-') + Math.abs(n); }
+function hypTex(k, m, n){ return (k < 0 ? '-' : '') + '\\dfrac{' + Math.abs(k) + '}{' + xm(m) + '}' + nTerm(n); }
+function par(v){ return v < 0 ? '(' + v + ')' : String(v); }
+function nz(lo, hi){ let v; do { v = randInt(lo, hi); } while (v === 0); return v; }
+function pt(x, y){ return '$[' + x + ';' + y + ']$'; }
+const SG_TEX = { lt: '\\lt0', le: '\\leq0', gt: '\\gt0', ge: '\\geq0' };
+
+const M2_OPTS = ['$0$', '$1$', '$2$', '$3$'];
+const M6_OPTS_CS = ['ano', 'ne', 'nelze rozhodnout bez grafu', 'záleží na znaménku $k$'];
+const M6_OPTS_FR = ['oui', 'non', 'impossible à décider sans la courbe', 'cela dépend du signe de $k$'];
+
+const mathPool = [
+    { id: 'm1', type: 'math',
+        cs: { q: "Graf nepřímé úměrnosti $y=\\frac kx$ prochází bodem $[{p};{q}]$. Urči koeficient $k$.",
+              h: "Pro každý bod grafu platí x · y = k.",
+              e: "{eCs}" },
+        fr: { q: "La courbe d'une proportionnalité inverse $y=\\frac kx$ passe par le point $[{p};{q}]$. Détermine le coefficient $k$.",
+              h: "Pour tout point de la courbe, on a x · y = k.",
+              e: "{eFr}" },
+        params: () => {
+            let p, q;
+            do { p = nz(-6, 6); q = nz(-6, 6); } while (Math.abs(p) === 1 || Math.abs(q) === 1 || Math.abs(p) === Math.abs(q));
+            const k = p * q;
+            const kTex = k < 0 ? '-\\frac{' + (-k) + '}{x}' : '\\frac{' + k + '}{x}';
+            const eCs = 'Pro každý bod grafu platí $x\\cdot y=k$, tedy $k=' + p + '\\cdot' + par(q) + '=' + k + '$. Předpis funkce je $y=' + kTex + '$.';
+            const eFr = 'Pour tout point de la courbe, $x\\cdot y=k$, donc $k=' + p + '\\cdot' + par(q) + '=' + k + '$. L\'expression de la fonction est $y=' + kTex + '$.';
+            return { p, q, k, eCs, eFr };
+        },
+        solve: (p) => ({ correct: '$k=' + p.k + '$' }),
+        wrongOptions: (p, sol) => {
+            const set = new Set([sol.correct]);
+            [-p.k, p.p + p.q, p.p - p.q, p.q - p.p, p.k + 1, p.k - 1, 2 * p.k].forEach(v => { if (set.size < 4) set.add('$k=' + v + '$'); });
+            return [...set];
+        } },
+
+    { id: 'm2', type: 'math', category: true,
+        cs: { q: "Kolik společných bodů má graf funkce $y={F}$ se souřadnicovými osami?",
+              h: "S osou y: dosaď x = 0 (pokud smíš). S osou x: polož y = 0. Pozor na asymptoty.",
+              e: "{expl}" },
+        fr: { q: "Combien de points communs la courbe de la fonction $y={F}$ a-t-elle avec les axes du repère ?",
+              h: "Avec l'axe des ordonnées : remplace x par 0 (si c'est permis). Avec l'axe des abscisses : pose y = 0. Attention aux asymptotes.",
+              e: "{expl}" },
+        params: () => {
+            const kind = randInt(0, 3);
+            let k, m, n;
+            if (kind === 0) { k = nz(-6, 6); m = 0; n = 0; }
+            else if (kind === 1) {
+                k = nz(-6, 6);
+                if (Math.random() < 0.5) { m = 0; n = nz(-4, 4); } else { m = nz(-4, 4); n = 0; }
+            } else if (kind === 2) {
+                do { m = nz(-3, 3); n = nz(-3, 3); } while (Math.abs(m * n) > 6);
+                k = m * n;
+            } else {
+                do { k = nz(-6, 6); m = nz(-4, 4); n = nz(-4, 4); } while (k === m * n);
+            }
+            const F = hypTex(k, m, n);
+            const count = (m === 0 && n === 0) ? 0 : (m === 0 || n === 0 || k === m * n) ? 1 : 2;
+            const pyTex = m === 0 ? null : '[0;' + frac(n * m - k, m) + ']';
+            const pxTex = n === 0 ? null : '[' + frac(m * n - k, n) + ';0]';
+            const yCs = m === 0 ? 'pro $x=0$ funkce není definována, osa $y$ je asymptotou' : 'průsečík $' + pyTex + '$';
+            const xCs = n === 0 ? 'přímka $y=0$ je asymptotou, graf osu $x$ neprotne' : 'průsečík $' + pxTex + '$';
+            const yFr = m === 0 ? 'la fonction n\'est pas définie pour $x=0$, l\'axe des ordonnées est une asymptote' : 'point d\'intersection $' + pyTex + '$';
+            const xFr = n === 0 ? 'la droite $y=0$ est une asymptote, la courbe ne coupe pas l\'axe des abscisses' : 'point d\'intersection $' + pxTex + '$';
+            const same = (kind === 2);
+            const eCs = 'S osou $y$: ' + yCs + '. S osou $x$: ' + xCs + '.' + (same ? ' Oba průsečíky splývají v počátku $[0;0]$.' : '') + ' Počet společných bodů je $' + count + '$.';
+            const eFr = 'Avec l\'axe des ordonnées : ' + yFr + '. Avec l\'axe des abscisses : ' + xFr + '.' + (same ? ' Les deux points sont confondus avec l\'origine $[0;0]$.' : '') + ' Le nombre de points communs est $' + count + '$.';
+            return { F, count, eCs, eFr };
+        },
+        solve: (p) => ({ idx: p.count, explCs: p.eCs, explFr: p.eFr }),
+        optionsCs: M2_OPTS, optionsFr: M2_OPTS },
+
+    { id: 'm3', type: 'math',
+        cs: { q: "Urči asymptoty grafu funkce $y={F}$.",
+              h: "Svislá asymptota prochází nulovým bodem jmenovatele; vodorovnou najdeš po úpravě na tvar k/(x − m) + n.",
+              e: "{eCs}" },
+        fr: { q: "Détermine les asymptotes de la courbe de la fonction $y={F}$.",
+              h: "L'asymptote verticale passe par la valeur qui annule le dénominateur ; on trouve l'asymptote horizontale après avoir écrit l'expression sous la forme k/(x − m) + n.",
+              e: "{eFr}" },
+        params: () => {
+            let m, n;
+            do { m = nz(-5, 5); n = nz(-5, 5); } while (Math.abs(m) === Math.abs(n));
+            const k = nz(-6, 6);
+            const F = ratTex(n, k - n * m, 1, -m);
+            const H = hypTex(k, m, n);
+            const eCs = 'Jmenovatel je nulový pro $x=' + m + '$, to je svislá asymptota. Úpravou čitatele dostaneme $' + F + '=' + H + '$, vodorovná asymptota je tedy $y=' + n + '$.';
+            const eFr = 'Le dénominateur s\'annule pour $x=' + m + '$ : c\'est l\'asymptote verticale. En transformant le numérateur, on obtient $' + F + '=' + H + '$ ; l\'asymptote horizontale est donc $y=' + n + '$.';
+            return { m, n, F, eCs, eFr };
+        },
+        solve: (p) => ({ correct: '$x=' + p.m + '$, $y=' + p.n + '$' }),
+        wrongOptions: (p, sol) => {
+            const set = new Set([sol.correct]);
+            [[p.n, p.m], [-p.m, p.n], [p.m, -p.n], [-p.m, -p.n]].forEach(([a, b]) => { if (set.size < 4) set.add('$x=' + a + '$, $y=' + b + '$'); });
+            return [...set];
+        } },
+
+    { id: 'm4', type: 'math',
+        cs: { q: "Urči průsečík grafu funkce $y={F}$ s osou $x$.",
+              h: "Na ose x je y = 0; zlomek je nulový, je-li nulový jeho čitatel.",
+              e: "{eCs}" },
+        fr: { q: "Détermine le point d'intersection de la courbe de la fonction $y={F}$ avec l'axe des abscisses.",
+              h: "Sur l'axe des abscisses, y = 0 ; une fraction est nulle si son numérateur est nul.",
+              e: "{eFr}" },
+        params: () => {
+            let r, a, c, d, b;
+            do {
+                r = nz(-5, 5); a = randChoice([-3, -2, -1, 1, 2, 3]); c = randChoice([1, 2]); d = randInt(-6, 6);
+                b = -a * r;
+            } while (a * d - b * c === 0 || c * r + d === 0 || d === 0);
+            const F = ratTex(a, b, c, d);
+            const den = c * r + d;
+            const eCs = 'Na ose $x$ je $y=0$. Zlomek je nulový, je-li nulový čitatel: $' + polyLin(a, b) + '=0$, tedy $x=' + r + '$. Jmenovatel je pro $x=' + r + '$ roven $' + den + '\\neq0$, průsečík je $P_x[' + r + ';0]$.';
+            const eFr = 'Sur l\'axe des abscisses, $y=0$. La fraction est nulle si le numérateur est nul : $' + polyLin(a, b) + '=0$, donc $x=' + r + '$. Pour $x=' + r + '$, le dénominateur vaut $' + den + '\\neq0$ ; le point d\'intersection est $P_x[' + r + ';0]$.';
+            return { r, a, b, c, d, F, eCs, eFr };
+        },
+        solve: (p) => ({ correct: pt(p.r, 0) }),
+        wrongOptions: (p, sol) => {
+            const set = new Set([sol.correct]);
+            [pt(-p.r, 0), pt(frac(-p.d, p.c), 0), pt(0, frac(p.b, p.d)), pt(0, p.r), pt(p.r + 1, 0)].forEach(x => { if (set.size < 4) set.add(x); });
+            return [...set];
+        } },
+
+    { id: 'm5', type: 'math',
+        cs: { q: "Vyřeš nerovnici ${F}{SG}$.",
+              h: "Znaménko se mění jen v nulovém bodě čitatele a jmenovatele. Nulový bod jmenovatele do řešení nikdy nepatří.",
+              e: "{eCs}" },
+        fr: { q: "Résous l'inéquation ${F}{SG}$.",
+              h: "Le signe ne change qu'en la valeur qui annule le numérateur et en celle qui annule le dénominateur. Cette dernière n'est jamais une solution.",
+              e: "{eFr}" },
+        params: () => {
+            let p, q;
+            do { p = randInt(-5, 5); q = randInt(-5, 5); } while (p === q);
+            const sg = randChoice(['lt', 'le', 'gt', 'ge']);
+            const closed = sg === 'le' || sg === 'ge';
+            const above = sg === 'gt' || sg === 'ge';
+            const r1 = Math.min(p, q), r2 = Math.max(p, q);
+            const F = '\\dfrac{' + polyLin(1, -p) + '}{' + polyLin(1, -q) + '}';
+            const ans = intervalTex(above, closed, p, r1, r2);
+            const eCs = 'Nulový bod čitatele je $' + p + '$, nulový bod jmenovatele $' + q + '$. Výraz je kladný vlevo od $' + r1 + '$ a vpravo od $' + r2 + '$, mezi nimi je záporný. Hledáme, kde je výraz ' + (above ? 'kladný' : 'záporný') + (closed ? ' nebo nulový' : '') + '. ' + (closed ? 'Číslo $' + p + '$ do řešení patří, číslo $' + q + '$ ne.' : 'Krajní body do řešení nepatří.') + ' $K=' + ans + '$.';
+            const eFr = 'La valeur qui annule le numérateur est $' + p + '$, celle qui annule le dénominateur est $' + q + '$. L\'expression est positive à gauche de $' + r1 + '$ et à droite de $' + r2 + '$, négative entre les deux. On cherche où l\'expression est ' + (above ? 'positive' : 'négative') + (closed ? ' ou nulle' : '') + '. ' + (closed ? 'Le nombre $' + p + '$ est une solution, le nombre $' + q + '$ ne l\'est pas.' : 'Les bornes ne sont pas des solutions.') + ' $S=' + ans + '$.';
+            return { p, q, r1, r2, closed, above, F, SG: SG_TEX[sg], eCs, eFr };
+        },
+        solve: (p) => ({ correct: '$' + intervalTex(p.above, p.closed, p.p, p.r1, p.r2) + '$' }),
+        wrongOptions: (p, sol) => {
+            const all = [[true, true], [true, false], [false, true], [false, false]].map(([ab, cl]) => '$' + intervalTex(ab, cl, p.p, p.r1, p.r2) + '$');
+            return [sol.correct, ...all.filter(x => x !== sol.correct)];
+        } },
+
+    { id: 'm6', type: 'math', category: true,
+        cs: { q: "Leží bod $[{x0};{y0}]$ na grafu funkce $y={F}$?",
+              h: "Dosaď x-ovou souřadnici bodu do předpisu a porovnej výsledek s y-ovou souřadnicí.",
+              e: "{expl}" },
+        fr: { q: "Le point $[{x0};{y0}]$ appartient-il à la courbe de la fonction $y={F}$ ?",
+              h: "Remplace x par l'abscisse du point dans l'expression et compare le résultat avec l'ordonnée.",
+              e: "{expl}" },
+        params: () => {
+            const k = randChoice([-6, -4, -3, -2, 2, 3, 4, 6]);
+            const m = randInt(-4, 4), n = randInt(-4, 4);
+            const divs = [1, 2, 3, 6].filter(t => Math.abs(k) % t === 0);
+            const t = randChoice(divs) * randChoice([-1, 1]);
+            const x0 = m + t;
+            const yt = k / t + n;
+            const valid = Math.random() < 0.5;
+            const y0 = valid ? yt : yt + randChoice([-2, -1, 1, 2]);
+            const F = hypTex(k, m, n);
+            const calc = '\\dfrac{' + k + '}{' + par(x0) + nTerm(-m) + '}' + nTerm(n) + '=\\dfrac{' + k + '}{' + t + '}' + nTerm(n) + '=' + yt;
+            const eCs = 'Dosadíme $x=' + x0 + '$: $y=' + calc + '$. ' + (valid ? 'Výsledek se rovná y-ové souřadnici bodu, bod na grafu leží, odpověď je ano.' : 'Výsledek se liší od y-ové souřadnice $' + y0 + '$, bod na grafu neleží, odpověď je ne.');
+            const eFr = 'On remplace $x$ par $' + x0 + '$ : $y=' + calc + '$. ' + (valid ? 'Le résultat est égal à l\'ordonnée du point : le point appartient à la courbe, la réponse est oui.' : 'Le résultat est différent de l\'ordonnée $' + y0 + '$ : le point n\'appartient pas à la courbe, la réponse est non.');
+            return { x0, y0, F, valid, eCs, eFr };
+        },
+        solve: (p) => ({ idx: p.valid ? 0 : 1, explCs: p.eCs, explFr: p.eFr }),
+        optionsCs: M6_OPTS_CS, optionsFr: M6_OPTS_FR }
+];
+function intervalTex(above, closed, p, r1, r2){
+    const lb = (r) => (closed && r === p) ? '\\langle ' : '(';
+    const rb = (r) => (closed && r === p) ? '\\rangle' : ')';
+    if (above) return '(-\\infty;' + r1 + rb(r1) + '\\cup' + lb(r2) + r2 + ';\\infty)';
+    return lb(r1) + r1 + ';' + r2 + rb(r2);
+}
+
+function fillTemplate(text, dict) {
+    return text.replace(/\{(\w+)\}/g, (_, k) => (typeof dict[k] === 'number' ? fmt(dict[k]) : dict[k]));
+}
+
+function prepareQuestion(template, lang) {
+    const other = lang === 'cs' ? 'fr' : 'cs';
+    let q = JSON.parse(JSON.stringify(template[lang]));
+    let tr = JSON.parse(JSON.stringify(template[other]));
+
+    if (template.type === 'math') {
+        const p = template.params();
+        const sol = template.solve(p);
+        if (template.category) {
+            const dictCs = Object.assign({}, p, { expl: sol.explCs });
+            const dictFr = Object.assign({}, p, { expl: sol.explFr });
+            const dict = { cs: dictCs, fr: dictFr };
+            const opts = { cs: template.optionsCs, fr: template.optionsFr };
+            q.q = fillTemplate(template[lang].q, dict[lang]);
+            q.e = fillTemplate(template[lang].e, dict[lang]);
+            q.o = [...opts[lang]];
+            q.a = opts[lang][sol.idx];
+            tr.q = fillTemplate(template[other].q, dict[other]);
+            tr.e = fillTemplate(template[other].e, dict[other]);
+            tr.o = [...opts[other]];
+            tr.a = opts[other][sol.idx];
+        } else {
+            const options = template.wrongOptions(p, sol);
+            const dict = Object.assign({}, p, sol);
+            [q, tr].forEach(obj => {
+                obj.q = fillTemplate(obj.q, dict);
+                obj.e = fillTemplate(obj.e, dict);
+                obj.a = sol.correct;
+                obj.o = [...options];
+            });
+        }
+    }
+
+    // jedno sdilene promichani poradi moznosti pro obe jazykove verze
+    const order = shuffleArray([...Array(q.o.length).keys()]);
+    q.o = order.map(i => q.o[i]);
+    tr.o = order.map(i => tr.o[i]);
+
+    return Object.assign({}, q, { type: template.type, lang: lang, translation: tr, id: template.id });
+}
+
+function generateBalancedQuiz() {
+    const sTheory = shuffleArray([...theoryPool]);
+    const sMath = shuffleArray([...mathPool]);
+
+    const selected = [];
+    for (let i = 0; i < N_THEORY; i++) {
+        selected.push(prepareQuestion(sTheory[i % sTheory.length], i % 2 === 0 ? 'fr' : 'cs'));
+    }
+    for (let i = 0; i < N_MATH; i++) {
+        selected.push(prepareQuestion(sMath[i % sMath.length], i % 2 === 0 ? 'cs' : 'fr'));
+    }
+    return shuffleArray(selected);
+}
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let sessionQuestions = [];
+        let userAnswers = [];
+        let translationUsedCount = 0;
+        let hintUsedCount = 0;
+        let isTranslated = false;
+        let answeredIndex = null;
+        let answeredCorrect = null;
+
+        function startQuiz() {
+            sessionQuestions = generateBalancedQuiz();
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            translationUsedCount = 0;
+            hintUsedCount = 0;
+            document.getElementById('score-text').textContent = 'Body: 0';
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        function showQuestion() {
+            const q = sessionQuestions[currentQuestionIndex];
+            isTranslated = false;
+            answeredIndex = null;
+            answeredCorrect = null;
+
+            const transBtn = document.getElementById('translate-btn');
+            if (q.lang === 'cs') {
+                transBtn.classList.add('hidden-el');
+            } else {
+                transBtn.classList.remove('hidden-el');
+            }
+
+            document.getElementById('lang-tag').textContent = q.lang === 'cs' ? '🇨🇿 CZ' : '🇫🇷 FR';
+            document.getElementById('type-tag').textContent = q.type === 'math' ? 'Úloha' : 'Teorie';
+            document.getElementById('progress-text').textContent = `Otázka ${currentQuestionIndex + 1} / ${TOTAL_QUESTIONS}`;
+
+            document.getElementById('hint-box').classList.add('hidden');
+            document.getElementById('hint-btn').classList.remove('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('feedback-area').classList.add('hidden');
+
+            renderContent();
+        }
+
+        function renderContent() {
+            const q = sessionQuestions[currentQuestionIndex];
+            const data = isTranslated ? q.translation : q;
+
+            document.getElementById('question-title').innerHTML = data.q;
+            document.getElementById('question-title').className = isTranslated ? "text-xl font-bold leading-snug text-violet-700" : "text-xl font-bold leading-snug text-slate-900";
+
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+            data.o.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 border-2 border-slate-200 rounded-xl hover:bg-slate-50 hover:border-violet-300 font-medium fade-in";
+                btn.innerHTML = opt;
+                btn.dataset.optText = opt;
+                btn.dataset.idx = idx;
+                if (answeredIndex !== null) {
+                    btn.disabled = true;
+                    if (opt === data.a) btn.classList.add('correct');
+                    else if (idx === answeredIndex) btn.classList.add('wrong');
+                } else {
+                    btn.onclick = () => checkAnswer(btn, idx);
+                }
+                grid.appendChild(btn);
+            });
+
+            if (!document.getElementById('hint-box').classList.contains('hidden')) {
+                document.getElementById('hint-box').innerHTML = data.h;
+            }
+            if (answeredIndex !== null) {
+                document.getElementById('feedback-explanation').innerHTML = data.e;
+            }
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([document.getElementById('question-title'), document.getElementById('options-grid'), document.getElementById('hint-box'), document.getElementById('feedback-explanation')]).catch(err => console.warn('MathJax error:', err));
+            }
+        }
+
+        function toggleTranslation() {
+            if (!isTranslated) translationUsedCount++;
+            isTranslated = !isTranslated;
+            renderContent();
+        }
+
+        function showHint() {
+            hintUsedCount++;
+            const q = sessionQuestions[currentQuestionIndex];
+            const data = isTranslated ? q.translation : q;
+            const hb = document.getElementById('hint-box');
+            hb.innerHTML = data.h;
+            hb.classList.remove('hidden');
+            document.getElementById('hint-btn').classList.add('hidden');
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([hb]).catch(err => console.warn('MathJax error:', err));
+            }
+        }
+
+        function checkAnswer(btn, idx) {
+            if (answeredIndex !== null) return;
+            const q = sessionQuestions[currentQuestionIndex];
+            const data = isTranslated ? q.translation : q;
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            const selected = data.o[idx];
+            const isCorrect = (selected === data.a);
+            answeredIndex = idx;
+            answeredCorrect = isCorrect;
+            if (isCorrect) { btn.classList.add('correct'); score++; }
+            else {
+                btn.classList.add('wrong');
+                allBtns.forEach(b => { if (b.dataset.optText === data.a) b.classList.add('correct'); });
+            }
+
+            document.getElementById('feedback-status').textContent = isCorrect ? "Správně!" : "Chyba";
+            document.getElementById('feedback-status').className = isCorrect ? "font-bold text-emerald-600" : "font-bold text-red-600";
+            document.getElementById('feedback-explanation').innerHTML = data.e;
+
+            const fa = document.getElementById('feedback-area');
+            fa.className = `mt-6 p-4 rounded-xl border-2 fade-in ${isCorrect ? 'bg-emerald-50 border-emerald-100' : 'bg-red-50 border-red-100'}`;
+            fa.classList.remove('hidden');
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([document.getElementById('feedback-explanation')]).catch(err => console.warn('MathJax error:', err));
+            }
+
+            userAnswers.push({ type: q.type, correct: isCorrect, id: q.id });
+            document.getElementById('score-text').textContent = `Body: ${score}`;
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < TOTAL_QUESTIONS) showQuestion(); else finishQuiz();
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            const p = Math.round((score / TOTAL_QUESTIONS) * 100);
+            document.getElementById('final-score').textContent = `${p}%`;
+            document.getElementById('final-grade').textContent = `Známka: ${p >= 85 ? "1" : p >= 70 ? "2" : p >= 50 ? "3" : p >= 30 ? "4" : "5"}`;
+            generateOwnAnalysis(p);
+        }
+
+        function generateOwnAnalysis(percent) {
+            const stats = userAnswers.reduce((acc, curr) => {
+                acc[curr.type].total++;
+                if (curr.correct) acc[curr.type].correct++;
+                return acc;
+            }, { concept: { total: 0, correct: 0 }, math: { total: 0, correct: 0 } });
+
+            const theoryCorrect = stats.concept.correct;
+            const theoryTotal = stats.concept.total;
+            const mathCorrect = stats.math.correct;
+            const mathTotal = stats.math.total;
+            const theoryPercent = theoryTotal > 0 ? Math.round((theoryCorrect / theoryTotal) * 100) : 0;
+            const mathPercent = mathTotal > 0 ? Math.round((mathCorrect / mathTotal) * 100) : 0;
+
+            const wrongIds = userAnswers.filter(a => !a.correct).map(a => a.id);
+            const invWrong = wrongIds.some(id => ['t1', 't2', 't3', 't4', 'm1'].includes(id));
+            const homWrong = wrongIds.some(id => ['t5', 't6', 't7', 'm3'].includes(id));
+            const graphWrong = wrongIds.some(id => ['t8', 'm2', 'm4', 'm5', 'm6'].includes(id));
+
+            let overallMsg, overallIcon;
+            if (percent >= 85) { overallMsg = "Výborně! Nepřímou úměrnost i lineární lomenou funkci ovládáš jistě, a to i francouzsky."; overallIcon = "🏆"; }
+            else if (percent >= 70) { overallMsg = "Dobrá práce! Hyperbolu a její asymptoty zvládáš, ale ještě je co zlepšovat."; overallIcon = "💪"; }
+            else if (percent >= 50) { overallMsg = "Základní přehled máš, ale doporučuji si zopakovat úpravu předpisu na tvar $\\frac{k}{x-m}+n$ a čtení asymptot."; overallIcon = "📚"; }
+            else { overallMsg = "Je potřeba více trénovat – začni tím, že u nepřímé úměrnosti je stálý součin $x\\cdot y=k$ a že grafem je hyperbola se dvěma větvemi."; overallIcon = "🔍"; }
+
+            let strengths = [], weaknesses = [];
+            if (theoryPercent >= 70) strengths.push("Teorii zvládáš dobře – víš, jak koeficient $k$ ovlivňuje polohu hyperboly a k čemu jsou podmínky v definici.");
+            else weaknesses.push("Teorie ti dělá potíže – zopakuj si vliv koeficientu $k$, podmínky $c\\neq0$, $ad-bc\\neq0$ a posun grafu.");
+            if (mathPercent >= 70) strengths.push("Výpočty ti jdou velmi dobře – koeficient $k$, asymptoty, průsečíky i nerovnice určuješ spolehlivě!");
+            else weaknesses.push("Ve výpočtech chybuješ – procvič si úpravu předpisu, dosazování do zlomku a zápis intervalů s vyloučeným nulovým bodem jmenovatele.");
+            if (invWrong) weaknesses.push("Chyby se objevily u nepřímé úměrnosti (část A).");
+            if (homWrong) weaknesses.push("Chyby se objevily u definice a posunu lineární lomené funkce (část B).");
+            if (graphWrong) weaknesses.push("Chyby se objevily u grafu, průsečíků a nerovnic (část C).");
+            if (theoryPercent < 70 && mathPercent < 70) weaknesses.push("Celkově je potřeba zopakovat základní pojmy z této kapitoly.");
+
+            let recommendations = [];
+            if (weaknesses.length > 0) {
+                recommendations.push("Vyzkoušej si v teorii posuvník koeficientu $k$, posuvníky posunu grafu a kalkulačku lineární lomené funkce; pak se vrať k řešeným úlohám.");
+            } else {
+                recommendations.push("Skvělá práce! Kapitolu o lineární lomené funkci máš zvládnutou – můžeš si test zopakovat s jinými zadáními a pak pokračovat kapitolou Mocninné funkce.");
+            }
+            if (percent < 50) recommendations.push("Doporučuji použít kartičky k procvičení pojmů a postupů.");
+
+            let frenchMsg, frenchIcon;
+            if (translationUsedCount <= 1) { frenchMsg = "Skvěle rozumíš francouzským zadáním – překlad jsi použil/a jen výjimečně."; frenchIcon = "🇫🇷"; }
+            else if (translationUsedCount <= 3) { frenchMsg = "Francouzština ti dělá mírné potíže – zkus si zvykat na termíny jako proportionnalité inverse, fonction homographique, asymptote nebo ensemble image."; frenchIcon = "📖"; }
+            else { frenchMsg = "Hodně jsi spoléhal/a na překlad. Zkus si nejprve přečíst francouzské zadání a teprve pak přeložit."; frenchIcon = "🔁"; }
+
+            const analysisItems = [
+                { icon: overallIcon, title: "Celkové hodnocení", desc: overallMsg },
+                { icon: "📊", title: "Teorie vs. úlohy", desc: `Teorie: ${theoryCorrect}/${theoryTotal} (${theoryPercent}%) – Úlohy: ${mathCorrect}/${mathTotal} (${mathPercent}%)` },
+                { icon: "🎯", title: "Silné stránky", desc: strengths.length ? strengths.join(" ") : "Zatím nejsou zřetelné – zaměř se na systematické procvičování." },
+                { icon: "⚠️", title: "Slabé stránky", desc: weaknesses.length ? weaknesses.join(" ") : "Žádné výrazné slabiny – skvělá práce!" },
+                { icon: "💡", title: "Doporučení", desc: recommendations.join(" ") },
+                { icon: frenchIcon, title: "Práce s francouzštinou", desc: `${frenchMsg} (překlad použit ${translationUsedCount}x)` },
+                { icon: "🧠", title: "Použití nápověd", desc: `Nápovědu jsi využil/a ${hintUsedCount}x. ${hintUsedCount > 3 ? "Zkus se více spolehnout na vlastní úvahu." : "Dobře, že jsi nápovědu používal/a uvážlivě."}` }
+            ];
+
+            document.getElementById('ai-analysis').innerHTML = analysisItems.map(item => `
+                <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-xl border border-slate-200 fade-in">
+                    <span class="text-2xl">${item.icon}</span>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-800">${item.title}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([document.getElementById('ai-analysis')]).catch(err => console.warn('MathJax error:', err));
+            }
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lineární lomená funkce — Příručka</title>
+<script>
+    (function() {
+        var originalWarn = console.warn;
+        console.warn = function() {
+            if (typeof arguments[0] === 'string' && arguments[0].indexOf('cdn.tailwindcss.com') !== -1) return;
+            originalWarn.apply(console, arguments);
+        };
+    })();
+</script>
+<script src="https://cdn.tailwindcss.com/"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<script>
+    window.MathJax = {
+        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+        chtml: { scale: 0.85 },
+        options: { enableMenu: false }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .hidden { display: none !important; }
+    .def-box { border-left: 3px solid #1f1f1f; padding-left: 1rem; }
+    .warn-box { border-left: 3px solid #1f1f1f; padding-left: 1rem; background: #f5f5f4; }
+    table { display: block; overflow-x: auto; }
+    @media print {
+        .lang-switcher { display: none !important; }
+        header { background: white !important; color: black !important; }
+        body { color: black; }
+        table { display: table; }
+    }
+</style>
+</head>
+<body class="text-stone-900">
+
+<header class="bg-gradient-to-r from-violet-800 to-fuchsia-900 text-white print:hidden">
+    <div class="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <a href="rozcestnik-lomena.html" class="text-violet-200 hover:text-white text-sm">← <span id="back-label">Rozcestník</span></a>
+            <h1 id="page-title" class="font-semibold text-sm sm:text-base">Lineární lomená funkce · Příručka</h1>
+        </div>
+        <button onclick="toggleLanguagePrirucka()" class="lang-switcher bg-white/15 hover:bg-white/25 rounded-full px-4 py-1.5 text-sm font-medium flex items-center gap-2">
+            <span>🇨🇿/🇫🇷</span>
+            <span id="lang-label">FR</span>
+        </button>
+    </div>
+</header>
+
+<!-- CZ CONTENT -->
+<div id="cz-content">
+<main class="max-w-3xl mx-auto px-6 py-10 leading-relaxed">
+
+<h1 class="text-2xl font-bold mb-6">Lineární lomená funkce</h1>
+
+<p class="mb-3">Příručka shrnuje nepřímou úměrnost $y=\dfrac kx$ a lineární lomenou funkci $y=\dfrac{ax+b}{cx+d}$. Grafem obou funkcí je hyperbola. Body zapisujeme $[x;y]$, definiční obor $D(f)$, obor hodnot $H(f)$ a množinu řešení nerovnice $K$.</p>
+
+<h2 class="text-xl font-bold mt-8 mb-3">1. Nepřímá úměrnost</h2>
+
+<div class="def-box mb-3">
+    <p><b>Nepřímá úměrnost</b> je funkce daná předpisem $y=\dfrac kx$, kde $k$ je reálné číslo různé od nuly (koeficient nepřímé úměrnosti). Definičním oborem je $D(f)=\mathbb R\setminus\{0\}$.</p>
+</div>
+
+<p class="mb-3">Pro každý bod grafu platí $x\cdot y=k$: součin souřadnic je stálý. Kolikrát se zvětší $x$, tolikrát se zmenší $y$.</p>
+
+<p class="mb-3"><b>Příklad:</b> Autobus ujede 180 km. Při rychlosti $v$ trvá jízda $t=\dfrac{180}{v}$ hodin: při 30 km/h 6 h, při 45 km/h 4 h, při 90 km/h 2 h.</p>
+
+<p class="mb-3"><b>Příklad:</b> Graf nepřímé úměrnosti prochází bodem $[2;-3]$, tedy $k=2\cdot(-3)=-6$ a $y=-\dfrac6x$.</p>
+
+<div class="warn-box mb-3">
+    <p>Pro $k=0$ by vyšlo $y=0$, hodnota $y$ by na $x$ nezávisela. Proto je v definici podmínka $k\neq0$.</p>
+</div>
+
+<h2 class="text-xl font-bold mt-8 mb-3">2. Graf nepřímé úměrnosti – hyperbola</h2>
+
+<p class="mb-3">Grafem nepřímé úměrnosti je <b>hyperbola</b>, která má dvě oddělené části, <b>větve</b>. Pro $x=0$ funkce není definována, proto se větve nespojují.</p>
+
+<div class="def-box mb-3">
+    <p><b>Asymptota</b> grafu je přímka, ke které se graf neomezeně přibližuje (vzdálenost bodů grafu od ní se zmenšuje k nule). Asymptotami grafu nepřímé úměrnosti jsou souřadnicové osy. Jejich průsečík $O[0;0]$ je <b>středem hyperboly</b>, hyperbola je podle něj středově souměrná. Hyperbola své asymptoty nikdy neprotne.</p>
+</div>
+
+<p class="mb-3">Osy dělí rovinu na čtyři <b>kvadranty</b>, číslované římskými číslicemi proti směru hodinových ručiček od pravého horního: I. ($x\gt0$, $y\gt0$), II. ($x\lt0$, $y\gt0$), III. ($x\lt0$, $y\lt0$), IV. ($x\gt0$, $y\lt0$). Body na osách do žádného kvadrantu nepatří.</p>
+
+<ul class="list-disc list-inside space-y-1 mb-3">
+    <li>pro $k\gt0$ leží hyperbola v I. a III. kvadrantu,</li>
+    <li>pro $k\lt0$ leží hyperbola ve II. a IV. kvadrantu.</li>
+</ul>
+
+<h2 class="text-xl font-bold mt-8 mb-3">3. Vliv koeficientu $k$</h2>
+
+<ul class="list-disc list-inside space-y-1 mb-3">
+    <li>Znaménko $k$ určuje kvadranty, ve kterých hyperbola leží.</li>
+    <li>Velikost $|k|$ určuje, jak daleko od os se větve ohýbají: čím větší $|k|$, tím dál od počátku.</li>
+    <li>Grafy funkcí $y=\frac kx$ a $y=-\frac kx$ jsou souměrné podle osy $x$ (i podle osy $y$).</li>
+    <li>Pro $k\gt0$ leží body hyperboly nejbližší počátku na přímce $y=x$; pro $k=4$ jsou to $[2;2]$ a $[-2;-2]$.</li>
+</ul>
+
+<h2 class="text-xl font-bold mt-8 mb-3">4. Vlastnosti nepřímé úměrnosti</h2>
+
+<table class="w-full text-sm border-collapse mb-3">
+    <thead>
+        <tr class="border-b-2 border-stone-900"><th class="text-left py-1 pr-2">vlastnost</th><th class="text-left py-1 pr-2">$k\gt0$</th><th class="text-left py-1 pr-2">$k\lt0$</th></tr>
+    </thead>
+    <tbody>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">definiční obor</td><td class="py-1 pr-2">$\mathbb R\setminus\{0\}$</td><td class="py-1 pr-2">$\mathbb R\setminus\{0\}$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">obor hodnot</td><td class="py-1 pr-2">$\mathbb R\setminus\{0\}$</td><td class="py-1 pr-2">$\mathbb R\setminus\{0\}$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">monotonie</td><td class="py-1 pr-2">klesající na $(-\infty;0)$ a na $(0;\infty)$</td><td class="py-1 pr-2">rostoucí na $(-\infty;0)$ a na $(0;\infty)$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">omezenost</td><td class="py-1 pr-2">není omezená shora ani zdola</td><td class="py-1 pr-2">není omezená shora ani zdola</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">extrémy</td><td class="py-1 pr-2">nemá</td><td class="py-1 pr-2">nemá</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">parita</td><td class="py-1 pr-2">lichá</td><td class="py-1 pr-2">lichá</td></tr>
+        <tr><td class="py-1 pr-2">prostá</td><td class="py-1 pr-2">ano</td><td class="py-1 pr-2">ano</td></tr>
+    </tbody>
+</table>
+
+<div class="warn-box mb-3">
+    <p>Funkce $y=\frac2x$ není klesající na celém definičním oboru: $-1\lt1$, ale $f(-1)=-2\lt f(1)=2$. Říkáme, že je klesající na každém z intervalů $(-\infty;0)$ a $(0;\infty)$.</p>
+</div>
+
+<h2 class="text-xl font-bold mt-8 mb-3">5. Nepřímá úměrnost s absolutní hodnotou</h2>
+
+<p class="mb-3">Graf funkce $y=\left|\dfrac4x\right|$ dostaneme tak, že nakreslíme hyperbolu $y=\frac4x$ a část pod osou $x$ překlopíme podle osy $x$ nahoru. Graf leží v I. a II. kvadrantu, obor hodnot je $(0;\infty)$ a funkce je sudá. Funkce $y=\left|-\dfrac4x\right|$ má stejný graf; na znaménku $k$ nezáleží.</p>
+
+<h2 class="text-xl font-bold mt-8 mb-3">6. Lineární lomená funkce</h2>
+
+<div class="def-box mb-3">
+    <p><b>Lineární lomená funkce</b> je každá funkce daná předpisem $y=\dfrac{ax+b}{cx+d}$, kde $a,b,c,d$ jsou reálná čísla, $c\neq0$ a $ad-bc\neq0$. Definičním oborem je $D(f)=\mathbb R\setminus\left\{-\frac dc\right\}$, grafem je hyperbola.</p>
+</div>
+
+<p class="mb-3"><b>Příklad:</b> $y=\dfrac{2x+1}{x-3}$: $c=1\neq0$, $ad-bc=2\cdot(-3)-1\cdot1=-7\neq0$, $D(f)=\mathbb R\setminus\{3\}$.</p>
+
+<p class="mb-3"><b>Příklad:</b> Ročenka: návrh stojí $3\,000$ Kč, tisk jednoho výtisku $50$ Kč. Cena jednoho výtisku při $x$ výtiscích je $y=\dfrac{50x+3000}{x}=50+\dfrac{3000}{x}$; při 100 výtiscích 80 Kč, při 300 výtiscích 60 Kč. Pod 50 Kč cena nikdy neklesne, přímka $y=50$ je asymptotou grafu.</p>
+
+<ul class="list-disc list-inside space-y-1 mb-3">
+    <li>Je-li $c=0$, jde o lineární funkci: $y=\dfrac{4x-2}{2}=2x-1$.</li>
+    <li>Je-li $ad-bc=0$, lze zlomek zkrátit na konstantu: $y=\dfrac{2x+8}{x+4}=2$ pro $x\neq-4$ (přímka bez bodu $[-4;2]$).</li>
+    <li>Je-li $a=0$ a $d=0$, jde o nepřímou úměrnost: $y=\dfrac{3}{2x}=\dfrac{1{,}5}{x}$. Nepřímá úměrnost je speciálním případem lineární lomené funkce.</li>
+</ul>
+
+<h2 class="text-xl font-bold mt-8 mb-3">7. Tvar $y=\frac{k}{x-m}+n$ a posun grafu</h2>
+
+<p class="mb-3">Každou lineární lomenou funkci lze upravit na tvar $y=\dfrac{k}{x-m}+n$, kde $k\neq0$. Graf vznikne posunutím hyperboly $y=\frac kx$ o $|m|$ ve směru osy $x$ (pro $m\gt0$ doprava, pro $m\lt0$ doleva) a o $|n|$ ve směru osy $y$ (pro $n\gt0$ nahoru, pro $n\lt0$ dolů).</p>
+
+<div class="def-box mb-3">
+    <p>Asymptotami grafu funkce $y=\dfrac{k}{x-m}+n$ jsou přímky $x=m$ a $y=n$, střed hyperboly je $S[m;n]$. Platí $D(f)=\mathbb R\setminus\{m\}$ a $H(f)=\mathbb R\setminus\{n\}$.</p>
+</div>
+
+<p class="mb-3">Pro $k\gt0$ leží větve vpravo nahoře a vlevo dole od středu, pro $k\lt0$ vlevo nahoře a vpravo dole.</p>
+
+<div class="warn-box mb-3">
+    <p>Pozor na znaménko: $y=\frac{3}{x+2}$ znamená $m=-2$, tedy posun doleva.</p>
+</div>
+
+<h2 class="text-xl font-bold mt-8 mb-3">8. Úprava předpisu</h2>
+
+<p class="mb-3">Nejdřív zajistíme, aby koeficient u $x$ ve jmenovateli byl $1$ (zkrácením nebo vytknutím). Pak buď dělíme mnohočleny, nebo v čitateli vytvoříme násobek jmenovatele.</p>
+
+<p class="mb-3"><b>Příklad:</b> $\dfrac{2x+1}{x-1}=\dfrac{2(x-1)+3}{x-1}=2+\dfrac{3}{x-1}$; $k=3$, $m=1$, $n=2$. Dělením: $(2x+1):(x-1)=2$, zbytek $3$.</p>
+
+<p class="mb-3"><b>Příklad:</b> $\dfrac{4x-2}{2x+2}=\dfrac{2x-1}{x+1}=\dfrac{2(x+1)-3}{x+1}=2-\dfrac{3}{x+1}$; $k=-3$, $m=-1$, $n=2$.</p>
+
+<p class="mb-3"><b>Příklad:</b> $\dfrac{x+5}{2-x}=\dfrac{x+5}{-(x-2)}=-\dfrac{(x-2)+7}{x-2}=-1-\dfrac{7}{x-2}$; $k=-7$, $m=2$, $n=-1$.</p>
+
+<p class="mb-3">Asymptoty lze vyčíst i přímo: svislá $x=-\frac dc$, vodorovná $y=\frac ac$; navíc $k=\frac{bc-ad}{c^2}$.</p>
+
+<h2 class="text-xl font-bold mt-8 mb-3">9. Sestrojení grafu a vlastnosti</h2>
+
+<ol class="list-decimal list-inside space-y-1 mb-3">
+    <li>Upravíme předpis na tvar $y=\frac{k}{x-m}+n$.</li>
+    <li>Narýsujeme asymptoty $x=m$ a $y=n$.</li>
+    <li>Podle znaménka $k$ určíme polohu větví.</li>
+    <li>Vypočítáme průsečíky s osami a několik dalších bodů.</li>
+    <li>Nakreslíme obě větve.</li>
+</ol>
+
+<p class="mb-3"><b>Příklad:</b> $f: y=\dfrac{x+1}{x-1}=1+\dfrac{2}{x-1}$: asymptoty $x=1$, $y=1$, střed $S[1;1]$, $P_x[-1;0]$, $P_y[0;-1]$. $D(f)=\mathbb R\setminus\{1\}$, $H(f)=\mathbb R\setminus\{1\}$; funkce je klesající na $(-\infty;1)$ a na $(1;\infty)$, není omezená, nemá extrémy, není sudá ani lichá, je prostá.</p>
+
+<p class="mb-3"><b>Příklad:</b> $g: y=\dfrac{x-4}{x-2}=1-\dfrac{2}{x-2}$: asymptoty $x=2$, $y=1$, $P_x[4;0]$, $P_y[0;2]$; $k\lt0$, funkce je rostoucí na $(-\infty;2)$ i na $(2;\infty)$.</p>
+
+<p class="mb-3">Graf lineární lomené funkce je středově souměrný podle středu $S[m;n]$; lichá je funkce jen pro $m=n=0$.</p>
+
+<h2 class="text-xl font-bold mt-8 mb-3">10. Lineární lomená funkce s absolutní hodnotou</h2>
+
+<p class="mb-3">Graf funkce $y=|f(x)|$ dostaneme z grafu funkce $f$ překlopením části pod osou $x$ nahoru. <b>Příklad:</b> $y=\left|\dfrac{x+1}{x-1}\right|$: překlopí se část pro $x\in\langle-1;1)$, asymptoty $x=1$ a $y=1$ zůstávají, překlopená část prochází bodem $[0;1]$ a obor hodnot je $\langle0;\infty)$.</p>
+
+<div class="warn-box mb-3">
+    <p>Graf s absolutní hodnotou může svou asymptotu protnout. Je-li $n\lt0$, je vodorovnou asymptotou grafu $|f|$ přímka $y=|n|$; například $y=\left|\frac1x-2\right|$ má asymptotu $y=2$.</p>
+</div>
+
+<h2 class="text-xl font-bold mt-8 mb-3">11. Nerovnice v podílovém tvaru a slovní úlohy</h2>
+
+<p class="mb-3">Z grafu funkce $f: y=\frac{x+1}{x-1}$ čteme: $\dfrac{x+1}{x-1}\gt0$ pro $K=(-\infty;-1)\cup(1;\infty)$ (graf nad osou $x$), $\dfrac{x+1}{x-1}\le0$ pro $K=\langle-1;1)$. Nulový bod čitatele do řešení neostré nerovnice patří, nulový bod jmenovatele nikdy.</p>
+
+<p class="mb-3">Znaménko funkce se mění jen v nulovém bodě čitatele a v nulovém bodě jmenovatele.</p>
+
+<p class="mb-3"><b>Příklad:</b> Kdy bude jeden výtisk ročenky stát méně než $70$ Kč? $50+\dfrac{3000}{x}\lt70\Leftrightarrow 3000\lt20x\Leftrightarrow x\gt150$; je potřeba objednat alespoň $151$ výtisků. Násobit $x$ jsme směli, protože $x\gt0$.</p>
+
+<div class="warn-box mb-3">
+    <p>Nerovnici nenásobte výrazem s neznámou, dokud neznáte jeho znaménko; při násobení záporným číslem se obrací znak nerovnosti.</p>
+</div>
+
+<h2 class="text-xl font-bold mt-8 mb-3">12. Shrnutí</h2>
+
+<table class="w-full text-sm border-collapse mb-3">
+    <thead>
+        <tr class="border-b-2 border-stone-900"><th class="text-left py-1 pr-2"></th><th class="text-left py-1 pr-2">nepřímá úměrnost</th><th class="text-left py-1 pr-2">lineární lomená funkce</th></tr>
+    </thead>
+    <tbody>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">předpis</td><td class="py-1 pr-2">$y=\dfrac kx$</td><td class="py-1 pr-2">$y=\dfrac{ax+b}{cx+d}=\dfrac{k}{x-m}+n$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">podmínky</td><td class="py-1 pr-2">$k\neq0$</td><td class="py-1 pr-2">$c\neq0$, $ad-bc\neq0$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">definiční obor</td><td class="py-1 pr-2">$\mathbb R\setminus\{0\}$</td><td class="py-1 pr-2">$\mathbb R\setminus\{m\}$, $m=-\frac dc$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">obor hodnot</td><td class="py-1 pr-2">$\mathbb R\setminus\{0\}$</td><td class="py-1 pr-2">$\mathbb R\setminus\{n\}$, $n=\frac ac$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">asymptoty</td><td class="py-1 pr-2">osy $x$ a $y$</td><td class="py-1 pr-2">$x=m$, $y=n$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">střed hyperboly</td><td class="py-1 pr-2">$O[0;0]$</td><td class="py-1 pr-2">$S[m;n]$</td></tr>
+        <tr><td class="py-1 pr-2">$k\gt0$ / $k\lt0$</td><td class="py-1 pr-2">klesající / rostoucí na každém z intervalů</td><td class="py-1 pr-2">klesající / rostoucí na každém z intervalů</td></tr>
+    </tbody>
+</table>
+
+<p class="mb-3">V následující kapitole <i>Mocninné funkce</i> poznáme funkce $y=x^n$ pro celá čísla $n$; nepřímá úměrnost $y=\frac1x=x^{-1}$ je mocninná funkce se záporným exponentem.</p>
+
+</main>
+</div>
+
+<!-- FR CONTENT -->
+<div id="fr-content" class="hidden">
+<main class="max-w-3xl mx-auto px-6 py-10 leading-relaxed">
+
+<h1 class="text-2xl font-bold mb-6">Fonction homographique</h1>
+
+<p class="mb-3">Ce manuel résume la proportionnalité inverse $y=\dfrac kx$ et la fonction homographique $y=\dfrac{ax+b}{cx+d}$. La courbe de ces deux fonctions est une hyperbole. Les points sont notés $[x;y]$, l'ensemble de définition $D_f$ et l'ensemble des solutions d'une inéquation $S$.</p>
+
+<h2 class="text-xl font-bold mt-8 mb-3">1. Proportionnalité inverse</h2>
+
+<div class="def-box mb-3">
+    <p>On appelle <b>proportionnalité inverse</b> toute fonction définie par $y=\dfrac kx$, où $k$ est un nombre réel non nul (coefficient de proportionnalité inverse). L'ensemble de définition est $D_f=\mathbb R\setminus\{0\}$.</p>
+</div>
+
+<p class="mb-3">Pour tout point de la courbe, on a $x\cdot y=k$ : le produit des coordonnées est constant. Quand $x$ est multiplié par un nombre, $y$ est divisé par ce même nombre.</p>
+
+<p class="mb-3"><b>Exemple :</b> Un autocar parcourt 180 km. À la vitesse $v$, le trajet dure $t=\dfrac{180}{v}$ heures : 6 h à 30 km/h, 4 h à 45 km/h, 2 h à 90 km/h.</p>
+
+<p class="mb-3"><b>Exemple :</b> La courbe d'une proportionnalité inverse passe par le point $[2;-3]$, donc $k=2\cdot(-3)=-6$ et $y=-\dfrac6x$.</p>
+
+<div class="warn-box mb-3">
+    <p>Pour $k=0$, on obtiendrait $y=0$ : la valeur de $y$ ne dépendrait pas de $x$. C'est pourquoi la définition impose $k\neq0$.</p>
+</div>
+
+<h2 class="text-xl font-bold mt-8 mb-3">2. Courbe d'une proportionnalité inverse : l'hyperbole</h2>
+
+<p class="mb-3">La courbe d'une proportionnalité inverse est une <b>hyperbole</b>, formée de deux parties séparées, les <b>branches</b>. Comme la fonction n'est pas définie pour $x=0$, les branches ne se rejoignent pas.</p>
+
+<div class="def-box mb-3">
+    <p>Une <b>asymptote</b> d'une courbe est une droite dont la courbe se rapproche indéfiniment (la distance entre les points de la courbe et cette droite tend vers zéro). Les asymptotes de la courbe d'une proportionnalité inverse sont les axes du repère. Leur point d'intersection $O[0;0]$ est le <b>centre de l'hyperbole</b> ; l'hyperbole est symétrique par rapport à ce point. Une hyperbole ne coupe jamais ses asymptotes.</p>
+</div>
+
+<p class="mb-3">Les axes partagent le plan en quatre <b>quadrants</b>, numérotés en chiffres romains dans le sens inverse des aiguilles d'une montre à partir de celui en haut à droite : I ($x\gt0$, $y\gt0$), II ($x\lt0$, $y\gt0$), III ($x\lt0$, $y\lt0$), IV ($x\gt0$, $y\lt0$). Les points situés sur les axes n'appartiennent à aucun quadrant.</p>
+
+<ul class="list-disc list-inside space-y-1 mb-3">
+    <li>pour $k\gt0$, l'hyperbole est située dans les quadrants I et III ;</li>
+    <li>pour $k\lt0$, l'hyperbole est située dans les quadrants II et IV.</li>
+</ul>
+
+<h2 class="text-xl font-bold mt-8 mb-3">3. Rôle du coefficient $k$</h2>
+
+<ul class="list-disc list-inside space-y-1 mb-3">
+    <li>Le signe de $k$ détermine les quadrants dans lesquels se trouve l'hyperbole.</li>
+    <li>La valeur de $|k|$ détermine à quelle distance des axes les branches s'incurvent : plus $|k|$ est grand, plus elles sont loin de l'origine.</li>
+    <li>Les courbes des fonctions $y=\frac kx$ et $y=-\frac kx$ sont symétriques par rapport à l'axe des abscisses (et aussi par rapport à l'axe des ordonnées).</li>
+    <li>Pour $k\gt0$, les points de l'hyperbole les plus proches de l'origine sont sur la droite $y=x$ ; pour $k=4$, ce sont $[2;2]$ et $[-2;-2]$.</li>
+</ul>
+
+<h2 class="text-xl font-bold mt-8 mb-3">4. Propriétés de la proportionnalité inverse</h2>
+
+<table class="w-full text-sm border-collapse mb-3">
+    <thead>
+        <tr class="border-b-2 border-stone-900"><th class="text-left py-1 pr-2">propriété</th><th class="text-left py-1 pr-2">$k\gt0$</th><th class="text-left py-1 pr-2">$k\lt0$</th></tr>
+    </thead>
+    <tbody>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">ensemble de définition</td><td class="py-1 pr-2">$\mathbb R\setminus\{0\}$</td><td class="py-1 pr-2">$\mathbb R\setminus\{0\}$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">ensemble image</td><td class="py-1 pr-2">$\mathbb R\setminus\{0\}$</td><td class="py-1 pr-2">$\mathbb R\setminus\{0\}$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">sens de variation</td><td class="py-1 pr-2">décroissante sur $(-\infty;0)$ et sur $(0;\infty)$</td><td class="py-1 pr-2">croissante sur $(-\infty;0)$ et sur $(0;\infty)$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">bornes</td><td class="py-1 pr-2">ni majorée ni minorée</td><td class="py-1 pr-2">ni majorée ni minorée</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">extremums</td><td class="py-1 pr-2">aucun</td><td class="py-1 pr-2">aucun</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">parité</td><td class="py-1 pr-2">impaire</td><td class="py-1 pr-2">impaire</td></tr>
+        <tr><td class="py-1 pr-2">injective</td><td class="py-1 pr-2">oui</td><td class="py-1 pr-2">oui</td></tr>
+    </tbody>
+</table>
+
+<div class="warn-box mb-3">
+    <p>La fonction $y=\frac2x$ n'est pas décroissante sur tout son ensemble de définition : $-1\lt1$, mais $f(-1)=-2\lt f(1)=2$. On dit qu'elle est décroissante sur chacun des intervalles $(-\infty;0)$ et $(0;\infty)$.</p>
+</div>
+
+<h2 class="text-xl font-bold mt-8 mb-3">5. Proportionnalité inverse et valeur absolue</h2>
+
+<p class="mb-3">On obtient la courbe de la fonction $y=\left|\dfrac4x\right|$ en traçant l'hyperbole $y=\frac4x$, puis en repliant vers le haut, par symétrie par rapport à l'axe des abscisses, la partie située au-dessous de cet axe. La courbe est située dans les quadrants I et II, l'ensemble image est $(0;\infty)$ et la fonction est paire. La fonction $y=\left|-\dfrac4x\right|$ a la même courbe ; le signe de $k$ n'a pas d'importance.</p>
+
+<h2 class="text-xl font-bold mt-8 mb-3">6. Fonction homographique</h2>
+
+<div class="def-box mb-3">
+    <p>On appelle <b>fonction homographique</b> toute fonction définie par $y=\dfrac{ax+b}{cx+d}$, où $a,b,c,d$ sont des nombres réels, $c\neq0$ et $ad-bc\neq0$. L'ensemble de définition est $D_f=\mathbb R\setminus\left\{-\frac dc\right\}$ ; la courbe est une hyperbole.</p>
+</div>
+
+<p class="mb-3"><b>Exemple :</b> $y=\dfrac{2x+1}{x-3}$ : $c=1\neq0$, $ad-bc=2\cdot(-3)-1\cdot1=-7\neq0$, $D_f=\mathbb R\setminus\{3\}$.</p>
+
+<p class="mb-3"><b>Exemple :</b> L'annuaire de la classe : la maquette coûte $3\,000$ CZK, l'impression d'un exemplaire $50$ CZK. Pour $x$ exemplaires, le prix d'un exemplaire est $y=\dfrac{50x+3000}{x}=50+\dfrac{3000}{x}$ ; 80 CZK pour 100 exemplaires, 60 CZK pour 300 exemplaires. Le prix ne descend jamais au-dessous de 50 CZK : la droite $y=50$ est une asymptote de la courbe.</p>
+
+<ul class="list-disc list-inside space-y-1 mb-3">
+    <li>Si $c=0$, c'est une fonction affine : $y=\dfrac{4x-2}{2}=2x-1$.</li>
+    <li>Si $ad-bc=0$, la fraction se simplifie en une constante : $y=\dfrac{2x+8}{x+4}=2$ pour $x\neq-4$ (une droite privée du point $[-4;2]$).</li>
+    <li>Si $a=0$ et $d=0$, c'est une proportionnalité inverse : $y=\dfrac{3}{2x}=\dfrac{1{,}5}{x}$. La proportionnalité inverse est un cas particulier de fonction homographique.</li>
+</ul>
+
+<h2 class="text-xl font-bold mt-8 mb-3">7. La forme $y=\frac{k}{x-m}+n$ et la translation de la courbe</h2>
+
+<p class="mb-3">Toute fonction homographique peut s'écrire sous la forme $y=\dfrac{k}{x-m}+n$, où $k\neq0$. Sa courbe s'obtient par translation de l'hyperbole $y=\frac kx$ de $|m|$ dans la direction de l'axe des abscisses (vers la droite si $m\gt0$, vers la gauche si $m\lt0$) et de $|n|$ dans la direction de l'axe des ordonnées (vers le haut si $n\gt0$, vers le bas si $n\lt0$).</p>
+
+<div class="def-box mb-3">
+    <p>Les asymptotes de la courbe de la fonction $y=\dfrac{k}{x-m}+n$ sont les droites $x=m$ et $y=n$ ; le centre de l'hyperbole est $\Omega[m;n]$. L'ensemble de définition est $D_f=\mathbb R\setminus\{m\}$ et l'ensemble image $\mathbb R\setminus\{n\}$.</p>
+</div>
+
+<p class="mb-3">Pour $k\gt0$, les branches sont en haut à droite et en bas à gauche du centre ; pour $k\lt0$, en haut à gauche et en bas à droite. Dans les manuels tchèques, le centre est noté $S$ ; nous utilisons $\Omega$, car $S$ désigne l'ensemble des solutions.</p>
+
+<div class="warn-box mb-3">
+    <p>Attention au signe : $y=\frac{3}{x+2}$ signifie $m=-2$, donc une translation vers la gauche.</p>
+</div>
+
+<h2 class="text-xl font-bold mt-8 mb-3">8. Transformation de l'expression</h2>
+
+<p class="mb-3">On s'assure d'abord que le coefficient de $x$ au dénominateur est égal à $1$ (en simplifiant ou en mettant un facteur en évidence). Ensuite, on effectue la division des polynômes, ou bien on fait apparaître au numérateur un multiple du dénominateur.</p>
+
+<p class="mb-3"><b>Exemple :</b> $\dfrac{2x+1}{x-1}=\dfrac{2(x-1)+3}{x-1}=2+\dfrac{3}{x-1}$ ; $k=3$, $m=1$, $n=2$. Par division : $(2x+1):(x-1)=2$, reste $3$.</p>
+
+<p class="mb-3"><b>Exemple :</b> $\dfrac{4x-2}{2x+2}=\dfrac{2x-1}{x+1}=\dfrac{2(x+1)-3}{x+1}=2-\dfrac{3}{x+1}$ ; $k=-3$, $m=-1$, $n=2$.</p>
+
+<p class="mb-3"><b>Exemple :</b> $\dfrac{x+5}{2-x}=\dfrac{x+5}{-(x-2)}=-\dfrac{(x-2)+7}{x-2}=-1-\dfrac{7}{x-2}$ ; $k=-7$, $m=2$, $n=-1$.</p>
+
+<p class="mb-3">On peut aussi lire les asymptotes directement : l'asymptote verticale est $x=-\frac dc$, l'asymptote horizontale $y=\frac ac$ ; de plus, $k=\frac{bc-ad}{c^2}$.</p>
+
+<h2 class="text-xl font-bold mt-8 mb-3">9. Tracé de la courbe et propriétés</h2>
+
+<ol class="list-decimal list-inside space-y-1 mb-3">
+    <li>On écrit l'expression sous la forme $y=\frac{k}{x-m}+n$.</li>
+    <li>On trace les asymptotes $x=m$ et $y=n$.</li>
+    <li>Selon le signe de $k$, on détermine la position des branches.</li>
+    <li>On calcule les points d'intersection avec les axes et quelques autres points.</li>
+    <li>On trace les deux branches.</li>
+</ol>
+
+<p class="mb-3"><b>Exemple :</b> $f: y=\dfrac{x+1}{x-1}=1+\dfrac{2}{x-1}$ : asymptotes $x=1$, $y=1$, centre $\Omega[1;1]$, $P_x[-1;0]$, $P_y[0;-1]$. $D_f=\mathbb R\setminus\{1\}$, ensemble image $\mathbb R\setminus\{1\}$ ; la fonction est décroissante sur $(-\infty;1)$ et sur $(1;\infty)$, elle n'est pas bornée, n'a pas d'extremum, n'est ni paire ni impaire, et elle est injective.</p>
+
+<p class="mb-3"><b>Exemple :</b> $g: y=\dfrac{x-4}{x-2}=1-\dfrac{2}{x-2}$ : asymptotes $x=2$, $y=1$, $P_x[4;0]$, $P_y[0;2]$ ; $k\lt0$, la fonction est croissante sur $(-\infty;2)$ et sur $(2;\infty)$.</p>
+
+<p class="mb-3">La courbe d'une fonction homographique est symétrique par rapport à son centre $\Omega[m;n]$ ; la fonction n'est impaire que pour $m=n=0$.</p>
+
+<h2 class="text-xl font-bold mt-8 mb-3">10. Fonction homographique et valeur absolue</h2>
+
+<p class="mb-3">On obtient la courbe de la fonction $y=|f(x)|$ à partir de celle de $f$ en repliant vers le haut la partie située au-dessous de l'axe des abscisses. <b>Exemple :</b> $y=\left|\dfrac{x+1}{x-1}\right|$ : on replie la partie pour $x\in\langle-1;1)$, les asymptotes $x=1$ et $y=1$ restent, la partie repliée passe par le point $[0;1]$ et l'ensemble image est $\langle0;\infty)$.</p>
+
+<div class="warn-box mb-3">
+    <p>Une courbe avec valeur absolue peut couper son asymptote. Si $n\lt0$, l'asymptote horizontale de la courbe de $|f|$ est la droite $y=|n|$ ; par exemple, $y=\left|\frac1x-2\right|$ a pour asymptote $y=2$.</p>
+</div>
+
+<h2 class="text-xl font-bold mt-8 mb-3">11. Inéquations-quotients et problèmes</h2>
+
+<p class="mb-3">Sur la courbe de la fonction $f: y=\frac{x+1}{x-1}$, on lit : $\dfrac{x+1}{x-1}\gt0$ pour $S=(-\infty;-1)\cup(1;\infty)$ (courbe au-dessus de l'axe des abscisses), $\dfrac{x+1}{x-1}\le0$ pour $S=\langle-1;1)$. La valeur qui annule le numérateur fait partie des solutions d'une inéquation large ; celle qui annule le dénominateur, jamais.</p>
+
+<p class="mb-3">Le signe de la fonction ne change qu'en la valeur qui annule le numérateur et en celle qui annule le dénominateur.</p>
+
+<p class="mb-3"><b>Exemple :</b> Quand un exemplaire de l'annuaire coûtera-t-il moins de $70$ CZK ? $50+\dfrac{3000}{x}\lt70\Leftrightarrow 3000\lt20x\Leftrightarrow x\gt150$ ; il faut commander au moins $151$ exemplaires. On a pu multiplier par $x$, car $x\gt0$.</p>
+
+<div class="warn-box mb-3">
+    <p>Ne multipliez pas une inéquation par une expression contenant l'inconnue tant que vous ne connaissez pas son signe : si l'on multiplie par un nombre négatif, le sens de l'inéquation change.</p>
+</div>
+
+<h2 class="text-xl font-bold mt-8 mb-3">12. Résumé</h2>
+
+<table class="w-full text-sm border-collapse mb-3">
+    <thead>
+        <tr class="border-b-2 border-stone-900"><th class="text-left py-1 pr-2"></th><th class="text-left py-1 pr-2">proportionnalité inverse</th><th class="text-left py-1 pr-2">fonction homographique</th></tr>
+    </thead>
+    <tbody>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">expression</td><td class="py-1 pr-2">$y=\dfrac kx$</td><td class="py-1 pr-2">$y=\dfrac{ax+b}{cx+d}=\dfrac{k}{x-m}+n$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">conditions</td><td class="py-1 pr-2">$k\neq0$</td><td class="py-1 pr-2">$c\neq0$, $ad-bc\neq0$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">ensemble de définition</td><td class="py-1 pr-2">$\mathbb R\setminus\{0\}$</td><td class="py-1 pr-2">$\mathbb R\setminus\{m\}$, $m=-\frac dc$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">ensemble image</td><td class="py-1 pr-2">$\mathbb R\setminus\{0\}$</td><td class="py-1 pr-2">$\mathbb R\setminus\{n\}$, $n=\frac ac$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">asymptotes</td><td class="py-1 pr-2">axes du repère</td><td class="py-1 pr-2">$x=m$, $y=n$</td></tr>
+        <tr class="border-b border-stone-300"><td class="py-1 pr-2">centre de l'hyperbole</td><td class="py-1 pr-2">$O[0;0]$</td><td class="py-1 pr-2">$\Omega[m;n]$</td></tr>
+        <tr><td class="py-1 pr-2">$k\gt0$ / $k\lt0$</td><td class="py-1 pr-2">décroissante / croissante sur chacun des intervalles</td><td class="py-1 pr-2">décroissante / croissante sur chacun des intervalles</td></tr>
+    </tbody>
+</table>
+
+<p class="mb-3">Dans le chapitre suivant, <i>Fonctions puissances</i>, nous étudierons les fonctions $y=x^n$ pour $n$ entier ; la proportionnalité inverse $y=\frac1x=x^{-1}$ est une fonction puissance d'exposant négatif.</p>
+
+</main>
+</div>
+
+<script>
+function toggleLanguagePrirucka(){
+    const czEl = document.getElementById('cz-content');
+    const frEl = document.getElementById('fr-content');
+    const czVisible = !czEl.classList.contains('hidden');
+    const oldEl = czVisible ? czEl : frEl;
+    const newEl = czVisible ? frEl : czEl;
+    const oldHeight = oldEl.scrollHeight || 1;
+    const ratio = window.scrollY / oldHeight;
+
+    czEl.classList.toggle('hidden');
+    frEl.classList.toggle('hidden');
+    document.getElementById('lang-label').textContent = czVisible ? 'CZ' : 'FR';
+    document.getElementById('back-label').textContent = czVisible ? 'Sommaire' : 'Rozcestník';
+    document.getElementById('page-title').textContent = czVisible ? 'Fonction homographique · Manuel' : 'Lineární lomená funkce · Příručka';
+    document.title = czVisible ? 'Fonction homographique — Manuel' : 'Lineární lomená funkce — Příručka';
+    document.documentElement.lang = czVisible ? 'fr' : 'cs';
+
+    const newHeight = newEl.scrollHeight;
+    window.scrollTo(0, ratio * newHeight);
+
+    if (window.MathJax && window.MathJax.typesetPromise) MathJax.typesetPromise();
+}
+</script>
+
+</body>
+</html>

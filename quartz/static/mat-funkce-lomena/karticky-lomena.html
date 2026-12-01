@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards: Lineární lomená funkce / Fonction homographique</title>
+<script>
+    (function() {
+        var originalWarn = console.warn;
+        console.warn = function() {
+            if (typeof arguments[0] === 'string' && arguments[0].indexOf('cdn.tailwindcss.com') !== -1) return;
+            originalWarn.apply(console, arguments);
+        };
+    })();
+</script>
+<script src="https://cdn.tailwindcss.com/"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<script>
+    window.MathJax = {
+        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+        chtml: { scale: 0.85 },
+        options: { enableMenu: false }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+        body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+        .perspective { perspective: 1000px; }
+        .card-inner {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer;
+        }
+        .card-flipped { transform: rotateY(180deg); }
+        .card-face {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; display: flex; align-items: center; justify-content: center;
+            padding: 2rem; border-radius: 1rem; text-align: center;
+        }
+        .card-back { transform: rotateY(180deg); }
+        mjx-container { display: inline-block !important; white-space: nowrap; }
+        .card-face p { max-width: 100%; }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col">
+
+    <header class="bg-violet-800 text-white p-6 shadow-md text-center">
+        <div class="max-w-2xl mx-auto flex items-center justify-between">
+            <a href="rozcestnik-lomena.html" class="text-violet-200 hover:text-white text-sm">← Rozcestník</a>
+            <div>
+                <h1 class="text-2xl font-bold">Flashcards: Lineární lomená funkce</h1>
+                <p class="text-violet-100 text-sm mt-1">Interaktivní porovnávání jazyků (synchronizované pořadí)</p>
+            </div>
+            <span class="w-16"></span>
+        </div>
+    </header>
+
+    <main class="flex-grow flex flex-col items-center justify-center p-4">
+
+        <div class="flex gap-4 mb-8">
+            <button id="lang-cs" class="px-4 py-2 bg-white rounded-full shadow-sm border-2 border-violet-700 text-violet-700 font-bold hover:bg-violet-50 transition-colors">Čeština</button>
+            <button id="lang-fr" class="px-4 py-2 bg-white rounded-full shadow-sm border-2 border-transparent text-slate-600 hover:bg-slate-50 transition-colors">Français</button>
+        </div>
+
+        <div class="w-full max-w-md aspect-[4/3] perspective">
+            <div id="card" class="card-inner h-full shadow-xl">
+                <div class="card-face card-front bg-white border-4 border-violet-600 text-xl font-semibold text-slate-800">
+                    <p id="question-text">Načítání...</p>
+                </div>
+                <div class="card-face card-back bg-violet-50 border-4 border-emerald-500 text-lg text-slate-700">
+                    <p id="answer-text"></p>
+                </div>
+            </div>
+        </div>
+        <p class="text-center text-xs text-slate-400 mt-3">(klepnutím na kartičku ji otočíš)</p>
+
+        <div class="mt-8 flex flex-col items-center gap-4">
+            <div class="flex gap-4">
+                <button id="prev" class="px-6 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 disabled:opacity-30" disabled="">← Předchozí</button>
+                <button id="next" class="px-6 py-2 bg-violet-700 text-white rounded-lg hover:bg-violet-600 font-bold">Další →</button>
+            </div>
+            <p id="counter" class="text-slate-500 font-mono text-sm">Karta: 1 / 50</p>
+            <button id="shuffle" class="text-violet-700 text-sm hover:underline mt-2">Nové zamíchání (reset)</button>
+        </div>
+
+    </main>
+
+    <footer class="p-6 text-center text-slate-400 text-xs">
+        © 2026 – Guide d'étude interactif - Matematika / Mathématiques · Fonction homographique
+    </footer>
+
+    <script>
+const rawData = {
+    "cs": [
+        {
+            "q": "Jaký je předpis nepřímé úměrnosti?",
+            "a": "$y=\\dfrac kx$, kde $k\\neq0$"
+        },
+        {
+            "q": "Jak se nazývá číslo $k$ v předpisu $y=\\frac kx$?",
+            "a": "koeficient nepřímé úměrnosti"
+        },
+        {
+            "q": "Co je u nepřímé úměrnosti stálé?",
+            "a": "součin $x\\cdot y=k$"
+        },
+        {
+            "q": "Proč musí být u nepřímé úměrnosti $k\\neq0$?",
+            "a": "pro $k=0$ by vyšlo $y=0$ a $y$ by na $x$ nezáviselo"
+        },
+        {
+            "q": "Jaký je definiční obor nepřímé úměrnosti?",
+            "a": "$\\mathbb R\\setminus\\{0\\}$"
+        },
+        {
+            "q": "Popisuje tabulka $x$: $2;3;4;8$, $y$: $12;8;6;3$ nepřímou úměrnost?",
+            "a": "ano, vždy $x\\cdot y=24$, tedy $y=\\frac{24}{x}$"
+        },
+        {
+            "q": "Graf nepřímé úměrnosti prochází bodem $[-3;4]$. Urči $k$.",
+            "a": "$k=-3\\cdot4=-12$"
+        },
+        {
+            "q": "Jak se nazývá graf nepřímé úměrnosti?",
+            "a": "hyperbola"
+        },
+        {
+            "q": "Z kolika částí se skládá hyperbola a jak se nazývají?",
+            "a": "ze dvou větví"
+        },
+        {
+            "q": "Co je asymptota grafu?",
+            "a": "přímka, ke které se graf neomezeně přibližuje"
+        },
+        {
+            "q": "Které přímky jsou asymptotami grafu $y=\\frac kx$?",
+            "a": "souřadnicové osy $x$ a $y$"
+        },
+        {
+            "q": "Co je středem hyperboly $y=\\frac kx$?",
+            "a": "počátek $O[0;0]$"
+        },
+        {
+            "q": "Ve kterých kvadrantech leží graf $y=\\frac kx$ pro $k\\gt0$?",
+            "a": "v I. a III. kvadrantu"
+        },
+        {
+            "q": "Ve kterých kvadrantech leží graf $y=\\frac kx$ pro $k\\lt0$?",
+            "a": "ve II. a IV. kvadrantu"
+        },
+        {
+            "q": "Co určuje velikost $|k|$ u grafu $y=\\frac kx$?",
+            "a": "jak daleko od os se větve ohýbají (čím větší $|k|$, tím dál od počátku)"
+        },
+        {
+            "q": "Je funkce $y=\\frac2x$ klesající na celém definičním oboru?",
+            "a": "ne, je klesající jen na každém z intervalů $(-\\infty;0)$ a $(0;\\infty)$"
+        },
+        {
+            "q": "Je nepřímá úměrnost sudá, nebo lichá?",
+            "a": "lichá"
+        },
+        {
+            "q": "Jak vypadá graf funkce $y=\\left|\\frac4x\\right|$?",
+            "a": "hyperbola $y=\\frac4x$ s větví ze III. kvadrantu překlopenou nahoru do II. kvadrantu"
+        },
+        {
+            "q": "Jaký je předpis lineární lomené funkce?",
+            "a": "$y=\\dfrac{ax+b}{cx+d}$"
+        },
+        {
+            "q": "Jaké podmínky musí splňovat koeficienty lineární lomené funkce?",
+            "a": "$c\\neq0$ a $ad-bc\\neq0$"
+        },
+        {
+            "q": "Co vznikne, je-li v předpisu $y=\\frac{ax+b}{cx+d}$ $c=0$?",
+            "a": "lineární funkce"
+        },
+        {
+            "q": "Co vznikne, je-li $ad-bc=0$?",
+            "a": "konstantní funkce (přímka bez jednoho bodu)"
+        },
+        {
+            "q": "Čemu se rovná $\\dfrac{2x+8}{x+4}$?",
+            "a": "$2$ pro $x\\neq-4$"
+        },
+        {
+            "q": "Je nepřímá úměrnost lineární lomenou funkcí?",
+            "a": "ano, je to speciální případ s $a=0$ a $d=0$"
+        },
+        {
+            "q": "Jaký je definiční obor funkce $y=\\frac{ax+b}{cx+d}$?",
+            "a": "$\\mathbb R\\setminus\\left\\{-\\frac dc\\right\\}$"
+        },
+        {
+            "q": "Jaký je definiční obor funkce $y=\\dfrac{3x-1}{x+2}$?",
+            "a": "$\\mathbb R\\setminus\\{-2\\}$"
+        },
+        {
+            "q": "Na jaký tvar upravujeme předpis lineární lomené funkce?",
+            "a": "$y=\\dfrac{k}{x-m}+n$"
+        },
+        {
+            "q": "Jaké jsou asymptoty grafu funkce $y=\\frac{k}{x-m}+n$?",
+            "a": "$x=m$ a $y=n$"
+        },
+        {
+            "q": "Kde leží střed hyperboly $y=\\frac{k}{x-m}+n$?",
+            "a": "v bodě $S[m;n]$"
+        },
+        {
+            "q": "Jak vznikne graf $y=\\frac{k}{x-m}+n$ z grafu $y=\\frac kx$?",
+            "a": "posunutím o $m$ ve směru osy $x$ a o $n$ ve směru osy $y$"
+        },
+        {
+            "q": "Kterým směrem je posunut graf $y=\\frac{3}{x+2}$ oproti $y=\\frac3x$?",
+            "a": "o $2$ doleva ($m=-2$)"
+        },
+        {
+            "q": "Uprav na tvar $\\frac{k}{x-m}+n$: $y=\\dfrac{2x+1}{x-1}$.",
+            "a": "$y=2+\\dfrac{3}{x-1}$"
+        },
+        {
+            "q": "Uprav na tvar $\\frac{k}{x-m}+n$: $y=\\dfrac{3x+5}{x+1}$.",
+            "a": "$y=3+\\dfrac{2}{x+1}$"
+        },
+        {
+            "q": "Co uděláme nejdřív u funkce $y=\\dfrac{4x-2}{2x+2}$?",
+            "a": "zkrátíme dvěma, aby u $x$ ve jmenovateli byla jednička"
+        },
+        {
+            "q": "Jak rychle vyčteme asymptoty z tvaru $y=\\frac{ax+b}{cx+d}$?",
+            "a": "svislá $x=-\\frac dc$, vodorovná $y=\\frac ac$"
+        },
+        {
+            "q": "Kde leží větve hyperboly $y=\\frac{k}{x-m}+n$ pro $k\\gt0$?",
+            "a": "vpravo nahoře a vlevo dole od středu"
+        },
+        {
+            "q": "Jaká je monotonie funkce $y=\\frac{k}{x-m}+n$ pro $k\\lt0$?",
+            "a": "rostoucí na každém z intervalů $(-\\infty;m)$ a $(m;\\infty)$"
+        },
+        {
+            "q": "Jaký je obor hodnot funkce $y=\\frac{k}{x-m}+n$?",
+            "a": "$\\mathbb R\\setminus\\{n\\}$"
+        },
+        {
+            "q": "Jak najdeme průsečík grafu lineární lomené funkce s osou $x$?",
+            "a": "položíme čitatel roven nule"
+        },
+        {
+            "q": "Urči průsečíky grafu $y=\\dfrac{x+1}{x-1}$ s osami.",
+            "a": "$P_x[-1;0]$, $P_y[0;-1]$"
+        },
+        {
+            "q": "Urči asymptoty grafu $y=\\dfrac{x-4}{x-2}$.",
+            "a": "$x=2$ a $y=1$"
+        },
+        {
+            "q": "Podle čeho je souměrný graf lineární lomené funkce?",
+            "a": "podle středu hyperboly $S[m;n]$"
+        },
+        {
+            "q": "Má lineární lomená funkce extrémy?",
+            "a": "ne"
+        },
+        {
+            "q": "Jak sestrojíme graf funkce $y=|f(x)|$?",
+            "a": "část grafu $f$ pod osou $x$ překlopíme nahoru"
+        },
+        {
+            "q": "Může graf funkce s absolutní hodnotou protnout svou asymptotu?",
+            "a": "ano, např. $y=\\left|\\frac{x+1}{x-1}\\right|$ protíná $y=1$ v bodě $[0;1]$"
+        },
+        {
+            "q": "Jakou vodorovnou asymptotu má graf $y=\\left|\\frac1x-2\\right|$?",
+            "a": "$y=2$"
+        },
+        {
+            "q": "Vyřeš z grafu: $\\dfrac{x+1}{x-1}\\gt0$.",
+            "a": "$K=(-\\infty;-1)\\cup(1;\\infty)$"
+        },
+        {
+            "q": "Patří nulový bod jmenovatele do řešení nerovnice $\\frac{x+1}{x-1}\\le0$?",
+            "a": "ne, funkce v něm není definována"
+        },
+        {
+            "q": "Ve kterých bodech může funkce $\\frac{ax+b}{cx+d}$ měnit znaménko?",
+            "a": "v nulovém bodě čitatele a v nulovém bodě jmenovatele"
+        },
+        {
+            "q": "Proč nesmíme nerovnici bez rozmyslu násobit jmenovatelem?",
+            "a": "jmenovatel může být záporný a znak nerovnosti by se obrátil"
+        }
+    ],
+    "fr": [
+        {
+            "q": "Quelle est l'expression d'une proportionnalité inverse ?",
+            "a": "$y=\\dfrac kx$, où $k\\neq0$"
+        },
+        {
+            "q": "Comment appelle-t-on le nombre $k$ dans l'expression $y=\\frac kx$ ?",
+            "a": "le coefficient de proportionnalité inverse"
+        },
+        {
+            "q": "Qu'est-ce qui est constant pour une proportionnalité inverse ?",
+            "a": "le produit $x\\cdot y=k$"
+        },
+        {
+            "q": "Pourquoi faut-il $k\\neq0$ pour une proportionnalité inverse ?",
+            "a": "pour $k=0$, on obtiendrait $y=0$ et $y$ ne dépendrait pas de $x$"
+        },
+        {
+            "q": "Quel est l'ensemble de définition d'une proportionnalité inverse ?",
+            "a": "$\\mathbb R\\setminus\\{0\\}$"
+        },
+        {
+            "q": "Le tableau $x$ : $2;3;4;8$, $y$ : $12;8;6;3$ décrit-il une proportionnalité inverse ?",
+            "a": "oui, toujours $x\\cdot y=24$, donc $y=\\frac{24}{x}$"
+        },
+        {
+            "q": "La courbe d'une proportionnalité inverse passe par le point $[-3;4]$. Détermine $k$.",
+            "a": "$k=-3\\cdot4=-12$"
+        },
+        {
+            "q": "Comment s'appelle la courbe d'une proportionnalité inverse ?",
+            "a": "une hyperbole"
+        },
+        {
+            "q": "De combien de parties l'hyperbole est-elle formée et comment s'appellent-elles ?",
+            "a": "de deux branches"
+        },
+        {
+            "q": "Qu'est-ce qu'une asymptote d'une courbe ?",
+            "a": "une droite dont la courbe se rapproche indéfiniment"
+        },
+        {
+            "q": "Quelles droites sont les asymptotes de la courbe de $y=\\frac kx$ ?",
+            "a": "les axes du repère"
+        },
+        {
+            "q": "Quel est le centre de l'hyperbole $y=\\frac kx$ ?",
+            "a": "l'origine $O[0;0]$"
+        },
+        {
+            "q": "Dans quels quadrants se trouve la courbe de $y=\\frac kx$ pour $k\\gt0$ ?",
+            "a": "dans les quadrants I et III"
+        },
+        {
+            "q": "Dans quels quadrants se trouve la courbe de $y=\\frac kx$ pour $k\\lt0$ ?",
+            "a": "dans les quadrants II et IV"
+        },
+        {
+            "q": "Que détermine la valeur de $|k|$ pour la courbe de $y=\\frac kx$ ?",
+            "a": "à quelle distance des axes les branches s'incurvent (plus $|k|$ est grand, plus elles sont loin de l'origine)"
+        },
+        {
+            "q": "La fonction $y=\\frac2x$ est-elle décroissante sur tout son ensemble de définition ?",
+            "a": "non, elle est décroissante seulement sur chacun des intervalles $(-\\infty;0)$ et $(0;\\infty)$"
+        },
+        {
+            "q": "Une proportionnalité inverse est-elle paire ou impaire ?",
+            "a": "impaire"
+        },
+        {
+            "q": "À quoi ressemble la courbe de $y=\\left|\\frac4x\\right|$ ?",
+            "a": "l'hyperbole $y=\\frac4x$ dont la branche du quadrant III est repliée vers le haut dans le quadrant II"
+        },
+        {
+            "q": "Quelle est l'expression d'une fonction homographique ?",
+            "a": "$y=\\dfrac{ax+b}{cx+d}$"
+        },
+        {
+            "q": "Quelles conditions les coefficients d'une fonction homographique doivent-ils vérifier ?",
+            "a": "$c\\neq0$ et $ad-bc\\neq0$"
+        },
+        {
+            "q": "Qu'obtient-on si $c=0$ dans l'expression $y=\\frac{ax+b}{cx+d}$ ?",
+            "a": "une fonction affine"
+        },
+        {
+            "q": "Qu'obtient-on si $ad-bc=0$ ?",
+            "a": "une fonction constante (une droite privée d'un point)"
+        },
+        {
+            "q": "À quoi est égal $\\dfrac{2x+8}{x+4}$ ?",
+            "a": "à $2$ pour $x\\neq-4$"
+        },
+        {
+            "q": "Une proportionnalité inverse est-elle une fonction homographique ?",
+            "a": "oui, c'est un cas particulier avec $a=0$ et $d=0$"
+        },
+        {
+            "q": "Quel est l'ensemble de définition de la fonction $y=\\frac{ax+b}{cx+d}$ ?",
+            "a": "$\\mathbb R\\setminus\\left\\{-\\frac dc\\right\\}$"
+        },
+        {
+            "q": "Quel est l'ensemble de définition de la fonction $y=\\dfrac{3x-1}{x+2}$ ?",
+            "a": "$\\mathbb R\\setminus\\{-2\\}$"
+        },
+        {
+            "q": "Sous quelle forme écrit-on l'expression d'une fonction homographique ?",
+            "a": "$y=\\dfrac{k}{x-m}+n$"
+        },
+        {
+            "q": "Quelles sont les asymptotes de la courbe de $y=\\frac{k}{x-m}+n$ ?",
+            "a": "$x=m$ et $y=n$"
+        },
+        {
+            "q": "Où se trouve le centre de l'hyperbole $y=\\frac{k}{x-m}+n$ ?",
+            "a": "au point $\\Omega[m;n]$"
+        },
+        {
+            "q": "Comment obtient-on la courbe de $y=\\frac{k}{x-m}+n$ à partir de celle de $y=\\frac kx$ ?",
+            "a": "par une translation de $m$ dans la direction de l'axe des abscisses et de $n$ dans celle de l'axe des ordonnées"
+        },
+        {
+            "q": "Dans quel sens la courbe de $y=\\frac{3}{x+2}$ est-elle translatée par rapport à $y=\\frac3x$ ?",
+            "a": "de $2$ vers la gauche ($m=-2$)"
+        },
+        {
+            "q": "Écris sous la forme $\\frac{k}{x-m}+n$ : $y=\\dfrac{2x+1}{x-1}$.",
+            "a": "$y=2+\\dfrac{3}{x-1}$"
+        },
+        {
+            "q": "Écris sous la forme $\\frac{k}{x-m}+n$ : $y=\\dfrac{3x+5}{x+1}$.",
+            "a": "$y=3+\\dfrac{2}{x+1}$"
+        },
+        {
+            "q": "Que fait-on d'abord avec la fonction $y=\\dfrac{4x-2}{2x+2}$ ?",
+            "a": "on simplifie par deux pour que le coefficient de $x$ au dénominateur soit égal à un"
+        },
+        {
+            "q": "Comment lit-on rapidement les asymptotes sur la forme $y=\\frac{ax+b}{cx+d}$ ?",
+            "a": "asymptote verticale $x=-\\frac dc$, asymptote horizontale $y=\\frac ac$"
+        },
+        {
+            "q": "Où sont les branches de l'hyperbole $y=\\frac{k}{x-m}+n$ pour $k\\gt0$ ?",
+            "a": "en haut à droite et en bas à gauche du centre"
+        },
+        {
+            "q": "Quel est le sens de variation de $y=\\frac{k}{x-m}+n$ pour $k\\lt0$ ?",
+            "a": "croissante sur chacun des intervalles $(-\\infty;m)$ et $(m;\\infty)$"
+        },
+        {
+            "q": "Quel est l'ensemble image de la fonction $y=\\frac{k}{x-m}+n$ ?",
+            "a": "$\\mathbb R\\setminus\\{n\\}$"
+        },
+        {
+            "q": "Comment trouve-t-on le point d'intersection de la courbe d'une fonction homographique avec l'axe des abscisses ?",
+            "a": "on cherche la valeur qui annule le numérateur"
+        },
+        {
+            "q": "Détermine les points d'intersection de la courbe de $y=\\dfrac{x+1}{x-1}$ avec les axes.",
+            "a": "$P_x[-1;0]$, $P_y[0;-1]$"
+        },
+        {
+            "q": "Détermine les asymptotes de la courbe de $y=\\dfrac{x-4}{x-2}$.",
+            "a": "$x=2$ et $y=1$"
+        },
+        {
+            "q": "Par rapport à quoi la courbe d'une fonction homographique est-elle symétrique ?",
+            "a": "par rapport au centre de l'hyperbole $\\Omega[m;n]$"
+        },
+        {
+            "q": "Une fonction homographique a-t-elle des extremums ?",
+            "a": "non"
+        },
+        {
+            "q": "Comment trace-t-on la courbe de $y=|f(x)|$ ?",
+            "a": "on replie vers le haut la partie de la courbe de $f$ située au-dessous de l'axe des abscisses"
+        },
+        {
+            "q": "La courbe d'une fonction avec valeur absolue peut-elle couper son asymptote ?",
+            "a": "oui, par exemple $y=\\left|\\frac{x+1}{x-1}\\right|$ coupe $y=1$ au point $[0;1]$"
+        },
+        {
+            "q": "Quelle est l'asymptote horizontale de la courbe de $y=\\left|\\frac1x-2\\right|$ ?",
+            "a": "$y=2$"
+        },
+        {
+            "q": "Résous à l'aide de la courbe : $\\dfrac{x+1}{x-1}\\gt0$.",
+            "a": "$S=(-\\infty;-1)\\cup(1;\\infty)$"
+        },
+        {
+            "q": "La valeur qui annule le dénominateur est-elle une solution de $\\frac{x+1}{x-1}\\le0$ ?",
+            "a": "non, la fonction n'y est pas définie"
+        },
+        {
+            "q": "En quelles valeurs la fonction $\\frac{ax+b}{cx+d}$ peut-elle changer de signe ?",
+            "a": "en la valeur qui annule le numérateur et en celle qui annule le dénominateur"
+        },
+        {
+            "q": "Pourquoi ne doit-on pas multiplier une inéquation par le dénominateur sans réfléchir ?",
+            "a": "le dénominateur peut être négatif et le sens de l'inéquation changerait"
+        }
+    ]
+};
+
+        let currentLang = 'cs';
+        let currentIndex = 0;
+        let order = [];
+
+        const card = document.getElementById('card');
+        const qText = document.getElementById('question-text');
+        const aText = document.getElementById('answer-text');
+        const counter = document.getElementById('counter');
+        const nextBtn = document.getElementById('next');
+        const prevBtn = document.getElementById('prev');
+        const btnCs = document.getElementById('lang-cs');
+        const btnFr = document.getElementById('lang-fr');
+        const shuffleBtn = document.getElementById('shuffle');
+
+        function generateOrder() {
+            let arr = Array.from({length: 50}, (_, i) => i);
+            let curr = arr.length, rand;
+            while (curr != 0) {
+                rand = Math.floor(Math.random() * curr);
+                curr--;
+                [arr[curr], arr[rand]] = [arr[rand], arr[curr]];
+            }
+            order = arr;
+            currentIndex = 0;
+            updateCard();
+        }
+
+        function updateCard() {
+            card.classList.remove('card-flipped');
+            const originalIndex = order[currentIndex];
+            const data = rawData[currentLang][originalIndex];
+            qText.innerHTML = data.q;
+            aText.innerHTML = data.a;
+            counter.textContent = `${currentLang === 'cs' ? 'Karta' : 'Carte'}: ${currentIndex + 1} / 50`;
+            prevBtn.disabled = currentIndex === 0;
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([qText, aText]).catch(err => console.warn('MathJax error:', err));
+            }
+        }
+
+        card.addEventListener('click', () => {
+            card.classList.toggle('card-flipped');
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % 50;
+            updateCard();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+            }
+        });
+
+        btnCs.addEventListener('click', () => {
+            currentLang = 'cs';
+            btnCs.classList.add('border-violet-700', 'text-violet-700');
+            btnCs.classList.remove('border-transparent', 'text-slate-600');
+            btnFr.classList.remove('border-violet-700', 'text-violet-700');
+            btnFr.classList.add('border-transparent', 'text-slate-600');
+            updateCard();
+        });
+
+        btnFr.addEventListener('click', () => {
+            currentLang = 'fr';
+            btnFr.classList.add('border-violet-700', 'text-violet-700');
+            btnFr.classList.remove('border-transparent', 'text-slate-600');
+            btnCs.classList.remove('border-violet-700', 'text-violet-700');
+            btnCs.classList.add('border-transparent', 'text-slate-600');
+            updateCard();
+        });
+
+        shuffleBtn.addEventListener('click', generateOrder);
+
+        generateOrder();
+    </script>
+
+</body>
+</html>
