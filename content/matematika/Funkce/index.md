@@ -16,6 +16,9 @@
 <a href="/static/mat-funkce-kvadrat2/rozcestnik-kvadraticke-graficky.html" data-router-ignore>Grafické řešení rovnic a nerovnic</a><p>
 <br>
 
+<h4>LINEÁRNÍ LOMENÁ FUNKCE</h4>
+<a href="/static/mat-funkce-lomena/rozcestnik-lomena.html" data-router-ignore>Nepřímá úměrnost a lineární lomená funkce</a><br>
+
 <h4>LOGARITMICKÁ FUNKCE</h4>
 <a href="/static/mat-funkce-log-rce/rozcestnik-logaritmy2.html" data-router-ignore>Logaritmické rovnice a nerovnice</a><p>
 <br>
