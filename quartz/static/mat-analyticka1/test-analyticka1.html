@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kvíz: Analytická geometrie 1 — Body a vektory (CLIL)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<script>
+    window.MathJax = {
+        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+        svg: { scale: 0.85, fontCache: 'global' },
+        options: { enableMenu: false }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <style>
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #292524; line-height: 1.6; }
+mjx-container[jax="SVG"] > svg { display: inline; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.hidden { display: none !important; }
+
+        body { background: #f8fafc; color: #0f172a; min-height: 100vh; }
+        #app { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; }
+        .panel { background: #fff; border-radius: 1rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); }
+        #start-screen { padding: 2rem; text-align: center; border-top: 4px solid #6d28d9; }
+        .back { display: block; margin-bottom: 1rem; color: #7c3aed; font-size: 0.875rem; text-decoration: none; }
+        .back:hover { color: #5b21b6; }
+        #start-screen h1 { font-size: 1.8rem; color: #5b21b6; margin: 0 0 1rem; line-height: 1.25; }
+        .intro { color: #475569; margin: 0 0 2rem; }
+        .intro .note { font-size: 0.875rem; font-style: italic; color: #7c3aed; }
+        .btn-primary { background: #6d28d9; color: #fff; border: 0; font: inherit; font-weight: 700; font-size: 1.1rem; padding: 0.75rem 2.5rem; border-radius: 9999px; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.15); transition: transform 0.15s; }
+        .btn-primary:hover { background: #5b21b6; transform: scale(1.04); }
+        #quiz-screen { padding: 1.5rem; }
+        .q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; }
+        #progress-text { display: block; font-family: ui-monospace, monospace; font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.1em; }
+        .tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 0.25rem; text-transform: uppercase; background: #f1f5f9; color: #64748b; }
+        .tag-cs { background: #dbeafe; color: #1d4ed8; } .tag-fr { background: #fce7f3; color: #be185d; }
+        .right { text-align: right; }
+        #score-text { font-weight: 700; color: #6d28d9; font-size: 0.875rem; margin-top: 0.25rem; }
+        #question-container { margin-bottom: 2rem; min-height: 300px; }
+        .q-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+        .q-title { font-size: 1.2rem; font-weight: 700; line-height: 1.4; margin: 0; color: #0f172a; }
+        .q-title.translated { color: #6d28d9; }
+        #translate-btn { flex-shrink: 0; background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; border-radius: 0.5rem; font: inherit; font-size: 10px; font-weight: 700; padding: 0.5rem 0.75rem; text-transform: uppercase; cursor: pointer; }
+        #translate-btn:hover { background: #ede9fe; }
+        #options-grid { display: grid; gap: 0.75rem; }
+        .option-btn { width: 100%; text-align: left; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 0.75rem; background: #fff; font: inherit; font-weight: 500; color: inherit; cursor: pointer; transition: all 0.2s; }
+        .option-btn:hover:not(:disabled) { background: #f8fafc; border-color: #c4b5fd; }
+        .option-btn:disabled { cursor: default; }
+        .correct { background-color: #10b981 !important; color: #fff !important; border-color: #059669 !important; }
+        .wrong { background-color: #ef4444 !important; color: #fff !important; border-color: #dc2626 !important; }
+        .feedback { margin-top: 1.5rem; padding: 1rem; border-radius: 0.75rem; border: 2px solid; }
+        .fb-ok { background: #ecfdf5; border-color: #d1fae5; } .fb-bad { background: #fef2f2; border-color: #fee2e2; }
+        .fb-status { font-weight: 700; margin: 0 0 0.25rem; } .fb-status.ok { color: #059669; } .fb-status.bad { color: #dc2626; }
+        #feedback-explanation { font-size: 0.9rem; font-style: italic; margin: 0; }
+        .q-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; border-top: 1px solid #e2e8f0; padding-top: 1.5rem; }
+        #hint-btn { background: none; border: 0; color: #d97706; font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+        #hint-box { font-size: 0.875rem; font-style: italic; color: #64748b; max-width: 65%; text-align: right; background: #f8fafc; padding: 0.5rem; border-radius: 0.25rem; }
+        #next-btn { background: #6d28d9; color: #fff; border: 0; font: inherit; font-weight: 700; padding: 0.5rem 2rem; border-radius: 0.5rem; cursor: pointer; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        #next-btn:hover { background: #5b21b6; }
+        #result-screen .panel { padding: 2rem; border-top: 4px solid #6d28d9; }
+        #result-screen h2 { font-size: 1.8rem; text-align: center; margin: 0 0 0.5rem; color: #1e293b; }
+        .score-row { display: flex; justify-content: center; align-items: baseline; gap: 1rem; margin: 1.5rem 0; }
+        #final-score { font-size: 3.5rem; font-weight: 900; color: #6d28d9; }
+        #final-grade { font-size: 1.4rem; font-weight: 700; color: #94a3b8; }
+        #result-screen h3 { font-weight: 700; color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin: 0 0 1rem; }
+        #ai-analysis { display: grid; gap: 0.75rem; }
+        .an-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; background: #f8fafc; border-radius: 0.75rem; border: 1px solid #e2e8f0; }
+        .an-icon { font-size: 1.5rem; }
+        .an-item h4 { margin: 0; font-size: 0.875rem; font-weight: 700; color: #1e293b; }
+        .an-item p { margin: 0.2rem 0 0; font-size: 0.8rem; color: #475569; line-height: 1.55; }
+        .btn-dark { width: 100%; margin-top: 2rem; background: #1e293b; color: #fff; border: 0; font: inherit; font-weight: 700; padding: 1rem; border-radius: 0.75rem; cursor: pointer; }
+        .btn-dark:hover { background: #334155; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden-el { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="start-screen" class="panel">
+            <a href="rozcestnik-analyticka1.html" class="back">← Rozcestník</a>
+            <h1>Matematický kvíz: Body a vektory</h1>
+            <p class="intro">
+                Kombinace matematiky a francouzštiny (CLIL).<br>
+                <span class="note">Test obsahuje 4 teoretické otázky a 6 úloh (vzdálenost a střed úsečky, souřadnice vektoru, lineární kombinace, skalární součin, odchylka a kolmost vektorů).</span>
+            </p>
+            <button onclick="startQuiz()" class="btn-primary">Spustit test</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="panel hidden">
+            <div class="q-head">
+                <div>
+                    <span id="progress-text">Otázka 1 / 10</span>
+                    <span id="type-tag" class="tag"></span>
+                </div>
+                <div class="right">
+                    <span id="lang-tag" class="tag"></span>
+                    <div id="score-text">Body: 0</div>
+                </div>
+            </div>
+
+            <div id="question-container">
+                <div class="q-row">
+                    <h2 id="question-title" class="q-title">Načítání...</h2>
+                    <button id="translate-btn" onclick="toggleTranslation()">🔄 Přeložit / Traduire</button>
+                </div>
+
+                <div id="options-grid"></div>
+
+                <div id="feedback-area" class="feedback hidden">
+                    <p id="feedback-status" class="fb-status"></p>
+                    <p id="feedback-explanation"></p>
+                </div>
+            </div>
+
+            <div class="q-foot">
+                <button id="hint-btn" onclick="showHint()">💡 Nápověda</button>
+                <div id="hint-box" class="hidden"></div>
+                <button id="next-btn" onclick="nextQuestion()" class="hidden">Další otázka</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden">
+            <div class="panel">
+                <h2>Tvé výsledky</h2>
+                <div class="score-row">
+                    <div id="final-score">0%</div>
+                    <div id="final-grade">Známka: -</div>
+                </div>
+                <h3>⭐ Analýza tvého výkonu</h3>
+                <div id="ai-analysis"></div>
+                <button onclick="restartQuiz()" class="btn-dark">Zkusit test znovu</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+const TOTAL_QUESTIONS = 10;
+const N_THEORY = 4;
+const N_MATH = 6;
+
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function randChoice(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function fmt(x) {
+    if (typeof x !== 'number') return x;
+    if (Number.isInteger(x)) return x.toString();
+    return x.toFixed(2).replace(/\.?0+$/, '').replace('.', '{,}');
+}
+function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+// ======== TEORETICKE OTAZKY ========
+const theoryPool = [
+    {
+        "id": "t1",
+        "type": "concept",
+        "cs": {
+            "q": "Bod má zápornou $x$-ovou a kladnou $y$-ovou souřadnici. Ve kterém kvadrantu leží?",
+            "o": [
+                "ve II. kvadrantu",
+                "v I. kvadrantu",
+                "ve III. kvadrantu",
+                "ve IV. kvadrantu"
+            ],
+            "h": "Kvadranty číslujeme proti směru hodinových ručiček, I. je vpravo nahoře.",
+            "e": "Záporná $x$-ová souřadnice znamená bod vlevo od osy $y$, kladná $y$-ová souřadnice bod nad osou $x$. Vlevo nahoře leží II. kvadrant, znaménka $[-;+]$.",
+            "a": "ve II. kvadrantu"
+        },
+        "fr": {
+            "q": "Un point a une abscisse négative et une ordonnée positive. Dans quel quadrant se trouve-t-il ?",
+            "o": [
+                "dans le quadrant II",
+                "dans le quadrant I",
+                "dans le quadrant III",
+                "dans le quadrant IV"
+            ],
+            "h": "Les quadrants sont numérotés dans le sens inverse des aiguilles d'une montre, le quadrant I est en haut à droite.",
+            "e": "Une abscisse négative signifie que le point est à gauche de l'axe $y$, une ordonnée positive qu'il est au-dessus de l'axe $x$. En haut à gauche se trouve le quadrant II, de signes $[-;+]$.",
+            "a": "dans le quadrant II"
+        }
+    },
+    {
+        "id": "t2",
+        "type": "concept",
+        "cs": {
+            "q": "Který vzorec udává vzdálenost bodů $A[a_1;a_2]$ a $B[b_1;b_2]$?",
+            "o": [
+                "$\\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}$",
+                "$(b_1-a_1)+(b_2-a_2)$",
+                "$\\sqrt{(b_1+a_1)^2+(b_2+a_2)^2}$",
+                "$|b_1-a_1|\\cdot|b_2-a_2|$"
+            ],
+            "h": "Doplň body na pravoúhlý trojúhelník s odvěsnami rovnoběžnými s osami.",
+            "e": "Odvěsny pravoúhlého trojúhelníku mají délky $|b_1-a_1|$ a $|b_2-a_2|$, úsečka $AB$ je přepona. Podle Pythagorovy věty je $|AB|=\\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}$.",
+            "a": "$\\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}$"
+        },
+        "fr": {
+            "q": "Quelle formule donne la distance entre les points $A[a_1;a_2]$ et $B[b_1;b_2]$ ?",
+            "o": [
+                "$\\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}$",
+                "$(b_1-a_1)+(b_2-a_2)$",
+                "$\\sqrt{(b_1+a_1)^2+(b_2+a_2)^2}$",
+                "$|b_1-a_1|\\cdot|b_2-a_2|$"
+            ],
+            "h": "Complète les points en un triangle rectangle dont les côtés de l'angle droit sont parallèles aux axes.",
+            "e": "Les côtés de l'angle droit mesurent $|b_1-a_1|$ et $|b_2-a_2|$, le segment $AB$ est l'hypoténuse. D'après le théorème de Pythagore, $|AB|=\\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}$.",
+            "a": "$\\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}$"
+        }
+    },
+    {
+        "id": "t3",
+        "type": "concept",
+        "cs": {
+            "q": "Jak vypočítáme souřadnice vektoru $\\overrightarrow{AB}$ pro $A[a_1;a_2]$, $B[b_1;b_2]$?",
+            "o": [
+                "$(b_1-a_1;\\,b_2-a_2)$",
+                "$(a_1-b_1;\\,a_2-b_2)$",
+                "$(a_1+b_1;\\,a_2+b_2)$",
+                "$\\left(\\frac{a_1+b_1}{2};\\frac{a_2+b_2}{2}\\right)$"
+            ],
+            "h": "Konec minus začátek.",
+            "e": "Souřadnice vektoru jsou rozdíly souřadnic koncového a počátečního bodu: $\\overrightarrow{AB}=B-A=(b_1-a_1;\\,b_2-a_2)$. Opačné pořadí dá opačný vektor $\\overrightarrow{BA}$, poslední možnost jsou souřadnice středu úsečky.",
+            "a": "$(b_1-a_1;\\,b_2-a_2)$"
+        },
+        "fr": {
+            "q": "Comment calcule-t-on les coordonnées du vecteur $\\overrightarrow{AB}$ pour $A[a_1;a_2]$, $B[b_1;b_2]$ ?",
+            "o": [
+                "$(b_1-a_1;\\,b_2-a_2)$",
+                "$(a_1-b_1;\\,a_2-b_2)$",
+                "$(a_1+b_1;\\,a_2+b_2)$",
+                "$\\left(\\frac{a_1+b_1}{2};\\frac{a_2+b_2}{2}\\right)$"
+            ],
+            "h": "Extrémité moins origine.",
+            "e": "Les coordonnées d'un vecteur sont les différences des coordonnées de l'extrémité et de l'origine : $\\overrightarrow{AB}=B-A=(b_1-a_1;\\,b_2-a_2)$. L'ordre inverse donne le vecteur opposé $\\overrightarrow{BA}$, la dernière possibilité donne les coordonnées du milieu du segment.",
+            "a": "$(b_1-a_1;\\,b_2-a_2)$"
+        }
+    },
+    {
+        "id": "t4",
+        "type": "concept",
+        "cs": {
+            "q": "Co platí pro vektor $k\\cdot\\vec u$, je-li $\\vec u\\neq\\vec o$ a $k\\lt0$?",
+            "o": [
+                "má opačný směr než $\\vec u$ a velikost $|k|\\cdot|\\vec u|$",
+                "má stejný směr jako $\\vec u$ a velikost $k\\cdot|\\vec u|$",
+                "je vždy nulový",
+                "je kolmý k vektoru $\\vec u$"
+            ],
+            "h": "Vzpomeň si na vektor $(-1)\\cdot\\vec u$.",
+            "e": "Pro záporné $k$ míří $k\\vec u$ opačně než $\\vec u$; například $(-1)\\cdot\\vec u=-\\vec u$ je opačný vektor. Velikost je $|k\\vec u|=|k|\\cdot|\\vec u|$, tedy kladné číslo.",
+            "a": "má opačný směr než $\\vec u$ a velikost $|k|\\cdot|\\vec u|$"
+        },
+        "fr": {
+            "q": "Que peut-on dire du vecteur $k\\cdot\\vec u$ si $\\vec u\\neq\\vec o$ et $k\\lt0$ ?",
+            "o": [
+                "il est de sens contraire à $\\vec u$ et sa norme vaut $|k|\\cdot|\\vec u|$",
+                "il a le même sens que $\\vec u$ et sa norme vaut $k\\cdot|\\vec u|$",
+                "il est toujours nul",
+                "il est orthogonal au vecteur $\\vec u$"
+            ],
+            "h": "Pense au vecteur $(-1)\\cdot\\vec u$.",
+            "e": "Pour $k$ négatif, $k\\vec u$ est de sens contraire à $\\vec u$ ; par exemple, $(-1)\\cdot\\vec u=-\\vec u$ est le vecteur opposé. Sa norme vaut $|k\\vec u|=|k|\\cdot|\\vec u|$, c'est un nombre positif.",
+            "a": "il est de sens contraire à $\\vec u$ et sa norme vaut $|k|\\cdot|\\vec u|$"
+        }
+    },
+    {
+        "id": "t5",
+        "type": "concept",
+        "cs": {
+            "q": "Kdy jsou dvě nenulové orientované úsečky umístěními téhož vektoru?",
+            "o": [
+                "jsou shodně orientované a mají stejnou velikost",
+                "stačí, aby měly stejnou velikost",
+                "stačí, aby byly shodně orientované",
+                "leží na téže přímce"
+            ],
+            "h": "Vektor je určen směrem i velikostí.",
+            "e": "Vektor je množina nenulových orientovaných úseček, které jsou shodně orientované a mají stejnou velikost; obě podmínky musí platit současně. Orientované úsečky $\\boldsymbol{AB}$ a $\\boldsymbol{BA}$ mají stejnou velikost, ale shodně orientované nejsou. Úsečka na polopřímce $AB$, která je dvakrát delší než $AB$, je s ní shodně orientovaná, ale nemá stejnou velikost.",
+            "a": "jsou shodně orientované a mají stejnou velikost"
+        },
+        "fr": {
+            "q": "Quand deux segments orientés non nuls sont-ils des représentants du même vecteur ?",
+            "o": [
+                "ils sont de même sens et ont la même longueur",
+                "il suffit qu'ils aient la même longueur",
+                "il suffit qu'ils soient de même sens",
+                "ils sont portés par la même droite"
+            ],
+            "h": "Un vecteur est déterminé par sa direction, son sens et sa longueur.",
+            "e": "Un vecteur est l'ensemble des segments orientés non nuls de même sens et de même longueur ; les deux conditions doivent être vérifiées en même temps. Les segments orientés $\\boldsymbol{AB}$ et $\\boldsymbol{BA}$ ont la même longueur, mais ne sont pas de même sens. Un segment de la demi-droite $[AB)$ deux fois plus long que $AB$ est de même sens que lui, mais n'a pas la même longueur.",
+            "a": "ils sont de même sens et ont la même longueur"
+        }
+    },
+    {
+        "id": "t6",
+        "type": "concept",
+        "cs": {
+            "q": "Co je výsledkem skalárního součinu $\\vec u\\cdot\\vec v$?",
+            "o": [
+                "reálné číslo",
+                "vektor",
+                "úhel",
+                "jednotkový vektor"
+            ],
+            "h": "Podívej se na vzorec $u_1v_1+u_2v_2$.",
+            "e": "Skalární součin $\\vec u\\cdot\\vec v=u_1v_1+u_2v_2$ je součet součinů čísel, tedy reálné číslo (skalár). Proto se mu říká skalární.",
+            "a": "reálné číslo"
+        },
+        "fr": {
+            "q": "Quel est le résultat du produit scalaire $\\vec u\\cdot\\vec v$ ?",
+            "o": [
+                "un nombre réel",
+                "un vecteur",
+                "un angle",
+                "un vecteur unitaire"
+            ],
+            "h": "Regarde la formule $u_1v_1+u_2v_2$.",
+            "e": "Le produit scalaire $\\vec u\\cdot\\vec v=u_1v_1+u_2v_2$ est une somme de produits de nombres, donc un nombre réel (un scalaire). D'où son nom.",
+            "a": "un nombre réel"
+        }
+    },
+    {
+        "id": "t7",
+        "type": "concept",
+        "cs": {
+            "q": "Skalární součin dvou nenulových vektorů je roven nule. Co z toho plyne?",
+            "o": [
+                "vektory jsou kolmé",
+                "vektory jsou rovnoběžné",
+                "vektory mají stejnou velikost",
+                "vektory jsou navzájem opačné"
+            ],
+            "h": "Jaký je kosinus pravého úhlu?",
+            "e": "Ze vzorce $\\cos\\varphi=\\frac{\\vec u\\cdot\\vec v}{|\\vec u|\\cdot|\\vec v|}$ plyne $\\cos\\varphi=0$, tedy $\\varphi=90^\\circ$. Nenulové vektory s nulovým skalárním součinem jsou kolmé.",
+            "a": "vektory jsou kolmé"
+        },
+        "fr": {
+            "q": "Le produit scalaire de deux vecteurs non nuls est nul. Qu'en déduit-on ?",
+            "o": [
+                "les vecteurs sont orthogonaux",
+                "les vecteurs sont colinéaires",
+                "les vecteurs ont la même norme",
+                "les vecteurs sont opposés"
+            ],
+            "h": "Quel est le cosinus d'un angle droit ?",
+            "e": "La formule $\\cos\\varphi=\\frac{\\vec u\\cdot\\vec v}{|\\vec u|\\cdot|\\vec v|}$ donne $\\cos\\varphi=0$, donc $\\varphi=90^\\circ$. Deux vecteurs non nuls dont le produit scalaire est nul sont orthogonaux.",
+            "a": "les vecteurs sont orthogonaux"
+        }
+    },
+    {
+        "id": "t8",
+        "type": "concept",
+        "cs": {
+            "q": "Jakých hodnot může nabývat odchylka $\\varphi$ dvou nenulových vektorů?",
+            "o": [
+                "$\\varphi\\in\\langle0^\\circ;180^\\circ\\rangle$",
+                "$\\varphi\\in\\langle0^\\circ;90^\\circ\\rangle$",
+                "$\\varphi\\in(0^\\circ;180^\\circ)$",
+                "$\\varphi\\in\\langle0^\\circ;360^\\circ)$"
+            ],
+            "h": "Mohou mít vektory i opačný směr?",
+            "e": "Souhlasně rovnoběžné vektory mají odchylku $0^\\circ$, nesouhlasně rovnoběžné $180^\\circ$ a mezi tím jsou všechny ostré, pravé i tupé úhly. Proto $\\varphi\\in\\langle0^\\circ;180^\\circ\\rangle$. Interval $\\langle0^\\circ;90^\\circ\\rangle$ platí pro odchylku dvou přímek.",
+            "a": "$\\varphi\\in\\langle0^\\circ;180^\\circ\\rangle$"
+        },
+        "fr": {
+            "q": "Quelles valeurs peut prendre l'angle $\\varphi$ de deux vecteurs non nuls ?",
+            "o": [
+                "$\\varphi\\in[0^\\circ;180^\\circ]$",
+                "$\\varphi\\in[0^\\circ;90^\\circ]$",
+                "$\\varphi\\in\\,]0^\\circ;180^\\circ[$",
+                "$\\varphi\\in[0^\\circ;360^\\circ[$"
+            ],
+            "h": "Les vecteurs peuvent-ils être de sens contraires ?",
+            "e": "Deux vecteurs colinéaires de même sens forment un angle de $0^\\circ$, de sens contraires un angle de $180^\\circ$ ; entre les deux, on trouve tous les angles aigus, droits et obtus. Donc $\\varphi\\in[0^\\circ;180^\\circ]$. L'intervalle $[0^\\circ;90^\\circ]$ concerne l'angle de deux droites.",
+            "a": "$\\varphi\\in[0^\\circ;180^\\circ]$"
+        }
+    }
+];
+
+// ======== VYPOCETNI ULOHY ========
+function num(x){
+    let r = Math.round(x * 1000) / 1000;
+    if (Math.abs(r) < 1e-12) r = 0;
+    return Number.isInteger(r) ? String(r) : String(r).replace('.', '{,}');
+}
+function par(x){ return x < 0 ? '(' + num(x) + ')' : num(x); }
+function pt(x, y){ return '[' + num(x) + ';' + num(y) + ']'; }
+function vec(x, y){ return '(' + num(x) + ';' + num(y) + ')'; }
+function sqrtParts(N){
+    let k = 1, m = N;
+    for (let f = 2; f * f <= m; f++) while (m % (f * f) === 0){ m /= f * f; k *= f; }
+    return [k, m];
+}
+function sqrtTex(N){
+    if (N === 0) return '0';
+    const [k, m] = sqrtParts(N);
+    if (m === 1) return String(k);
+    return (k === 1 ? '' : String(k)) + '\\sqrt{' + m + '}';
+}
+function uniqueOptions(correct, cands, fallback){
+    const set = new Set([correct]);
+    cands.forEach(x => { if (x && set.size < 4) set.add(x); });
+    let k = 1;
+    while (set.size < 4){ set.add(fallback(k)); k++; }
+    return [...set];
+}
+function randNZ(lo, hi){ let x; do { x = randInt(lo, hi); } while (x === 0); return x; }
+function dotTex(u1, u2, v1, v2){ return num(u1) + '\\cdot' + par(v1) + '+' + par(u2) + '\\cdot' + par(v2); }
+
+const M2_OPTS_CS = ['ostrý úhel', 'pravý úhel', 'tupý úhel', 'nelze určit bez výpočtu velikostí vektorů'];
+const M2_OPTS_FR = ['un angle aigu', 'un angle droit', 'un angle obtus', 'impossible à déterminer sans calculer les normes'];
+const M6_OPTS_CS = ['ano', 'ne', 'nelze rozhodnout bez obrázku', 'záleží na velikostech vektorů'];
+const M6_OPTS_FR = ['oui', 'non', 'impossible à décider sans figure', 'cela dépend des normes des vecteurs'];
+
+const mathPool = [
+    { id: 'm1', type: 'math',
+        cs: { q: "Urči vzdálenost bodů ${A}$ a ${B}$.",
+              h: "Použij vzorec odvozený z Pythagorovy věty: rozdíly souřadnic umocni, sečti a odmocni.",
+              e: "{eCs}" },
+        fr: { q: "Détermine la distance entre les points ${A}$ et ${B}$.",
+              h: "Utilise la formule issue du théorème de Pythagore : élève au carré les différences des coordonnées, additionne et prends la racine.",
+              e: "{eFr}" },
+        params: () => {
+            const base = randChoice([[3, 4], [4, 3], [6, 8], [5, 12], [1, 2], [2, 3], [1, 3], [2, 4], [3, 3], [2, 6], [4, 4], [1, 1], [3, 5]]);
+            const dx = base[0] * randChoice([-1, 1]), dy = base[1] * randChoice([-1, 1]);
+            const a1 = randInt(-5, 3), a2 = randInt(-5, 3), b1 = a1 + dx, b2 = a2 + dy;
+            const N = dx * dx + dy * dy, r = sqrtTex(N);
+            const chain = '|AB|=\\sqrt{' + par(dx) + '^2+' + par(dy) + '^2}=\\sqrt{' + N + '}' + (r === '\\sqrt{' + N + '}' ? '' : '=' + r);
+            const eCs = 'Rozdíly souřadnic jsou $b_1-a_1=' + num(dx) + '$ a $b_2-a_2=' + num(dy) + '$, tedy $' + chain + '$.';
+            const eFr = 'Les différences des coordonnées sont $b_1-a_1=' + num(dx) + '$ et $b_2-a_2=' + num(dy) + '$, donc $' + chain + '$.';
+            return { A: 'A' + pt(a1, a2), B: 'B' + pt(b1, b2), a1, a2, b1, b2, dx, dy, N, eCs, eFr };
+        },
+        solve: (p) => ({ correct: '$' + sqrtTex(p.N) + '$' }),
+        wrongOptions: (p, sol) => uniqueOptions(sol.correct, [
+            '$' + (Math.abs(p.dx) + Math.abs(p.dy)) + '$',
+            '$' + sqrtTex((p.a1 + p.b1) ** 2 + (p.a2 + p.b2) ** 2) + '$',
+            '$' + p.N + '$',
+            '$' + sqrtTex(Math.abs(p.dx * p.dx - p.dy * p.dy)) + '$'
+        ], k => '$' + sqrtTex(p.N + 2 * k) + '$') },
+
+    { id: 'm2', type: 'math', category: true,
+        cs: { q: "Jaký úhel svírají vektory $\\vec u={U}$ a $\\vec v={V}$?",
+              h: "Stačí určit znaménko skalárního součinu.",
+              e: "{expl}" },
+        fr: { q: "Quel angle forment les vecteurs $\\vec u={U}$ et $\\vec v={V}$ ?",
+              h: "Il suffit de déterminer le signe du produit scalaire.",
+              e: "{expl}" },
+        params: () => {
+            const kind = randInt(0, 2);
+            let u1, u2, v1, v2, d, guard = 0;
+            do {
+                u1 = randInt(-5, 5); u2 = randInt(-5, 5);
+                if (kind === 1){ const k = randChoice([-2, -1, 1, 2]); v1 = -k * u2; v2 = k * u1; }
+                else { v1 = randInt(-5, 5); v2 = randInt(-5, 5); }
+                d = u1 * v1 + u2 * v2; guard++;
+            } while ((u1 === 0 && u2 === 0) || (v1 === 0 && v2 === 0) || u1 * v2 - u2 * v1 === 0 ||
+                     (kind === 0 && d <= 0) || (kind === 2 && d >= 0) || (kind === 1 && d !== 0) ||
+                     Math.abs(v1) > 6 || Math.abs(v2) > 6);
+            const sCs = d > 0 ? 'kladný, odchylka je tedy ostrý úhel' : d < 0 ? 'záporný, odchylka je tedy tupý úhel' : 'nulový, vektory jsou tedy kolmé (pravý úhel)';
+            const sFr = d > 0 ? 'positif, l\'angle est donc aigu' : d < 0 ? 'négatif, l\'angle est donc obtus' : 'nul, les vecteurs sont donc orthogonaux (angle droit)';
+            const eCs = 'Skalární součin $\\vec u\\cdot\\vec v=' + dotTex(u1, u2, v1, v2) + '=' + num(d) + '$ je ' + sCs + '. Velikosti vektorů jsou kladné, a proto znaménko kosinu odchylky určuje jen skalární součin.';
+            const eFr = 'Le produit scalaire $\\vec u\\cdot\\vec v=' + dotTex(u1, u2, v1, v2) + '=' + num(d) + '$ est ' + sFr + '. Les normes sont positives, donc seul le produit scalaire détermine le signe du cosinus de l\'angle.';
+            return { U: vec(u1, u2), V: vec(v1, v2), kind, eCs, eFr };
+        },
+        solve: (p) => ({ idx: p.kind, explCs: p.eCs, explFr: p.eFr }),
+        optionsCs: M2_OPTS_CS, optionsFr: M2_OPTS_FR },
+
+    { id: 'm3', type: 'math',
+        cs: { q: "Urči souřadnice středu $S$ úsečky $AB$, kde ${A}$ a ${B}$.",
+              h: "Každá souřadnice středu je aritmetickým průměrem odpovídajících souřadnic krajních bodů.",
+              e: "{eCs}" },
+        fr: { q: "Détermine les coordonnées du milieu $S$ du segment $AB$, où ${A}$ et ${B}$.",
+              h: "Chaque coordonnée du milieu est la moyenne arithmétique des coordonnées correspondantes des extrémités.",
+              e: "{eFr}" },
+        params: () => {
+            let a1, a2, b1, b2;
+            do { a1 = randInt(-6, 6); a2 = randInt(-6, 6); b1 = randInt(-6, 6); b2 = randInt(-6, 6); } while (a1 === b1 || a2 === b2);
+            const sx = (a1 + b1) / 2, sy = (a2 + b2) / 2;
+            const calc = 'S\\left[\\dfrac{' + num(a1) + '+' + par(b1) + '}{2};\\dfrac{' + num(a2) + '+' + par(b2) + '}{2}\\right]=' + pt(sx, sy);
+            const eCs = 'Podle vzorce pro střed úsečky je $' + calc + '$.';
+            const eFr = 'D\'après la formule du milieu, on a $' + calc + '$.';
+            return { A: 'A' + pt(a1, a2), B: 'B' + pt(b1, b2), a1, a2, b1, b2, sx, sy, eCs, eFr };
+        },
+        solve: (p) => ({ correct: '$S' + pt(p.sx, p.sy) + '$' }),
+        wrongOptions: (p, sol) => uniqueOptions(sol.correct, [
+            '$S' + pt((p.b1 - p.a1) / 2, (p.b2 - p.a2) / 2) + '$',
+            '$S' + pt(p.a1 + p.b1, p.a2 + p.b2) + '$',
+            '$S' + pt(p.sy, p.sx) + '$',
+            '$S' + pt(p.sx, -p.sy) + '$'
+        ], k => '$S' + pt(p.sx + k, p.sy) + '$') },
+
+    { id: 'm4', type: 'math',
+        cs: { q: "Urči souřadnice vektoru ${VAB}$, kde ${A}$ a ${B}$.",
+              h: "Od souřadnic koncového bodu odečti souřadnice počátečního bodu.",
+              e: "{eCs}" },
+        fr: { q: "Détermine les coordonnées du vecteur ${VAB}$, où ${A}$ et ${B}$.",
+              h: "Soustrais les coordonnées de l'origine de celles de l'extrémité.",
+              e: "{eFr}" },
+        params: () => {
+            let a1, a2, b1, b2;
+            do { a1 = randInt(-6, 6); a2 = randInt(-6, 6); b1 = randInt(-6, 6); b2 = randInt(-6, 6); } while (a1 === b1 || a2 === b2 || b1 - a1 === b2 - a2);
+            const calc = '\\overrightarrow{AB}=B-A=(' + num(b1) + '-' + par(a1) + ';\\,' + num(b2) + '-' + par(a2) + ')=' + vec(b1 - a1, b2 - a2);
+            const eCs = 'Souřadnice vektoru počítáme jako „konec minus začátek“: $' + calc + '$.';
+            const eFr = 'On calcule les coordonnées du vecteur comme « extrémité moins origine » : $' + calc + '$.';
+            return { A: 'A' + pt(a1, a2), B: 'B' + pt(b1, b2), VAB: '\\overrightarrow{AB}', a1, a2, b1, b2, eCs, eFr };
+        },
+        solve: (p) => ({ correct: '$' + vec(p.b1 - p.a1, p.b2 - p.a2) + '$' }),
+        wrongOptions: (p, sol) => uniqueOptions(sol.correct, [
+            '$' + vec(p.a1 - p.b1, p.a2 - p.b2) + '$',
+            '$' + vec(p.a1 + p.b1, p.a2 + p.b2) + '$',
+            '$' + vec(p.b2 - p.a2, p.b1 - p.a1) + '$'
+        ], k => '$' + vec(p.b1 - p.a1 + k, p.b2 - p.a2) + '$') },
+
+    { id: 'm5', type: 'math',
+        cs: { q: "Pro vektory $\\vec u={U}$ a $\\vec v={V}$ urči souřadnice vektoru ${C}$.",
+              h: "Nejdřív vynásob každý vektor jeho koeficientem, potom sečti odpovídající souřadnice.",
+              e: "{eCs}" },
+        fr: { q: "Pour les vecteurs $\\vec u={U}$ et $\\vec v={V}$, détermine les coordonnées du vecteur ${C}$.",
+              h: "Multiplie d'abord chaque vecteur par son coefficient, puis additionne les coordonnées correspondantes.",
+              e: "{eFr}" },
+        params: () => {
+            const r = randChoice([2, 3, -2]), s = randChoice([1, -1, 2, -3]);
+            const u1 = randNZ(-4, 4), u2 = randInt(-4, 4), v1 = randInt(-4, 4), v2 = randNZ(-4, 4);
+            const sTex = s === 1 ? '+\\vec v' : s === -1 ? '-\\vec v' : (s > 0 ? '+' : '-') + Math.abs(s) + '\\vec v';
+            const C = r + '\\vec u' + sTex;
+            const ru = vec(r * u1, r * u2), sv = vec(s * v1, s * v2);
+            const res = vec(r * u1 + s * v1, r * u2 + s * v2);
+            const eCs = 'Platí $' + r + '\\vec u=' + ru + '$ a ' + (s === 1 ? '$\\vec v=' : '$' + (s === -1 ? '-' : s) + '\\vec v=') + sv + '$. Sečteme odpovídající souřadnice: $' + r + '\\vec u' + sTex + '=' + res + '$.';
+            const eFr = 'On a $' + r + '\\vec u=' + ru + '$ et ' + (s === 1 ? '$\\vec v=' : '$' + (s === -1 ? '-' : s) + '\\vec v=') + sv + '$. On additionne les coordonnées correspondantes : $' + r + '\\vec u' + sTex + '=' + res + '$.';
+            return { U: vec(u1, u2), V: vec(v1, v2), C, r, s, u1, u2, v1, v2, eCs, eFr };
+        },
+        solve: (p) => ({ correct: '$' + vec(p.r * p.u1 + p.s * p.v1, p.r * p.u2 + p.s * p.v2) + '$' }),
+        wrongOptions: (p, sol) => uniqueOptions(sol.correct, [
+            '$' + vec(p.r * p.u1 - p.s * p.v1, p.r * p.u2 - p.s * p.v2) + '$',
+            '$' + vec(p.r * p.u1 + p.v1, p.r * p.u2 + p.v2) + '$',
+            '$' + vec(p.u1 + p.s * p.v1, p.u2 + p.s * p.v2) + '$',
+            '$' + vec((p.r + p.s) * (p.u1 + p.v1), (p.r + p.s) * (p.u2 + p.v2)) + '$'
+        ], k => '$' + vec(p.r * p.u1 + p.s * p.v1 + k, p.r * p.u2 + p.s * p.v2) + '$') },
+
+    { id: 'm6', type: 'math', category: true,
+        cs: { q: "Jsou vektory $\\vec u={U}$ a $\\vec v={V}$ navzájem kolmé?",
+              h: "Nenulové vektory jsou kolmé, právě když je jejich skalární součin nulový.",
+              e: "{expl}" },
+        fr: { q: "Les vecteurs $\\vec u={U}$ et $\\vec v={V}$ sont-ils orthogonaux ?",
+              h: "Deux vecteurs non nuls sont orthogonaux si et seulement si leur produit scalaire est nul.",
+              e: "{expl}" },
+        params: () => {
+            let u1, u2;
+            do { u1 = randInt(-5, 5); u2 = randInt(-5, 5); } while (u1 === 0 || u2 === 0);
+            const k = randChoice([-2, -1, 1, 2]);
+            let v1 = -k * u2, v2 = k * u1;
+            const perp = Math.random() < 0.5;
+            if (!perp){ if (Math.random() < 0.5) v1 += randChoice([-1, 1]); else v2 += randChoice([-1, 1]); }
+            if (!perp && u1 * v1 + u2 * v2 === 0) v1 += 1;
+            if (v1 === 0 && v2 === 0) v2 = 1;
+            const d = u1 * v1 + u2 * v2;
+            const valid = d === 0;
+            const eCs = 'Vypočítáme skalární součin: $\\vec u\\cdot\\vec v=' + dotTex(u1, u2, v1, v2) + '=' + num(d) + '$. ' + (valid ? 'Je nulový a oba vektory jsou nenulové, vektory jsou tedy kolmé. Odpověď je ano.' : 'Není nulový, vektory proto kolmé nejsou. Odpověď je ne.');
+            const eFr = 'On calcule le produit scalaire : $\\vec u\\cdot\\vec v=' + dotTex(u1, u2, v1, v2) + '=' + num(d) + '$. ' + (valid ? 'Il est nul et les deux vecteurs sont non nuls, ils sont donc orthogonaux. La réponse est oui.' : 'Il n\'est pas nul, les vecteurs ne sont donc pas orthogonaux. La réponse est non.');
+            return { U: vec(u1, u2), V: vec(v1, v2), valid, eCs, eFr };
+        },
+        solve: (p) => ({ idx: p.valid ? 0 : 1, explCs: p.eCs, explFr: p.eFr }),
+        optionsCs: M6_OPTS_CS, optionsFr: M6_OPTS_FR }
+];
+
+function fillTemplate(text, dict) {
+    return text.replace(/\{(\w+)\}/g, (_, k) => (typeof dict[k] === 'number' ? fmt(dict[k]) : dict[k]));
+}
+
+function prepareQuestion(template, lang) {
+    const other = lang === 'cs' ? 'fr' : 'cs';
+    let q = JSON.parse(JSON.stringify(template[lang]));
+    let tr = JSON.parse(JSON.stringify(template[other]));
+
+    if (template.type === 'math') {
+        const p = template.params();
+        const sol = template.solve(p);
+        if (template.category) {
+            const dictCs = Object.assign({}, p, { expl: sol.explCs });
+            const dictFr = Object.assign({}, p, { expl: sol.explFr });
+            const dict = { cs: dictCs, fr: dictFr };
+            const opts = { cs: template.optionsCs, fr: template.optionsFr };
+            q.q = fillTemplate(template[lang].q, dict[lang]);
+            q.e = fillTemplate(template[lang].e, dict[lang]);
+            q.o = [...opts[lang]];
+            q.a = opts[lang][sol.idx];
+            tr.q = fillTemplate(template[other].q, dict[other]);
+            tr.e = fillTemplate(template[other].e, dict[other]);
+            tr.o = [...opts[other]];
+            tr.a = opts[other][sol.idx];
+        } else {
+            const options = template.wrongOptions(p, sol);
+            const dict = Object.assign({}, p, sol);
+            [q, tr].forEach(obj => {
+                obj.q = fillTemplate(obj.q, dict);
+                obj.e = fillTemplate(obj.e, dict);
+                obj.a = sol.correct;
+                obj.o = [...options];
+            });
+        }
+    }
+
+    // jedno sdilene promichani poradi moznosti pro obe jazykove verze
+    const order = shuffleArray([...Array(q.o.length).keys()]);
+    q.o = order.map(i => q.o[i]);
+    tr.o = order.map(i => tr.o[i]);
+
+    return Object.assign({}, q, { type: template.type, lang: lang, translation: tr, id: template.id });
+}
+
+function generateBalancedQuiz() {
+    const sTheory = shuffleArray([...theoryPool]);
+    const sMath = shuffleArray([...mathPool]);
+
+    const selected = [];
+    for (let i = 0; i < N_THEORY; i++) {
+        selected.push(prepareQuestion(sTheory[i % sTheory.length], i % 2 === 0 ? 'fr' : 'cs'));
+    }
+    for (let i = 0; i < N_MATH; i++) {
+        selected.push(prepareQuestion(sMath[i % sMath.length], i % 2 === 0 ? 'cs' : 'fr'));
+    }
+    return shuffleArray(selected);
+}
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let sessionQuestions = [];
+        let userAnswers = [];
+        let translationUsedCount = 0;
+        let hintUsedCount = 0;
+        let isTranslated = false;
+        let answeredIndex = null;
+        let answeredCorrect = null;
+
+        function typeset(nodes) {
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise(nodes).catch(err => console.warn('MathJax error:', err));
+            }
+        }
+
+        function startQuiz() {
+            sessionQuestions = generateBalancedQuiz();
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            translationUsedCount = 0;
+            hintUsedCount = 0;
+            document.getElementById('score-text').textContent = 'Body: 0';
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        function showQuestion() {
+            const q = sessionQuestions[currentQuestionIndex];
+            isTranslated = false;
+            answeredIndex = null;
+            answeredCorrect = null;
+
+            const transBtn = document.getElementById('translate-btn');
+            if (q.lang === 'cs') transBtn.classList.add('hidden-el');
+            else transBtn.classList.remove('hidden-el');
+
+            const lt = document.getElementById('lang-tag');
+            lt.textContent = q.lang === 'cs' ? '🇨🇿 CZ' : '🇫🇷 FR';
+            lt.className = 'tag ' + (q.lang === 'cs' ? 'tag-cs' : 'tag-fr');
+            document.getElementById('type-tag').textContent = q.type === 'math' ? 'Úloha' : 'Teorie';
+            document.getElementById('progress-text').textContent = `Otázka ${currentQuestionIndex + 1} / ${TOTAL_QUESTIONS}`;
+
+            document.getElementById('hint-box').classList.add('hidden');
+            document.getElementById('hint-btn').classList.remove('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('feedback-area').classList.add('hidden');
+
+            renderContent();
+        }
+
+        function renderContent() {
+            const q = sessionQuestions[currentQuestionIndex];
+            const data = isTranslated ? q.translation : q;
+
+            const title = document.getElementById('question-title');
+            title.innerHTML = data.q;
+            title.className = isTranslated ? 'q-title translated' : 'q-title';
+
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+            data.o.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn fade-in';
+                btn.innerHTML = opt;
+                btn.dataset.optText = opt;
+                btn.dataset.idx = idx;
+                if (answeredIndex !== null) {
+                    btn.disabled = true;
+                    if (opt === data.a) btn.classList.add('correct');
+                    else if (idx === answeredIndex) btn.classList.add('wrong');
+                } else {
+                    btn.onclick = () => checkAnswer(btn, idx);
+                }
+                grid.appendChild(btn);
+            });
+
+            if (!document.getElementById('hint-box').classList.contains('hidden')) {
+                document.getElementById('hint-box').innerHTML = data.h;
+            }
+            if (answeredIndex !== null) {
+                document.getElementById('feedback-explanation').innerHTML = data.e;
+            }
+
+            typeset([title, grid, document.getElementById('hint-box'), document.getElementById('feedback-explanation')]);
+        }
+
+        function toggleTranslation() {
+            if (!isTranslated) translationUsedCount++;
+            isTranslated = !isTranslated;
+            renderContent();
+        }
+
+        function showHint() {
+            hintUsedCount++;
+            const q = sessionQuestions[currentQuestionIndex];
+            const data = isTranslated ? q.translation : q;
+            const hb = document.getElementById('hint-box');
+            hb.innerHTML = data.h;
+            hb.classList.remove('hidden');
+            document.getElementById('hint-btn').classList.add('hidden');
+            typeset([hb]);
+        }
+
+        function checkAnswer(btn, idx) {
+            if (answeredIndex !== null) return;
+            const q = sessionQuestions[currentQuestionIndex];
+            const data = isTranslated ? q.translation : q;
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            const selected = data.o[idx];
+            const isCorrect = (selected === data.a);
+            answeredIndex = idx;
+            answeredCorrect = isCorrect;
+            if (isCorrect) { btn.classList.add('correct'); score++; }
+            else {
+                btn.classList.add('wrong');
+                allBtns.forEach(b => { if (b.dataset.optText === data.a) b.classList.add('correct'); });
+            }
+
+            const fs = document.getElementById('feedback-status');
+            fs.textContent = isCorrect ? 'Správně!' : 'Chyba';
+            fs.className = isCorrect ? 'fb-status ok' : 'fb-status bad';
+            document.getElementById('feedback-explanation').innerHTML = data.e;
+
+            const fa = document.getElementById('feedback-area');
+            fa.className = 'feedback fade-in ' + (isCorrect ? 'fb-ok' : 'fb-bad');
+
+            typeset([document.getElementById('feedback-explanation')]);
+
+            userAnswers.push({ type: q.type, correct: isCorrect, id: q.id });
+            document.getElementById('score-text').textContent = `Body: ${score}`;
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < TOTAL_QUESTIONS) showQuestion(); else finishQuiz();
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            const p = Math.round((score / TOTAL_QUESTIONS) * 100);
+            document.getElementById('final-score').textContent = `${p}%`;
+            document.getElementById('final-grade').textContent = `Známka: ${p >= 85 ? "1" : p >= 70 ? "2" : p >= 50 ? "3" : p >= 30 ? "4" : "5"}`;
+            generateOwnAnalysis(p);
+        }
+
+        function generateOwnAnalysis(percent) {
+            const stats = userAnswers.reduce((acc, curr) => {
+                acc[curr.type].total++;
+                if (curr.correct) acc[curr.type].correct++;
+                return acc;
+            }, { concept: { total: 0, correct: 0 }, math: { total: 0, correct: 0 } });
+
+            const theoryCorrect = stats.concept.correct;
+            const theoryTotal = stats.concept.total;
+            const mathCorrect = stats.math.correct;
+            const mathTotal = stats.math.total;
+            const theoryPercent = theoryTotal > 0 ? Math.round((theoryCorrect / theoryTotal) * 100) : 0;
+            const mathPercent = mathTotal > 0 ? Math.round((mathCorrect / mathTotal) * 100) : 0;
+
+            const wrongIds = userAnswers.filter(a => !a.correct).map(a => a.id);
+            const pointsWrong = wrongIds.some(id => ['t1', 't2', 'm1', 'm3'].includes(id));
+            const vectorsWrong = wrongIds.some(id => ['t3', 't4', 't5', 'm4', 'm5'].includes(id));
+            const scalarWrong = wrongIds.some(id => ['t6', 't7', 't8', 'm2', 'm6'].includes(id));
+
+            let overallMsg, overallIcon;
+            if (percent >= 85) { overallMsg = "Výborně! Souřadnice bodů, vektory i skalární součin ovládáš jistě, a to i francouzsky."; overallIcon = "🏆"; }
+            else if (percent >= 70) { overallMsg = "Dobrá práce! Body a vektory zvládáš, ale ještě je co zlepšovat."; overallIcon = "💪"; }
+            else if (percent >= 50) { overallMsg = "Základní přehled máš, ale doporučuji si zopakovat výpočet souřadnic vektoru a znaménko skalárního součinu."; overallIcon = "📚"; }
+            else { overallMsg = "Je potřeba více trénovat – začni vzorcem pro vzdálenost dvou bodů a pravidlem „konec minus začátek“ pro souřadnice vektoru."; overallIcon = "🔍"; }
+
+            let strengths = [], weaknesses = [];
+            if (theoryPercent >= 70) strengths.push("Teorii zvládáš dobře – rozumíš pojmům vektor, umístění, násobek vektoru i odchylka.");
+            else weaknesses.push("Teorie ti dělá potíže – zopakuj si definici vektoru, pravidla pro násobek vektoru a význam skalárního součinu.");
+            if (mathPercent >= 70) strengths.push("Výpočty (vzdálenost, střed, souřadnice vektorů, skalární součin) ti jdou velmi dobře!");
+            else weaknesses.push("Ve výpočtech chybuješ – hlídej znaménka, pořadí odčítání u souřadnic vektoru a závorky u záporných čísel.");
+            if (pointsWrong) weaknesses.push("Chyby se objevily u souřadnic bodů, vzdálenosti a středu úsečky (část A).");
+            if (vectorsWrong) weaknesses.push("Chyby se objevily u vektorů a operací s nimi (část B).");
+            if (scalarWrong) weaknesses.push("Chyby se objevily u skalárního součinu, odchylky a kolmosti (část C).");
+            if (theoryPercent < 70 && mathPercent < 70) weaknesses.push("Celkově je potřeba zopakovat základní pojmy z této kapitoly.");
+
+            let recommendations = [];
+            if (weaknesses.length > 0) {
+                recommendations.push("Vyzkoušej si v teorii posuvníky pro body a vektory a výpočet skalárního součinu s odchylkou; pak se vrať k řešeným úlohám.");
+            } else {
+                recommendations.push("Skvělá práce! Kapitolu Body a vektory máš zvládnutou – můžeš si test zopakovat s jinými zadáními a pak pokračovat kapitolou Analytická geometrie 2 — Rovnice přímky.");
+            }
+            if (percent < 50) recommendations.push("Doporučuji použít kartičky k procvičení pojmů a vzorců.");
+
+            let frenchMsg, frenchIcon;
+            if (translationUsedCount <= 1) { frenchMsg = "Skvěle rozumíš francouzským zadáním – překlad jsi použil/a jen výjimečně."; frenchIcon = "🇫🇷"; }
+            else if (translationUsedCount <= 3) { frenchMsg = "Francouzština ti dělá mírné potíže – zkus si zvykat na termíny jako norme, milieu, produit scalaire, colinéaires nebo orthogonaux."; frenchIcon = "📖"; }
+            else { frenchMsg = "Hodně jsi spoléhal/a na překlad. Zkus si nejprve přečíst francouzské zadání a teprve pak přeložit."; frenchIcon = "🔁"; }
+
+            const analysisItems = [
+                { icon: overallIcon, title: "Celkové hodnocení", desc: overallMsg },
+                { icon: "📊", title: "Teorie vs. úlohy", desc: `Teorie: ${theoryCorrect}/${theoryTotal} (${theoryPercent}%) – Úlohy: ${mathCorrect}/${mathTotal} (${mathPercent}%)` },
+                { icon: "🎯", title: "Silné stránky", desc: strengths.length ? strengths.join(" ") : "Zatím nejsou zřetelné – zaměř se na systematické procvičování." },
+                { icon: "⚠️", title: "Slabé stránky", desc: weaknesses.length ? weaknesses.join(" ") : "Žádné výrazné slabiny – skvělá práce!" },
+                { icon: "💡", title: "Doporučení", desc: recommendations.join(" ") },
+                { icon: frenchIcon, title: "Práce s francouzštinou", desc: `${frenchMsg} (překlad použit ${translationUsedCount}x)` },
+                { icon: "🧠", title: "Použití nápověd", desc: `Nápovědu jsi využil/a ${hintUsedCount}x. ${hintUsedCount > 3 ? "Zkus se více spolehnout na vlastní úvahu." : "Dobře, že jsi nápovědu používal/a uvážlivě."}` }
+            ];
+
+            document.getElementById('ai-analysis').innerHTML = analysisItems.map(item => `
+                <div class="an-item fade-in">
+                    <span class="an-icon">${item.icon}</span>
+                    <div>
+                        <h4>${item.title}</h4>
+                        <p>${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+            typeset([document.getElementById('ai-analysis')]);
+        }
+
+    </script>
+
+</body>
+</html>

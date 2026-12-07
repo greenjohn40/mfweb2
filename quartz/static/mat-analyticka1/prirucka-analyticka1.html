@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytická geometrie 1 — Body a vektory — Příručka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<script>
+    window.MathJax = {
+        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+        svg: { scale: 0.85, fontCache: 'global' },
+        options: { enableMenu: false }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #292524; line-height: 1.6; }
+mjx-container[jax="SVG"] > svg { display: inline; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.hidden { display: none !important; }
+
+body { color: #1c1917; background: #fff; }
+header { background: linear-gradient(90deg, #5b21b6, #701a75); color: #fff; }
+header .inner { max-width: 48rem; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+header .left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+header a { color: #ddd6fe; font-size: 0.875rem; text-decoration: none; }
+header a:hover { color: #fff; }
+#page-title { margin: 0; font-size: 0.95rem; font-weight: 600; }
+.lang-switcher { background: rgba(255,255,255,0.15); color: #fff; border: 0; border-radius: 9999px; padding: 0.4rem 1rem; font: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.lang-switcher:hover { background: rgba(255,255,255,0.25); }
+main { max-width: 48rem; margin: 0 auto; padding: 2.5rem 1.5rem; line-height: 1.65; }
+main h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 1.5rem; }
+main h2 { font-size: 1.3rem; font-weight: 700; margin: 2.25rem 0 0.5rem; }
+main h3 { font-size: 1.1rem; font-weight: 700; margin: 1.6rem 0 0.6rem; }
+main p { margin: 0 0 0.75rem; }
+.def-box { border-left: 3px solid #1f1f1f; padding-left: 1rem; margin: 0 0 0.75rem; }
+.warn-box { border-left: 3px solid #1f1f1f; padding: 0.4rem 0.75rem 0.1rem 1rem; background: #f5f5f4; margin: 0 0 0.75rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0 0 0.75rem; }
+th { text-align: left; border-bottom: 2px solid #1c1917; padding: 0.3rem 0.5rem 0.3rem 0; }
+td { border-bottom: 1px solid #d6d3d1; padding: 0.35rem 0.5rem 0.35rem 0; }
+@media print {
+    .lang-switcher { display: none !important; }
+    header { background: #fff !important; color: #000 !important; }
+    header a { display: none; }
+    body { color: #000; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="inner">
+        <div class="left">
+            <a href="rozcestnik-analyticka1.html" id="back-link">← Rozcestník</a>
+            <h1 id="page-title">Analytická geometrie 1 — Body a vektory · Příručka</h1>
+        </div>
+        <button type="button" onclick="toggleLanguagePrirucka()" class="lang-switcher">🇨🇿/🇫🇷 <span id="lang-label">FR</span></button>
+    </div>
+</header>
+
+<!-- CZ CONTENT -->
+<div id="cz-content">
+<main>
+
+<h1>Analytická geometrie 1 — Body a vektory</h1>
+<p>Příručka shrnuje souřadnice bodů na přímce a v rovině, vektory a operace s nimi, skalární součin a odchylku vektorů. Body zapisujeme s hranatými závorkami, $A[a_1;a_2]$, vektory s kulatými, $\vec u=(u_1;u_2)$. Nulový vektor značíme $\vec o$, velikost vektoru $|\vec u|$.</p>
+
+<h2>A. Souřadnice bodu</h2>
+
+<h3>1. Číselná osa</h3>
+<div class="def-box"><p>Na přímce $x$ zvolíme počátek $O$ (číslo $0$) a bod $E$ (číslo $1$); polopřímka $OE$ je kladná, opačná polopřímka záporná. Úsečka $OE$ je jednotka měření, $|OE|=1$. Každému bodu $A$ přímky přiřadíme jediné reálné číslo $a_1$, jeho souřadnici: na kladné polopřímce $a_1=|OA|$, na záporné $a_1=-|OA|$, pro $A=O$ je $a_1=0$. Píšeme $A[a_1]$. Přímku s takto zavedenými souřadnicemi nazýváme číselná osa a značíme ji $Ox$.</p></div>
+<p>Vzdálenost bodů $A[a_1]$, $B[b_1]$ na přímce je $|AB|=|b_1-a_1|$.</p>
+<p><b>Příklad:</b> $A[-1{,}5]$, $B[4]$: $|AB|=|4-(-1{,}5)|=5{,}5$.</p>
+<p><b>Příklad:</b> Body $N$ ve vzdálenosti $5$ od bodu $M[-2]$: $|n_1+2|=5$, tedy $N_1[3]$, $N_2[-7]$.</p>
+<div class="warn-box"><p>Souřadnice může být záporná, vzdálenost nikdy; proto je ve vzorci absolutní hodnota.</p></div>
+
+<h3>2. Kartézská soustava souřadnic</h3>
+<div class="def-box"><p>Kartézskou soustavu $Oxy$ tvoří dvě navzájem kolmé číselné osy $x$, $y$ se společným počátkem $O$ a stejnou jednotkou. Paty kolmic vedených bodem $A$ k osám mají souřadnice $a_1$ (na ose $x$) a $a_2$ (na ose $y$). Uspořádaná dvojice $[a_1;a_2]$ jsou souřadnice bodu $A$.</p></div>
+<p>Osy dělí rovinu na kvadranty I–IV (proti směru hodinových ručiček, začínáme vpravo nahoře). Znaménka souřadnic: I $[+;+]$, II $[-;+]$, III $[-;-]$, IV $[+;-]$. Body na osách nepatří do žádného kvadrantu.</p>
+<p><b>Příklad:</b> $A[3;-2]$ leží ve IV. kvadrantu, $B[-4;1]$ ve II., $C[-1;-5]$ ve III., $E[0;3]$ na ose $y$.</p>
+<div class="warn-box"><p>Na pořadí souřadnic záleží: $[3;5]\neq[5;3]$.</p></div>
+
+<h3>3. Vzdálenost dvou bodů v rovině</h3>
+<div class="def-box"><p>$$|AB|=\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}$$ Vzorec plyne z Pythagorovy věty pro pravoúhlý trojúhelník s odvěsnami rovnoběžnými s osami.</p></div>
+<p><b>Příklad:</b> $A[-1;2]$, $B[5;10]$: $|AB|=\sqrt{6^2+8^2}=10$. Pro $E[0;1]$, $F[3;-1]$ je $|EF|=\sqrt{13}\doteq3{,}61$.</p>
+<div class="warn-box"><p>Záporný rozdíl umocňujeme v závorce: $(-2)^2=4$.</p></div>
+
+<h3>4. Střed úsečky</h3>
+<div class="def-box"><p>Střed úsečky $AB$: $$S\left[\frac{a_1+b_1}{2};\frac{a_2+b_2}{2}\right].$$</p></div>
+<p><b>Příklad:</b> $P[-5;3]$, $Q[1;-2]$: $S\left[-2;\tfrac12\right]$.</p>
+<p><b>Příklad:</b> Známe $A[1;4]$ a střed $S[3;1]$: z rovnic $\frac{1+b_1}{2}=3$, $\frac{4+b_2}{2}=1$ plyne $B[5;-2]$.</p>
+<p>Těžiště trojúhelníku má souřadnice $T=\frac{A+B+C}{3}$; pro $A[-2;-1]$, $B[6;1]$, $C[2;6]$ je $T[2;2]$.</p>
+
+<h2>B. Vektory a operace s nimi</h2>
+
+<h3>5. Orientovaná úsečka a vektor</h3>
+<div class="def-box"><p>Orientovaná úsečka (zapisujeme tučně, např. $\boldsymbol{AB}$) má určený počáteční bod $A$ a koncový bod $B$; splývají-li, je nulová. Velikost orientované úsečky je velikost příslušné neorientované úsečky, u nulové je nula. Dvě nenulové orientované úsečky $AB$ a $CD$ jsou shodně orientované, jestliže přímky $AB$ a $CD$ jsou rovnoběžné různé a koncové body $B$ a $D$ leží ve stejné polorovině s hraniční přímkou $AC$, nebo jestliže přímky $AB$ a $CD$ splývají a jedna z polopřímek $AB$, $CD$ je částí druhé. Vektor je množina všech nenulových orientovaných úseček, které jsou navzájem shodně orientované a mají stejnou velikost; každá z nich je jeho umístěním. Nulový vektor $\vec o$ je množina nulových orientovaných úseček $AA$.</p></div>
+<div class="warn-box"><p>Shodná orientace neříká nic o velikosti. Pro umístění téhož vektoru potřebujeme shodnou orientaci i stejnou velikost.</p></div>
+<p>Dvě orientované úsečky $\boldsymbol{KL}$, $\boldsymbol{MN}$ jsou dvě různá umístění téhož vektoru právě tehdy, když středy úseček $KN$ a $ML$ splývají.</p>
+
+<h3>6. Souřadnice vektoru</h3>
+<div class="def-box"><p>Pro umístění $\overrightarrow{AB}$ vektoru $\vec u$ platí $$\vec u=B-A=(b_1-a_1;\,b_2-a_2).$$ Nulový vektor má souřadnice $(0;0)$.</p></div>
+<p><b>Příklad:</b> $A[2;-3]$, $B[-1;3]$: $\overrightarrow{AB}=(-3;6)$.</p>
+<p>Koncový bod umístění: $B=A+\vec u$, počáteční bod: $A=B-\vec u$. Pro $\vec u=(3;-2)$ a $P[-1;4]$ je $Q=P+\vec u=[2;2]$.</p>
+<p>Polohový vektor bodu $M[m_1;m_2]$ je $\overrightarrow{OM}=(m_1;m_2)$.</p>
+<div class="warn-box"><p>Vždy počítáme „konec minus začátek“; opačné pořadí dá opačný vektor $\overrightarrow{BA}$.</p></div>
+
+<h3>7. Velikost vektoru</h3>
+<div class="def-box"><p>$$|\vec u|=\sqrt{u_1^2+u_2^2}$$ Platí $|\vec u|\ge0$ a $|\vec u|=0$ právě pro $\vec u=\vec o$. Vektor velikosti $1$ je jednotkový.</p></div>
+<p><b>Příklad:</b> $|(-5;12)|=13$, $|(2;6)|=\sqrt{40}=2\sqrt{10}$. Jednotkový vektor stejného směru jako $(3;-4)$ je $\left(\frac35;-\frac45\right)$.</p>
+
+<h3>8. Součet, opačný vektor, rozdíl</h3>
+<div class="def-box"><p>Součet: umístíme $\vec b$ na konec $\vec a$; vektor od počátku $\vec a$ ke konci $\vec b$ je $\vec a+\vec b=(a_1+b_1;\,a_2+b_2)$. Opačný vektor: $-\vec u=(-u_1;-u_2)$, $\vec u+(-\vec u)=\vec o$. Rozdíl: $\vec a-\vec b=\vec a+(-\vec b)=(a_1-b_1;\,a_2-b_2)$.</p></div>
+<p>Sčítání je komutativní a asociativní, $\vec u+\vec o=\vec u$. Pro vrcholy trojúhelníku platí $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CA}=\vec o$.</p>
+<p><b>Příklad:</b> $(3;-1)+(-5;4)=(-2;3)$; $(4;1)-(-2;3)=(6;-2)$; opačný vektor k $(-2;5)$ je $(2;-5)$.</p>
+<div class="warn-box"><p>Odčítání není komutativní: $\vec a-\vec b$ a $\vec b-\vec a$ jsou opačné vektory.</p></div>
+
+<h3>9. Násobek vektoru a lineární kombinace</h3>
+<div class="def-box"><p>$k\cdot\vec u=(ku_1;\,ku_2)$, $|k\vec u|=|k|\cdot|\vec u|$. Je-li $\vec u$ nulový nebo $k=0$, je $k\vec u=\vec o$. Pro $k\gt0$ má $k\vec u$ stejný směr jako nenulový vektor $\vec u$, pro $k\lt0$ opačný. Vektor $r\vec a+s\vec b$ je lineární kombinace vektorů $\vec a$, $\vec b$.</p></div>
+<p>Platí $k(l\vec u)=(kl)\vec u$, $k(\vec u+\vec v)=k\vec u+k\vec v$, $(k+l)\vec u=k\vec u+l\vec u$.</p>
+<p><b>Příklad:</b> Pro $\vec u=(4;-2)$: $3\vec u=(12;-6)$, $-2\vec u=(-8;4)$, $\tfrac12\vec u=(2;-1)$.</p>
+<p><b>Příklad:</b> $\vec a=(2;-1)$, $\vec b=(-1;3)$: $3\vec a-2\vec b=(8;-9)$.</p>
+<p><b>Příklad:</b> Z rovnice $\vec a=2\vec v-\vec b$ pro $\vec a=(1;2)$, $\vec b=(3;0)$ plyne $\vec v=\frac12(\vec a+\vec b)=(2;1)$.</p>
+
+<h3>10. Užití v úlohách</h3>
+<p><b>Příklad:</b> Trojúhelník $A[1;1]$, $B[5;4]$, $C[-2;5]$ má strany $|AB|=|AC|=5$, $|BC|=5\sqrt2$; je rovnoramenný a pravoúhlý ($5^2+5^2=50$).</p>
+<p><b>Příklad:</b> V rovnoběžníku $ABCD$ s $A[-3;-1]$, $B[3;1]$, $D[-1;4]$ je $C=B+\overrightarrow{AD}=[5;6]$ a $\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AD}$.</p>
+
+<h2>C. Skalární součin a odchylka vektorů</h2>
+
+<h3>11. Skalární součin</h3>
+<div class="def-box"><p>$$\vec u\cdot\vec v=u_1v_1+u_2v_2$$ Výsledkem je reálné číslo.</p></div>
+<p>Vlastnosti: $\vec u\cdot\vec v=\vec v\cdot\vec u$, $(k\vec u)\cdot\vec v=k(\vec u\cdot\vec v)$, $\vec u\cdot(\vec v+\vec w)=\vec u\cdot\vec v+\vec u\cdot\vec w$, $\vec u\cdot\vec u=|\vec u|^2$.</p>
+<p><b>Příklad:</b> $(-3;2)\cdot(4;5)=-2$. Pro $\vec u=(2;-3)$, $\vec v=(v_1;4)$ a $\vec u\cdot\vec v=-4$ je $2v_1-12=-4$, tedy $v_1=4$.</p>
+<div class="warn-box"><p>Tečka znamená součin čísel, násobek vektoru číslem (výsledkem je vektor) nebo skalární součin (výsledkem je číslo).</p></div>
+
+<h3>12. Odchylka vektorů</h3>
+<div class="def-box"><p>Odchylka $\varphi$ nenulových vektorů $\vec u=\overrightarrow{KL}$ a $\vec v=\overrightarrow{KM}$ je velikost konvexního úhlu, který svírají polopřímky $KL$ a $KM$; $\varphi\in\langle0^\circ;180^\circ\rangle$ a platí $$\cos\varphi=\frac{\vec u\cdot\vec v}{|\vec u|\cdot|\vec v|}.$$</p></div>
+<p>Znaménko skalárního součinu určuje typ úhlu: $\vec u\cdot\vec v\gt0$ ostrý, $=0$ pravý, $\lt0$ tupý.</p>
+<p><b>Příklad:</b> $(3;1)$ a $(1;2)$: $\cos\varphi=\frac{5}{\sqrt{50}}=\frac{\sqrt2}{2}$, $\varphi=45^\circ$. $(2;1)$ a $(-3;1)$: $\varphi=135^\circ$. $(4;-1)$ a $(2;3)$: $\cos\varphi=\frac{5}{\sqrt{221}}$, $\varphi\doteq70{,}3^\circ$.</p>
+<div class="warn-box"><p>Odchylka vektorů může být tupá, odchylka přímek nikoli. Odchylka s nulovým vektorem není definována.</p></div>
+
+<h3>13. Rovnoběžné a kolmé vektory</h3>
+<div class="def-box"><p>Nenulové vektory jsou rovnoběžné, právě když $\vec v=k\vec u$, $k\neq0$ (pro $k\gt0$ odchylka $0^\circ$, pro $k\lt0$ odchylka $180^\circ$). Nenulové vektory jsou kolmé, právě když $\vec u\cdot\vec v=0$. Ke $(u_1;u_2)$ je kolmý vektor $(-u_2;u_1)$ a jeho nenulové násobky.</p></div>
+<p><b>Příklad:</b> K $\vec a=(2;-4)$ je $(5;-10)=2{,}5\,\vec a$ souhlasně rovnoběžný, $(-3;6)=-1{,}5\,\vec a$ nesouhlasně rovnoběžný, $(1;2)$ rovnoběžný není.</p>
+<p><b>Příklad:</b> $(6;-4)\cdot(2;3)=0$, vektory jsou kolmé. Vektory $(3;-5)$ a $(v_1;6)$ jsou kolmé pro $v_1=10$. Ke $(5;2)$ jsou kolmé $(-2;5)$, $(2;-5)$, $(-4;10)$. Ke $(3;4)$ mají velikost $10$ kolmé vektory $(-8;6)$ a $(8;-6)$.</p>
+
+<h3>14. Obsah trojúhelníku</h3>
+<div class="def-box"><p>$$S=\frac12\,|\overrightarrow{AB}|\cdot|\overrightarrow{AC}|\cdot\sin\varphi,\qquad\sin\varphi=\sqrt{1-\cos^2\varphi},$$ kde $\varphi$ je odchylka vektorů $\overrightarrow{AB}$ a $\overrightarrow{AC}$. Zkráceně $S=\frac12|u_1v_2-u_2v_1|$ pro $\vec u=\overrightarrow{AB}$, $\vec v=\overrightarrow{AC}$.</p></div>
+<p><b>Příklad:</b> $A[-1;-2]$, $B[5;0]$, $C[1;4]$: $\overrightarrow{AB}=(6;2)$, $\overrightarrow{AC}=(2;6)$, $\cos\varphi=\frac35$, $\sin\varphi=\frac45$, $S=\frac12\cdot40\cdot\frac45=16$.</p>
+<div class="warn-box"><p>Oba vektory musí vycházet z téhož vrcholu.</p></div>
+
+<h2>Shrnutí</h2>
+<table>
+<thead><tr><th>pojem</th><th>vzorec</th></tr></thead>
+<tbody>
+<tr><td>vzdálenost bodů v rovině</td><td>$|AB|=\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}$</td></tr>
+<tr><td>střed úsečky</td><td>$S\left[\frac{a_1+b_1}{2};\frac{a_2+b_2}{2}\right]$</td></tr>
+<tr><td>souřadnice vektoru</td><td>$\overrightarrow{AB}=(b_1-a_1;\,b_2-a_2)$</td></tr>
+<tr><td>velikost vektoru</td><td>$|\vec u|=\sqrt{u_1^2+u_2^2}$</td></tr>
+<tr><td>součet, rozdíl, násobek</td><td>$(u_1\pm v_1;\,u_2\pm v_2)$, $(ku_1;\,ku_2)$</td></tr>
+<tr><td>skalární součin</td><td>$\vec u\cdot\vec v=u_1v_1+u_2v_2$</td></tr>
+<tr><td>odchylka</td><td>$\cos\varphi=\frac{\vec u\cdot\vec v}{|\vec u|\cdot|\vec v|}$</td></tr>
+<tr><td>kolmost</td><td>$\vec u\cdot\vec v=0$</td></tr>
+<tr><td>obsah trojúhelníku</td><td>$S=\frac12|\overrightarrow{AB}|\cdot|\overrightarrow{AC}|\cdot\sin\varphi$</td></tr>
+</tbody>
+</table>
+<p>V následující kapitole <i>Analytická geometrie 2 — Rovnice přímky</i> popíšeme přímky pomocí směrového a normálového vektoru; využijeme přitom skalární součin a hledání kolmého vektoru.</p>
+
+</main>
+</div>
+
+<!-- FR CONTENT -->
+<div id="fr-content" class="hidden">
+<main>
+
+<h1>Géométrie analytique 1 — Points et vecteurs</h1>
+<p>Ce manuel résume les coordonnées des points sur une droite et dans le plan, les vecteurs et les opérations sur les vecteurs, le produit scalaire et l'angle de deux vecteurs. Nous écrivons les points avec des crochets, $A[a_1;a_2]$, et les vecteurs avec des parenthèses, $\vec u=(u_1;u_2)$. Le vecteur nul est noté $\vec o$, la norme d'un vecteur $|\vec u|$ (en France : $A(a_1;a_2)$, $\vec 0$, $\|\vec u\|$).</p>
+
+<h2>A. Coordonnées d'un point</h2>
+
+<h3>1. La droite graduée</h3>
+<div class="def-box"><p>Sur la droite $x$, on choisit l'origine $O$ (nombre $0$) et le point $E$ (nombre $1$) ; la demi-droite $[OE)$ est positive, la demi-droite opposée négative. Le segment $OE$ est l'unité de longueur, $|OE|=1$. À chaque point $A$ de la droite, on associe un seul réel $a_1$, sa coordonnée : sur la demi-droite positive, $a_1=|OA|$, sur la demi-droite négative, $a_1=-|OA|$, et pour $A=O$, $a_1=0$. On écrit $A[a_1]$. La droite munie de ces coordonnées s'appelle une droite graduée et se note $Ox$.</p></div>
+<p>La distance entre les points $A[a_1]$, $B[b_1]$ d'une droite est $|AB|=|b_1-a_1|$.</p>
+<p><b>Exemple :</b> $A[-1{,}5]$, $B[4]$ : $|AB|=|4-(-1{,}5)|=5{,}5$.</p>
+<p><b>Exemple :</b> Points $N$ situés à la distance $5$ du point $M[-2]$ : $|n_1+2|=5$, donc $N_1[3]$, $N_2[-7]$.</p>
+<div class="warn-box"><p>Une coordonnée peut être négative, une distance jamais ; c'est pourquoi la formule contient une valeur absolue.</p></div>
+
+<h3>2. Le repère orthonormé</h3>
+<div class="def-box"><p>Le repère orthonormé $Oxy$ est formé de deux droites graduées perpendiculaires $x$, $y$, de même origine $O$ et de même unité. Les pieds des perpendiculaires aux axes menées par le point $A$ ont pour coordonnées $a_1$ (sur l'axe $x$) et $a_2$ (sur l'axe $y$). Le couple $[a_1;a_2]$ est formé des coordonnées du point $A$.</p></div>
+<p>Les axes partagent le plan en quadrants I à IV (dans le sens inverse des aiguilles d'une montre, en commençant en haut à droite). Signes des coordonnées : I $[+;+]$, II $[-;+]$, III $[-;-]$, IV $[+;-]$. Les points situés sur les axes n'appartiennent à aucun quadrant.</p>
+<p><b>Exemple :</b> $A[3;-2]$ est dans le quadrant IV, $B[-4;1]$ dans le quadrant II, $C[-1;-5]$ dans le quadrant III, $E[0;3]$ sur l'axe $y$.</p>
+<div class="warn-box"><p>L'ordre des coordonnées est important : $[3;5]\neq[5;3]$.</p></div>
+
+<h3>3. Distance entre deux points du plan</h3>
+<div class="def-box"><p>$$|AB|=\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}$$ La formule découle du théorème de Pythagore appliqué au triangle rectangle dont les côtés de l'angle droit sont parallèles aux axes.</p></div>
+<p><b>Exemple :</b> $A[-1;2]$, $B[5;10]$ : $|AB|=\sqrt{6^2+8^2}=10$. Pour $E[0;1]$, $F[3;-1]$, on a $|EF|=\sqrt{13}\approx3{,}61$.</p>
+<div class="warn-box"><p>Une différence négative s'élève au carré entre parenthèses : $(-2)^2=4$.</p></div>
+
+<h3>4. Milieu d'un segment</h3>
+<div class="def-box"><p>Milieu du segment $AB$ : $$S\left[\frac{a_1+b_1}{2};\frac{a_2+b_2}{2}\right].$$</p></div>
+<p><b>Exemple :</b> $P[-5;3]$, $Q[1;-2]$ : $S\left[-2;\tfrac12\right]$.</p>
+<p><b>Exemple :</b> On connaît $A[1;4]$ et le milieu $S[3;1]$ : les équations $\frac{1+b_1}{2}=3$, $\frac{4+b_2}{2}=1$ donnent $B[5;-2]$.</p>
+<p>Le centre de gravité d'un triangle a pour coordonnées $T=\frac{A+B+C}{3}$ ; pour $A[-2;-1]$, $B[6;1]$, $C[2;6]$, on obtient $T[2;2]$.</p>
+
+<h2>B. Les vecteurs et les opérations sur les vecteurs</h2>
+
+<h3>5. Segment orienté et vecteur</h3>
+<div class="def-box"><p>Un segment orienté (noté en gras, par exemple $\boldsymbol{AB}$) a une origine $A$ et une extrémité $B$ déterminées ; s'ils sont confondus, il est nul. Sa longueur est celle du segment non orienté correspondant ; celle d'un segment orienté nul vaut zéro. Deux segments orientés non nuls $AB$ et $CD$ sont de même sens si les droites $AB$ et $CD$ sont parallèles et distinctes et les extrémités $B$ et $D$ sont dans le même demi-plan de frontière la droite $AC$, ou si les droites $AB$ et $CD$ sont confondues et l'une des demi-droites $[AB)$, $[CD)$ est contenue dans l'autre. Deux segments orientés de même sens et de même longueur sont équipollents. Un vecteur est l'ensemble de tous les segments orientés non nuls équipollents entre eux ; chacun d'eux est un représentant du vecteur. Le vecteur nul $\vec o$ est l'ensemble des segments orientés nuls $AA$.</p></div>
+<div class="warn-box"><p>Le même sens ne dit rien de la longueur. Pour des représentants du même vecteur, il faut le même sens et la même longueur.</p></div>
+<p>Deux segments orientés $\boldsymbol{KL}$, $\boldsymbol{MN}$ sont deux représentants différents du même vecteur si et seulement si les segments $KN$ et $ML$ ont le même milieu.</p>
+
+<h3>6. Coordonnées d'un vecteur</h3>
+<div class="def-box"><p>Pour un représentant $\overrightarrow{AB}$ du vecteur $\vec u$, on a $$\vec u=B-A=(b_1-a_1;\,b_2-a_2).$$ Le vecteur nul a pour coordonnées $(0;0)$.</p></div>
+<p><b>Exemple :</b> $A[2;-3]$, $B[-1;3]$ : $\overrightarrow{AB}=(-3;6)$.</p>
+<p>Extrémité d'un représentant : $B=A+\vec u$, origine : $A=B-\vec u$. Pour $\vec u=(3;-2)$ et $P[-1;4]$, on a $Q=P+\vec u=[2;2]$.</p>
+<p>Le vecteur position du point $M[m_1;m_2]$ est $\overrightarrow{OM}=(m_1;m_2)$.</p>
+<div class="warn-box"><p>On calcule toujours « extrémité moins origine » ; l'ordre inverse donne le vecteur opposé $\overrightarrow{BA}$.</p></div>
+
+<h3>7. Norme d'un vecteur</h3>
+<div class="def-box"><p>$$|\vec u|=\sqrt{u_1^2+u_2^2}$$ On a $|\vec u|\ge0$ et $|\vec u|=0$ seulement pour $\vec u=\vec o$. Un vecteur de norme $1$ est unitaire.</p></div>
+<p><b>Exemple :</b> $|(-5;12)|=13$, $|(2;6)|=\sqrt{40}=2\sqrt{10}$. Le vecteur unitaire de même direction et de même sens que $(3;-4)$ est $\left(\frac35;-\frac45\right)$.</p>
+
+<h3>8. Somme, vecteur opposé, différence</h3>
+<div class="def-box"><p>Somme : on place $\vec b$ à l'extrémité de $\vec a$ ; le vecteur qui va de l'origine de $\vec a$ à l'extrémité de $\vec b$ est $\vec a+\vec b=(a_1+b_1;\,a_2+b_2)$. Vecteur opposé : $-\vec u=(-u_1;-u_2)$, $\vec u+(-\vec u)=\vec o$. Différence : $\vec a-\vec b=\vec a+(-\vec b)=(a_1-b_1;\,a_2-b_2)$.</p></div>
+<p>L'addition est commutative et associative, $\vec u+\vec o=\vec u$. Pour les sommets d'un triangle, $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CA}=\vec o$ (relation de Chasles).</p>
+<p><b>Exemple :</b> $(3;-1)+(-5;4)=(-2;3)$ ; $(4;1)-(-2;3)=(6;-2)$ ; le vecteur opposé à $(-2;5)$ est $(2;-5)$.</p>
+<div class="warn-box"><p>La soustraction n'est pas commutative : $\vec a-\vec b$ et $\vec b-\vec a$ sont des vecteurs opposés.</p></div>
+
+<h3>9. Produit par un réel et combinaison linéaire</h3>
+<div class="def-box"><p>$k\cdot\vec u=(ku_1;\,ku_2)$, $|k\vec u|=|k|\cdot|\vec u|$. Si $\vec u$ est nul ou si $k=0$, alors $k\vec u=\vec o$. Pour $k\gt0$, $k\vec u$ a le même sens que le vecteur non nul $\vec u$ ; pour $k\lt0$, le sens contraire. Le vecteur $r\vec a+s\vec b$ est une combinaison linéaire des vecteurs $\vec a$, $\vec b$.</p></div>
+<p>On a $k(l\vec u)=(kl)\vec u$, $k(\vec u+\vec v)=k\vec u+k\vec v$, $(k+l)\vec u=k\vec u+l\vec u$.</p>
+<p><b>Exemple :</b> Pour $\vec u=(4;-2)$ : $3\vec u=(12;-6)$, $-2\vec u=(-8;4)$, $\tfrac12\vec u=(2;-1)$.</p>
+<p><b>Exemple :</b> $\vec a=(2;-1)$, $\vec b=(-1;3)$ : $3\vec a-2\vec b=(8;-9)$.</p>
+<p><b>Exemple :</b> De l'égalité $\vec a=2\vec v-\vec b$ pour $\vec a=(1;2)$, $\vec b=(3;0)$, on tire $\vec v=\frac12(\vec a+\vec b)=(2;1)$.</p>
+
+<h3>10. Utilisation dans les problèmes</h3>
+<p><b>Exemple :</b> Le triangle $A[1;1]$, $B[5;4]$, $C[-2;5]$ a pour côtés $|AB|=|AC|=5$, $|BC|=5\sqrt2$ ; il est isocèle et rectangle ($5^2+5^2=50$).</p>
+<p><b>Exemple :</b> Dans le parallélogramme $ABCD$ avec $A[-3;-1]$, $B[3;1]$, $D[-1;4]$, on a $C=B+\overrightarrow{AD}=[5;6]$ et $\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AD}$.</p>
+
+<h2>C. Produit scalaire et angle de deux vecteurs</h2>
+
+<h3>11. Le produit scalaire</h3>
+<div class="def-box"><p>$$\vec u\cdot\vec v=u_1v_1+u_2v_2$$ Le résultat est un nombre réel.</p></div>
+<p>Propriétés : $\vec u\cdot\vec v=\vec v\cdot\vec u$, $(k\vec u)\cdot\vec v=k(\vec u\cdot\vec v)$, $\vec u\cdot(\vec v+\vec w)=\vec u\cdot\vec v+\vec u\cdot\vec w$, $\vec u\cdot\vec u=|\vec u|^2$.</p>
+<p><b>Exemple :</b> $(-3;2)\cdot(4;5)=-2$. Pour $\vec u=(2;-3)$, $\vec v=(v_1;4)$ et $\vec u\cdot\vec v=-4$, on a $2v_1-12=-4$, donc $v_1=4$.</p>
+<div class="warn-box"><p>Le point désigne le produit de deux nombres, le produit d'un vecteur par un réel (le résultat est un vecteur) ou le produit scalaire (le résultat est un nombre).</p></div>
+
+<h3>12. Angle de deux vecteurs</h3>
+<div class="def-box"><p>L'angle $\varphi$ des vecteurs non nuls $\vec u=\overrightarrow{KL}$ et $\vec v=\overrightarrow{KM}$ est la mesure de l'angle saillant formé par les demi-droites $[KL)$ et $[KM)$ ; $\varphi\in[0^\circ;180^\circ]$ et $$\cos\varphi=\frac{\vec u\cdot\vec v}{|\vec u|\cdot|\vec v|}.$$</p></div>
+<p>Le signe du produit scalaire donne le type de l'angle : $\vec u\cdot\vec v\gt0$ aigu, $=0$ droit, $\lt0$ obtus.</p>
+<p><b>Exemple :</b> $(3;1)$ et $(1;2)$ : $\cos\varphi=\frac{5}{\sqrt{50}}=\frac{\sqrt2}{2}$, $\varphi=45^\circ$. $(2;1)$ et $(-3;1)$ : $\varphi=135^\circ$. $(4;-1)$ et $(2;3)$ : $\cos\varphi=\frac{5}{\sqrt{221}}$, $\varphi\approx70{,}3^\circ$.</p>
+<div class="warn-box"><p>L'angle de deux vecteurs peut être obtus, celui de deux droites jamais. L'angle avec le vecteur nul n'est pas défini.</p></div>
+
+<h3>13. Vecteurs colinéaires et vecteurs orthogonaux</h3>
+<div class="def-box"><p>Deux vecteurs non nuls sont colinéaires si et seulement si $\vec v=k\vec u$, $k\neq0$ (pour $k\gt0$, angle $0^\circ$ ; pour $k\lt0$, angle $180^\circ$). Deux vecteurs non nuls sont orthogonaux si et seulement si $\vec u\cdot\vec v=0$. Le vecteur $(-u_2;u_1)$ et ses multiples non nuls sont orthogonaux à $(u_1;u_2)$.</p></div>
+<p><b>Exemple :</b> Par rapport à $\vec a=(2;-4)$, le vecteur $(5;-10)=2{,}5\,\vec a$ est colinéaire de même sens, $(-3;6)=-1{,}5\,\vec a$ colinéaire de sens contraire, $(1;2)$ n'est pas colinéaire.</p>
+<p><b>Exemple :</b> $(6;-4)\cdot(2;3)=0$, les vecteurs sont orthogonaux. Les vecteurs $(3;-5)$ et $(v_1;6)$ sont orthogonaux pour $v_1=10$. Les vecteurs $(-2;5)$, $(2;-5)$, $(-4;10)$ sont orthogonaux à $(5;2)$. Les vecteurs de norme $10$ orthogonaux à $(3;4)$ sont $(-8;6)$ et $(8;-6)$.</p>
+
+<h3>14. Aire d'un triangle</h3>
+<div class="def-box"><p>$$S=\frac12\,|\overrightarrow{AB}|\cdot|\overrightarrow{AC}|\cdot\sin\varphi,\qquad\sin\varphi=\sqrt{1-\cos^2\varphi},$$ où $\varphi$ est l'angle des vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$. En abrégé, $S=\frac12|u_1v_2-u_2v_1|$ pour $\vec u=\overrightarrow{AB}$, $\vec v=\overrightarrow{AC}$.</p></div>
+<p><b>Exemple :</b> $A[-1;-2]$, $B[5;0]$, $C[1;4]$ : $\overrightarrow{AB}=(6;2)$, $\overrightarrow{AC}=(2;6)$, $\cos\varphi=\frac35$, $\sin\varphi=\frac45$, $S=\frac12\cdot40\cdot\frac45=16$.</p>
+<div class="warn-box"><p>Les deux vecteurs doivent partir du même sommet.</p></div>
+
+<h2>Résumé</h2>
+<table>
+<thead><tr><th>notion</th><th>formule</th></tr></thead>
+<tbody>
+<tr><td>distance de deux points du plan</td><td>$|AB|=\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}$</td></tr>
+<tr><td>milieu d'un segment</td><td>$S\left[\frac{a_1+b_1}{2};\frac{a_2+b_2}{2}\right]$</td></tr>
+<tr><td>coordonnées d'un vecteur</td><td>$\overrightarrow{AB}=(b_1-a_1;\,b_2-a_2)$</td></tr>
+<tr><td>norme d'un vecteur</td><td>$|\vec u|=\sqrt{u_1^2+u_2^2}$</td></tr>
+<tr><td>somme, différence, produit par un réel</td><td>$(u_1\pm v_1;\,u_2\pm v_2)$, $(ku_1;\,ku_2)$</td></tr>
+<tr><td>produit scalaire</td><td>$\vec u\cdot\vec v=u_1v_1+u_2v_2$</td></tr>
+<tr><td>angle</td><td>$\cos\varphi=\frac{\vec u\cdot\vec v}{|\vec u|\cdot|\vec v|}$</td></tr>
+<tr><td>orthogonalité</td><td>$\vec u\cdot\vec v=0$</td></tr>
+<tr><td>aire d'un triangle</td><td>$S=\frac12|\overrightarrow{AB}|\cdot|\overrightarrow{AC}|\cdot\sin\varphi$</td></tr>
+</tbody>
+</table>
+<p>Dans le chapitre suivant, <i>Géométrie analytique 2 — Équations de droites</i>, nous décrirons les droites à l'aide d'un vecteur directeur et d'un vecteur normal ; nous y utiliserons le produit scalaire et la recherche d'un vecteur orthogonal.</p>
+
+</main>
+</div>
+
+<script>
+function toggleLanguagePrirucka(){
+    const czEl = document.getElementById('cz-content');
+    const frEl = document.getElementById('fr-content');
+    const czVisible = !czEl.classList.contains('hidden');
+    const oldEl = czVisible ? czEl : frEl;
+    const newEl = czVisible ? frEl : czEl;
+    const oldHeight = oldEl.scrollHeight || 1;
+    const ratio = window.scrollY / oldHeight;
+
+    czEl.classList.toggle('hidden');
+    frEl.classList.toggle('hidden');
+    document.documentElement.lang = czVisible ? 'fr' : 'cs';
+    document.getElementById('lang-label').textContent = czVisible ? 'CZ' : 'FR';
+    document.getElementById('back-link').textContent = czVisible ? '← Sommaire' : '← Rozcestník';
+    document.getElementById('page-title').textContent = czVisible ? 'Géométrie analytique 1 — Points et vecteurs · Manuel' : 'Analytická geometrie 1 — Body a vektory · Příručka';
+    document.title = czVisible ? 'Géométrie analytique 1 — Points et vecteurs — Manuel' : 'Analytická geometrie 1 — Body a vektory — Příručka';
+
+    const newHeight = newEl.scrollHeight;
+    window.scrollTo(0, ratio * newHeight);
+    // Obě jazykové verze vysází MathJax už při načtení stránky, opakované sázení není potřeba.
+}
+</script>
+
+</body>
+</html>

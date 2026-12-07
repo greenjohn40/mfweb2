@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytická geometrie 1 — Body a vektory — Rozcestník</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #292524; line-height: 1.6; }
+mjx-container[jax="SVG"] > svg { display: inline; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.hidden { display: none !important; }
+
+body { min-height: 100vh; background-color: #fdfcff;
+    background-image: linear-gradient(rgba(124,58,237,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(124,58,237,0.06) 1px, transparent 1px);
+    background-size: 24px 24px; }
+header { background: linear-gradient(90deg, #5b21b6, #701a75); color: #fff; }
+header .inner { max-width: 56rem; margin: 0 auto; padding: 2.5rem 1.25rem; text-align: center; }
+.kicker { margin: 0 0 0.5rem; color: #ddd6fe; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+h1 { margin: 0 0 0.75rem; font-size: 1.9rem; font-weight: 700; line-height: 1.25; }
+@media (min-width: 640px) { h1 { font-size: 2.3rem; } }
+.lead { margin: 0 auto; max-width: 36rem; color: #ede9fe; }
+main { max-width: 56rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+.tiles { display: grid; gap: 1.25rem; }
+@media (min-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .tiles { grid-template-columns: 1fr 1fr 1fr; } }
+.tile { display: flex; flex-direction: column; gap: 0.5rem; background: #fff; border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    border-top: 4px solid var(--c); padding: 1.25rem; color: inherit; text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.tile:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(0,0,0,0.15); }
+.tile .ico { font-size: 1.5rem; }
+.tile h2 { margin: 0; font-size: 1.15rem; font-weight: 600; color: #1c1917; }
+.tile p { margin: 0; font-size: 0.9rem; color: #57534e; }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="inner">
+        <p class="kicker">Matematika · CLIL</p>
+        <h1>Analytická geometrie 1 — Body a vektory</h1>
+        <p class="lead">Géométrie analytique 1 — Points et vecteurs — dvojjazyčná sada materiálů o souřadnicích bodů, vektorech, skalárním součinu a odchylce vektorů. Vyber si, kudy chceš začít, pořadí není závazné.</p>
+    </div>
+</header>
+
+<main>
+    <div class="tiles">
+        <a href="teorie-analyticka1.html" class="tile" style="--c:#7c3aed">
+            <span class="ico">📘</span>
+            <h2>Teorie</h2>
+            <p>Interaktivní výklad s grafy, posuvníky pro body a vektory, výpočtem skalárního součinu a odchylky. CZ/FR přepínání.</p>
+        </a>
+        <a href="prirucka-analyticka1.html" class="tile" style="--c:#4f46e5">
+            <span class="ico">📄</span>
+            <h2>Příručka</h2>
+            <p>Čistě textová, tisknutelná verze teorie ke studiu offline.</p>
+        </a>
+        <a href="karticky-analyticka1.html" class="tile" style="--c:#0d9488">
+            <span class="ico">🗂️</span>
+            <h2>Kartičky</h2>
+            <p>50 + 50 kartiček CZ/FR k procvičení pojmů a vzorců.</p>
+        </a>
+        <a href="ulohy-analyticka1.html" class="tile" style="--c:#d97706">
+            <span class="ico">✏️</span>
+            <h2>Úlohy</h2>
+            <p>10 řešených úloh francouzsky, s překladem a řešením na tlačítko.</p>
+        </a>
+        <a href="test-analyticka1.html" class="tile" style="--c:#c026d3">
+            <span class="ico">✅</span>
+            <h2>Test</h2>
+            <p>Parametrizovaný kvíz: 4 teoretické a 6 výpočetních otázek se sebehodnocením.</p>
+        </a>
+    </div>
+</main>
+
+</body>
+</html>

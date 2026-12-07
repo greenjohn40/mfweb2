@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards: Analytická geometrie 1 — Body a vektory / Géométrie analytique 1 — Points et vecteurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<script>
+    window.MathJax = {
+        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+        svg: { scale: 0.85, fontCache: 'global' },
+        options: { enableMenu: false }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #292524; line-height: 1.6; }
+mjx-container[jax="SVG"] > svg { display: inline; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.hidden { display: none !important; }
+
+body { background: #f1f5f9; min-height: 100vh; display: flex; flex-direction: column; }
+header { background: #5b21b6; color: #fff; padding: 1.25rem 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+header .inner { max-width: 42rem; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+header a { color: #ddd6fe; font-size: 0.875rem; text-decoration: none; white-space: nowrap; }
+header a:hover { color: #fff; }
+header h1 { margin: 0; font-size: 1.35rem; font-weight: 700; text-align: center; }
+header .sub { margin: 0.2rem 0 0; color: #ede9fe; font-size: 0.85rem; text-align: center; }
+header .spacer { width: 4rem; }
+main { flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.25rem 1rem; }
+.lang-row { display: flex; gap: 1rem; margin-bottom: 1.75rem; }
+.lang-btn { padding: 0.5rem 1.1rem; background: #fff; border-radius: 9999px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); border: 2px solid transparent; color: #475569; font: inherit; font-weight: 600; cursor: pointer; }
+.lang-btn.active { border-color: #6d28d9; color: #6d28d9; font-weight: 700; }
+.card-wrap { width: 100%; max-width: 28rem; aspect-ratio: 4 / 3; perspective: 1000px; }
+.card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); border-radius: 1rem; }
+.card-flipped { transform: rotateY(180deg); }
+.card-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 1.75rem; border-radius: 1rem; text-align: center; overflow-y: auto; }
+.card-front { background: #fff; border: 4px solid #7c3aed; font-size: 1.2rem; font-weight: 600; color: #1e293b; }
+.card-back { background: #f5f3ff; border: 4px solid #10b981; font-size: 1.1rem; color: #334155; transform: rotateY(180deg); }
+.card-face p { margin: 0; max-width: 100%; }
+.hint { text-align: center; font-size: 0.75rem; color: #94a3b8; margin: 0.75rem 0 0; }
+.controls { margin-top: 1.75rem; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+.nav { display: flex; gap: 1rem; }
+.nav button { padding: 0.55rem 1.4rem; border: 0; border-radius: 0.5rem; color: #fff; font: inherit; cursor: pointer; }
+#prev { background: #1e293b; }
+#prev:disabled { opacity: 0.3; cursor: default; }
+#next { background: #6d28d9; font-weight: 700; }
+#counter { margin: 0; color: #64748b; font-family: ui-monospace, monospace; font-size: 0.875rem; }
+#shuffle { background: none; border: 0; color: #6d28d9; font: inherit; font-size: 0.875rem; cursor: pointer; }
+#shuffle:hover { text-decoration: underline; }
+footer { padding: 1.25rem; text-align: center; color: #94a3b8; font-size: 0.75rem; }
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="inner">
+            <a href="rozcestnik-analyticka1.html">← Rozcestník</a>
+            <div>
+                <h1>Flashcards: Body a vektory</h1>
+                <p class="sub">Interaktivní porovnávání jazyků (synchronizované pořadí)</p>
+            </div>
+            <span class="spacer"></span>
+        </div>
+    </header>
+
+    <main>
+        <div class="lang-row">
+            <button id="lang-cs" class="lang-btn active">Čeština</button>
+            <button id="lang-fr" class="lang-btn">Français</button>
+        </div>
+
+        <div class="card-wrap">
+            <div id="card" class="card-inner">
+                <div class="card-face card-front"><p id="question-text">Načítání...</p></div>
+                <div class="card-face card-back"><p id="answer-text"></p></div>
+            </div>
+        </div>
+        <p class="hint">(klepnutím na kartičku ji otočíš)</p>
+
+        <div class="controls">
+            <div class="nav">
+                <button id="prev" disabled>← Předchozí</button>
+                <button id="next">Další →</button>
+            </div>
+            <p id="counter">Karta: 1 / 50</p>
+            <button id="shuffle">Nové zamíchání (reset)</button>
+        </div>
+    </main>
+
+    <footer>
+        © 2026 – Guide d'étude interactif - Matematika / Mathématiques · Géométrie analytique 1 — Points et vecteurs
+    </footer>
+
+    <script>
+const rawData = {
+    "cs": [
+        {
+            "q": "Co je číselná osa?",
+            "a": "přímka $x$, na níž je každému bodu přiřazena jeho souřadnice (počátek $O$ má souřadnici $0$, bod $E$ souřadnici $1$, $|OE|=1$); značíme ji $Ox$"
+        },
+        {
+            "q": "Jakou souřadnici má bod na záporné polopřímce ve vzdálenosti $3$ od počátku?",
+            "a": "$-3$"
+        },
+        {
+            "q": "Vzorec pro vzdálenost bodů $A[a_1]$, $B[b_1]$ na číselné ose?",
+            "a": "$|AB|=|b_1-a_1|$"
+        },
+        {
+            "q": "Vzdálenost bodů $A[-1{,}5]$ a $B[4]$?",
+            "a": "$|AB|=5{,}5$"
+        },
+        {
+            "q": "Které body mají od bodu $M[-2]$ vzdálenost $5$?",
+            "a": "$N_1[3]$ a $N_2[-7]$"
+        },
+        {
+            "q": "Co tvoří kartézskou soustavu souřadnic $Oxy$?",
+            "a": "dvě navzájem kolmé číselné osy se společným počátkem a stejnou jednotkou"
+        },
+        {
+            "q": "Jak se nazývá první souřadnice bodu $A[a_1;a_2]$?",
+            "a": "$x$-ová souřadnice"
+        },
+        {
+            "q": "Ve kterém kvadrantu leží bod $[-4;1]$?",
+            "a": "ve II. kvadrantu"
+        },
+        {
+            "q": "Jaká znaménka mají souřadnice bodů ve IV. kvadrantu?",
+            "a": "$[+;-]$"
+        },
+        {
+            "q": "Do kterého kvadrantu patří bod $[0;3]$?",
+            "a": "do žádného, leží na ose $y$"
+        },
+        {
+            "q": "Vzorec pro vzdálenost bodů $A[a_1;a_2]$, $B[b_1;b_2]$ v rovině?",
+            "a": "$|AB|=\\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}$"
+        },
+        {
+            "q": "Ze které věty plyne vzorec pro vzdálenost dvou bodů?",
+            "a": "z Pythagorovy věty"
+        },
+        {
+            "q": "Vzdálenost bodů $A[-1;2]$ a $B[5;10]$?",
+            "a": "$|AB|=\\sqrt{36+64}=10$"
+        },
+        {
+            "q": "Vzorec pro střed $S$ úsečky $AB$?",
+            "a": "$S\\left[\\frac{a_1+b_1}{2};\\frac{a_2+b_2}{2}\\right]$"
+        },
+        {
+            "q": "Střed úsečky $PQ$, kde $P[-5;3]$, $Q[1;-2]$?",
+            "a": "$S\\left[-2;\\tfrac12\\right]$"
+        },
+        {
+            "q": "Co je orientovaná úsečka?",
+            "a": "úsečka s určeným počátečním a koncovým bodem"
+        },
+        {
+            "q": "Kdy jsou dvě nenulové orientované úsečky $AB$, $CD$ shodně orientované?",
+            "a": "když přímky $AB$, $CD$ jsou rovnoběžné různé a body $B$, $D$ leží ve stejné polorovině s hraniční přímkou $AC$, nebo když přímky splývají a jedna z polopřímek $AB$, $CD$ je částí druhé"
+        },
+        {
+            "q": "Co je vektor?",
+            "a": "množina všech nenulových orientovaných úseček, které jsou navzájem shodně orientované a mají stejnou velikost"
+        },
+        {
+            "q": "Jak se nazývá jedna orientovaná úsečka, která vektor reprezentuje?",
+            "a": "umístění vektoru"
+        },
+        {
+            "q": "Jak vypočítáme souřadnice vektoru $\\overrightarrow{AB}$?",
+            "a": "$\\overrightarrow{AB}=B-A=(b_1-a_1;\\,b_2-a_2)$"
+        },
+        {
+            "q": "Souřadnice vektoru $\\overrightarrow{AB}$ pro $A[2;-3]$, $B[-1;3]$?",
+            "a": "$(-3;6)$"
+        },
+        {
+            "q": "Umístění vektoru $\\vec u=(3;-2)$ začíná v bodě $P[-1;4]$. Kde končí?",
+            "a": "v bodě $Q=P+\\vec u=[2;2]$"
+        },
+        {
+            "q": "Co je polohový vektor bodu $M$?",
+            "a": "vektor $\\overrightarrow{OM}$ s umístěním od počátku do bodu $M$"
+        },
+        {
+            "q": "Vzorec pro velikost vektoru $\\vec u=(u_1;u_2)$?",
+            "a": "$|\\vec u|=\\sqrt{u_1^2+u_2^2}$"
+        },
+        {
+            "q": "Velikost vektoru $(-5;12)$?",
+            "a": "$13$"
+        },
+        {
+            "q": "Co je jednotkový vektor?",
+            "a": "vektor o velikosti $1$"
+        },
+        {
+            "q": "Kdy je velikost vektoru rovna nule?",
+            "a": "právě když je vektor nulový"
+        },
+        {
+            "q": "Souřadnice součtu $\\vec a+\\vec b$?",
+            "a": "$(a_1+b_1;\\,a_2+b_2)$"
+        },
+        {
+            "q": "Vypočítej $(3;-1)+(-5;4)$.",
+            "a": "$(-2;3)$"
+        },
+        {
+            "q": "Čemu se rovná $\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CA}$?",
+            "a": "nulovému vektoru $\\vec o$"
+        },
+        {
+            "q": "Opačný vektor k vektoru $(-2;5)$?",
+            "a": "$(2;-5)$"
+        },
+        {
+            "q": "Vypočítej $(4;1)-(-2;3)$.",
+            "a": "$(6;-2)$"
+        },
+        {
+            "q": "Jaký směr má vektor $k\\vec u$ pro $k\\lt0$?",
+            "a": "opačný než vektor $\\vec u$"
+        },
+        {
+            "q": "Čemu se rovná $|k\\vec u|$?",
+            "a": "$|k|\\cdot|\\vec u|$"
+        },
+        {
+            "q": "Co je lineární kombinace vektorů $\\vec a$, $\\vec b$?",
+            "a": "vektor $r\\vec a+s\\vec b$, kde $r$, $s$ jsou reálná čísla"
+        },
+        {
+            "q": "V rovnoběžníku $ABCD$ známe $A$, $B$, $D$. Jak určíme $C$?",
+            "a": "$C=B+\\overrightarrow{AD}$"
+        },
+        {
+            "q": "Vzorec pro skalární součin $\\vec u\\cdot\\vec v$?",
+            "a": "$u_1v_1+u_2v_2$"
+        },
+        {
+            "q": "Je výsledkem skalárního součinu vektor, nebo číslo?",
+            "a": "reálné číslo"
+        },
+        {
+            "q": "Vypočítej $(-3;2)\\cdot(4;5)$.",
+            "a": "$-12+10=-2$"
+        },
+        {
+            "q": "Čemu se rovná $\\vec u\\cdot\\vec u$?",
+            "a": "$|\\vec u|^2$"
+        },
+        {
+            "q": "Vzorec pro odchylku $\\varphi$ nenulových vektorů $\\vec u$, $\\vec v$?",
+            "a": "$\\cos\\varphi=\\dfrac{\\vec u\\cdot\\vec v}{|\\vec u|\\cdot|\\vec v|}$"
+        },
+        {
+            "q": "Jakých hodnot může nabývat odchylka dvou vektorů?",
+            "a": "$\\varphi\\in\\langle0^\\circ;180^\\circ\\rangle$"
+        },
+        {
+            "q": "Skalární součin dvou nenulových vektorů je záporný. Jaký úhel svírají?",
+            "a": "tupý"
+        },
+        {
+            "q": "Odchylka vektorů $(3;1)$ a $(1;2)$?",
+            "a": "$45^\\circ$"
+        },
+        {
+            "q": "Kdy jsou dva nenulové vektory kolmé?",
+            "a": "právě když $\\vec u\\cdot\\vec v=0$"
+        },
+        {
+            "q": "Jsou vektory $(6;-4)$ a $(2;3)$ kolmé?",
+            "a": "ano, $12-12=0$"
+        },
+        {
+            "q": "Který vektor je vždy kolmý k vektoru $(u_1;u_2)$?",
+            "a": "$(-u_2;u_1)$ (a jeho nenulové násobky)"
+        },
+        {
+            "q": "Kdy jsou dva nenulové vektory rovnoběžné?",
+            "a": "když $\\vec v=k\\vec u$ pro nějaké $k\\neq0$"
+        },
+        {
+            "q": "Jakou odchylku mají vektory $\\vec u$ a $-3\\vec u$?",
+            "a": "$180^\\circ$"
+        },
+        {
+            "q": "Vzorec pro obsah trojúhelníku $ABC$ pomocí vektorů?",
+            "a": "$S=\\frac12|\\overrightarrow{AB}|\\cdot|\\overrightarrow{AC}|\\cdot\\sin\\varphi$"
+        }
+    ],
+    "fr": [
+        {
+            "q": "Qu'est-ce qu'une droite graduée ?",
+            "a": "une droite $x$ sur laquelle chaque point a une coordonnée (l'origine $O$ a pour coordonnée $0$, le point $E$ a pour coordonnée $1$, $|OE|=1$) ; on la note $Ox$"
+        },
+        {
+            "q": "Quelle est la coordonnée d'un point de la demi-droite négative situé à la distance $3$ de l'origine ?",
+            "a": "$-3$"
+        },
+        {
+            "q": "Formule de la distance entre les points $A[a_1]$, $B[b_1]$ d'une droite graduée ?",
+            "a": "$|AB|=|b_1-a_1|$"
+        },
+        {
+            "q": "Distance entre les points $A[-1{,}5]$ et $B[4]$ ?",
+            "a": "$|AB|=5{,}5$"
+        },
+        {
+            "q": "Quels points sont situés à la distance $5$ du point $M[-2]$ ?",
+            "a": "$N_1[3]$ et $N_2[-7]$"
+        },
+        {
+            "q": "Qu'est-ce qui forme le repère orthonormé $Oxy$ ?",
+            "a": "deux droites graduées perpendiculaires, de même origine et de même unité"
+        },
+        {
+            "q": "Comment s'appelle la première coordonnée du point $A[a_1;a_2]$ ?",
+            "a": "l'abscisse"
+        },
+        {
+            "q": "Dans quel quadrant se trouve le point $[-4;1]$ ?",
+            "a": "dans le quadrant II"
+        },
+        {
+            "q": "Quels sont les signes des coordonnées des points du quadrant IV ?",
+            "a": "$[+;-]$"
+        },
+        {
+            "q": "À quel quadrant appartient le point $[0;3]$ ?",
+            "a": "à aucun, il est sur l'axe $y$"
+        },
+        {
+            "q": "Formule de la distance entre les points $A[a_1;a_2]$, $B[b_1;b_2]$ du plan ?",
+            "a": "$|AB|=\\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}$"
+        },
+        {
+            "q": "De quel théorème découle la formule de la distance entre deux points ?",
+            "a": "du théorème de Pythagore"
+        },
+        {
+            "q": "Distance entre les points $A[-1;2]$ et $B[5;10]$ ?",
+            "a": "$|AB|=\\sqrt{36+64}=10$"
+        },
+        {
+            "q": "Formule du milieu $S$ du segment $AB$ ?",
+            "a": "$S\\left[\\frac{a_1+b_1}{2};\\frac{a_2+b_2}{2}\\right]$"
+        },
+        {
+            "q": "Milieu du segment $PQ$, où $P[-5;3]$, $Q[1;-2]$ ?",
+            "a": "$S\\left[-2;\\tfrac12\\right]$"
+        },
+        {
+            "q": "Qu'est-ce qu'un segment orienté ?",
+            "a": "un segment dont on a déterminé l'origine et l'extrémité"
+        },
+        {
+            "q": "Quand deux segments orientés non nuls $AB$, $CD$ sont-ils de même sens ?",
+            "a": "quand les droites $AB$, $CD$ sont parallèles et distinctes et que $B$, $D$ sont dans le même demi-plan de frontière $AC$, ou quand les droites sont confondues et que l'une des demi-droites $[AB)$, $[CD)$ est contenue dans l'autre"
+        },
+        {
+            "q": "Qu'est-ce qu'un vecteur ?",
+            "a": "l'ensemble de tous les segments orientés non nuls de même sens et de même longueur (équipollents) entre eux"
+        },
+        {
+            "q": "Comment appelle-t-on un segment orienté qui représente un vecteur ?",
+            "a": "un représentant du vecteur"
+        },
+        {
+            "q": "Comment calcule-t-on les coordonnées du vecteur $\\overrightarrow{AB}$ ?",
+            "a": "$\\overrightarrow{AB}=B-A=(b_1-a_1;\\,b_2-a_2)$"
+        },
+        {
+            "q": "Coordonnées du vecteur $\\overrightarrow{AB}$ pour $A[2;-3]$, $B[-1;3]$ ?",
+            "a": "$(-3;6)$"
+        },
+        {
+            "q": "Un représentant du vecteur $\\vec u=(3;-2)$ a pour origine $P[-1;4]$. Quelle est son extrémité ?",
+            "a": "le point $Q=P+\\vec u=[2;2]$"
+        },
+        {
+            "q": "Qu'est-ce que le vecteur position du point $M$ ?",
+            "a": "le vecteur $\\overrightarrow{OM}$, dont un représentant va de l'origine au point $M$"
+        },
+        {
+            "q": "Formule de la norme du vecteur $\\vec u=(u_1;u_2)$ ?",
+            "a": "$|\\vec u|=\\sqrt{u_1^2+u_2^2}$"
+        },
+        {
+            "q": "Norme du vecteur $(-5;12)$ ?",
+            "a": "$13$"
+        },
+        {
+            "q": "Qu'est-ce qu'un vecteur unitaire ?",
+            "a": "un vecteur de norme $1$"
+        },
+        {
+            "q": "Quand la norme d'un vecteur est-elle nulle ?",
+            "a": "si et seulement si le vecteur est nul"
+        },
+        {
+            "q": "Coordonnées de la somme $\\vec a+\\vec b$ ?",
+            "a": "$(a_1+b_1;\\,a_2+b_2)$"
+        },
+        {
+            "q": "Calcule $(3;-1)+(-5;4)$.",
+            "a": "$(-2;3)$"
+        },
+        {
+            "q": "À quoi est égal $\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CA}$ ?",
+            "a": "au vecteur nul $\\vec o$"
+        },
+        {
+            "q": "Vecteur opposé au vecteur $(-2;5)$ ?",
+            "a": "$(2;-5)$"
+        },
+        {
+            "q": "Calcule $(4;1)-(-2;3)$.",
+            "a": "$(6;-2)$"
+        },
+        {
+            "q": "Quel est le sens du vecteur $k\\vec u$ pour $k\\lt0$ ?",
+            "a": "le sens contraire de celui de $\\vec u$"
+        },
+        {
+            "q": "À quoi est égal $|k\\vec u|$ ?",
+            "a": "$|k|\\cdot|\\vec u|$"
+        },
+        {
+            "q": "Qu'est-ce qu'une combinaison linéaire des vecteurs $\\vec a$, $\\vec b$ ?",
+            "a": "un vecteur $r\\vec a+s\\vec b$, où $r$, $s$ sont des réels"
+        },
+        {
+            "q": "Dans le parallélogramme $ABCD$, on connaît $A$, $B$, $D$. Comment détermine-t-on $C$ ?",
+            "a": "$C=B+\\overrightarrow{AD}$"
+        },
+        {
+            "q": "Formule du produit scalaire $\\vec u\\cdot\\vec v$ ?",
+            "a": "$u_1v_1+u_2v_2$"
+        },
+        {
+            "q": "Le résultat du produit scalaire est-il un vecteur ou un nombre ?",
+            "a": "un nombre réel"
+        },
+        {
+            "q": "Calcule $(-3;2)\\cdot(4;5)$.",
+            "a": "$-12+10=-2$"
+        },
+        {
+            "q": "À quoi est égal $\\vec u\\cdot\\vec u$ ?",
+            "a": "$|\\vec u|^2$"
+        },
+        {
+            "q": "Formule de l'angle $\\varphi$ des vecteurs non nuls $\\vec u$, $\\vec v$ ?",
+            "a": "$\\cos\\varphi=\\dfrac{\\vec u\\cdot\\vec v}{|\\vec u|\\cdot|\\vec v|}$"
+        },
+        {
+            "q": "Quelles valeurs peut prendre l'angle de deux vecteurs ?",
+            "a": "$\\varphi\\in[0^\\circ;180^\\circ]$"
+        },
+        {
+            "q": "Le produit scalaire de deux vecteurs non nuls est négatif. Quel angle forment-ils ?",
+            "a": "un angle obtus"
+        },
+        {
+            "q": "Angle des vecteurs $(3;1)$ et $(1;2)$ ?",
+            "a": "$45^\\circ$"
+        },
+        {
+            "q": "Quand deux vecteurs non nuls sont-ils orthogonaux ?",
+            "a": "si et seulement si $\\vec u\\cdot\\vec v=0$"
+        },
+        {
+            "q": "Les vecteurs $(6;-4)$ et $(2;3)$ sont-ils orthogonaux ?",
+            "a": "oui, $12-12=0$"
+        },
+        {
+            "q": "Quel vecteur est toujours orthogonal au vecteur $(u_1;u_2)$ ?",
+            "a": "$(-u_2;u_1)$ (et ses multiples non nuls)"
+        },
+        {
+            "q": "Quand deux vecteurs non nuls sont-ils colinéaires ?",
+            "a": "quand $\\vec v=k\\vec u$ pour un certain $k\\neq0$"
+        },
+        {
+            "q": "Quel est l'angle des vecteurs $\\vec u$ et $-3\\vec u$ ?",
+            "a": "$180^\\circ$"
+        },
+        {
+            "q": "Formule de l'aire du triangle $ABC$ à l'aide de vecteurs ?",
+            "a": "$S=\\frac12|\\overrightarrow{AB}|\\cdot|\\overrightarrow{AC}|\\cdot\\sin\\varphi$"
+        }
+    ]
+};
+
+        let currentLang = 'cs';
+        let currentIndex = 0;
+        let order = [];
+
+        const card = document.getElementById('card');
+        const qText = document.getElementById('question-text');
+        const aText = document.getElementById('answer-text');
+        const counter = document.getElementById('counter');
+        const nextBtn = document.getElementById('next');
+        const prevBtn = document.getElementById('prev');
+        const btnCs = document.getElementById('lang-cs');
+        const btnFr = document.getElementById('lang-fr');
+        const shuffleBtn = document.getElementById('shuffle');
+
+        function generateOrder() {
+            let arr = Array.from({length: 50}, (_, i) => i);
+            let curr = arr.length, rand;
+            while (curr != 0) {
+                rand = Math.floor(Math.random() * curr);
+                curr--;
+                [arr[curr], arr[rand]] = [arr[rand], arr[curr]];
+            }
+            order = arr;
+            currentIndex = 0;
+            updateCard();
+        }
+
+        function updateCard() {
+            card.classList.remove('card-flipped');
+            const originalIndex = order[currentIndex];
+            const data = rawData[currentLang][originalIndex];
+            qText.innerHTML = data.q;
+            aText.innerHTML = data.a;
+            counter.textContent = `${currentLang === 'cs' ? 'Karta' : 'Carte'}: ${currentIndex + 1} / 50`;
+            prevBtn.disabled = currentIndex === 0;
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([qText, aText]).catch(err => console.warn('MathJax error:', err));
+            }
+        }
+
+        card.addEventListener('click', () => {
+            card.classList.toggle('card-flipped');
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % 50;
+            updateCard();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+            }
+        });
+
+        btnCs.addEventListener('click', () => {
+            currentLang = 'cs';
+            btnCs.classList.add('active');
+            btnFr.classList.remove('active');
+            updateCard();
+        });
+
+        btnFr.addEventListener('click', () => {
+            currentLang = 'fr';
+            btnFr.classList.add('active');
+            btnCs.classList.remove('active');
+            updateCard();
+        });
+
+        shuffleBtn.addEventListener('click', generateOrder);
+
+        generateOrder();
+    </script>
+
+</body>
+</html>
