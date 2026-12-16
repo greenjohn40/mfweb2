@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mocninné funkce s celočíselným exponentem — Příručka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<script>
+    window.MathJax = {
+        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+        svg: { scale: 0.85, fontCache: 'global' },
+        options: { enableMenu: false }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #292524; line-height: 1.6; }
+mjx-container[jax="SVG"] > svg { display: inline; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.hidden { display: none !important; }
+
+body { color: #1c1917; background: #fff; }
+header { background: linear-gradient(90deg, #5b21b6, #701a75); color: #fff; }
+header .inner { max-width: 48rem; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+header .left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+header a { color: #ddd6fe; font-size: 0.875rem; text-decoration: none; }
+header a:hover { color: #fff; }
+#page-title { color: #fff !important; margin: 0; font-size: 0.95rem; font-weight: 600; }
+.lang-switcher { background: rgba(255,255,255,0.15); color: #fff; border: 0; border-radius: 9999px; padding: 0.4rem 1rem; font: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.lang-switcher:hover { background: rgba(255,255,255,0.25); }
+main { max-width: 48rem; margin: 0 auto; padding: 2.5rem 1.5rem; line-height: 1.65; }
+main h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 1.5rem; }
+main h2 { font-size: 1.3rem; font-weight: 700; margin: 2.25rem 0 0.5rem; }
+main h3 { font-size: 1.1rem; font-weight: 700; margin: 1.6rem 0 0.6rem; }
+main p { margin: 0 0 0.75rem; }
+.def-box { border-left: 3px solid #1f1f1f; padding-left: 1rem; margin: 0 0 0.75rem; }
+.pron { color: #78716c; font-size: 0.9em; white-space: nowrap; }
+.warn-box { border-left: 3px solid #1f1f1f; padding: 0.4rem 0.75rem 0.1rem 1rem; background: #f5f5f4; margin: 0 0 0.75rem; }
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0 0 0.75rem; }
+th { text-align: left; border-bottom: 2px solid #1c1917; padding: 0.3rem 0.5rem 0.3rem 0; }
+td { border-bottom: 1px solid #d6d3d1; padding: 0.35rem 0.5rem 0.35rem 0; }
+@media print {
+    .lang-switcher { display: none !important; }
+    header { background: #fff !important; color: #000 !important; }
+    header a { display: none; }
+    #page-title { color: #000 !important; }
+    body { color: #000; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="inner">
+        <div class="left">
+            <a href="rozcestnik-mocninne.html" id="back-link">← Rozcestník</a>
+            <h1 id="page-title">Mocninné funkce s celočíselným exponentem · Příručka</h1>
+        </div>
+        <button type="button" onclick="toggleLanguagePrirucka()" class="lang-switcher">🇨🇿/🇫🇷 <span id="lang-label">FR</span></button>
+    </div>
+</header>
+
+<!-- CZ CONTENT -->
+<div id="cz-content">
+<main>
+
+<h1>Mocninné funkce s celočíselným exponentem</h1>
+<p>Příručka shrnuje mocninné funkce $y=x^n$ s přirozeným, záporným a nulovým exponentem, jejich grafy, vlastnosti a posuny. Připomeňme: pro přirozené $n$ je $a^n=a\cdot a\cdot\ldots\cdot a$ ($n$ činitelů), pro $a\neq0$ je $a^0=1$ a $a^{-n}=\frac1{a^n}$.</p>
+
+<h2>A. Přirozený exponent</h2>
+
+<h3>1. Definice</h3>
+<div class="def-box"><p>Mocninná funkce s přirozeným exponentem je každá funkce daná předpisem $y=x^k$, kde $k$ je přirozené číslo. Definičním oborem je $\mathbb R$.</p></div>
+<p><b>Příklad:</b> $y=x^7$ (exponent $7$), $y=x^{10}$ (exponent $10$). Pro $k=1$ jde o lineární funkci $y=x$ (přímka), pro $k=2$ o kvadratickou funkci $y=x^2$ (parabola).</p>
+<p><b>Příklad z praxe:</b> výkon větrné elektrárny $P=2v^3$; při dvojnásobné rychlosti větru je výkon osminásobný ($v=1$: $2$ kW, $v=2$: $16$ kW).</p>
+<div class="warn-box"><p>$x^3=x\cdot x\cdot x$, nikoli $3x$. Funkce $y=2^x$ mocninná není (proměnná je v exponentu).</p></div>
+
+<h3>2. Grafy</h3>
+<p>Lichý exponent ($y=x^3$, $y=x^5$): grafy procházejí body $[-1;-1]$, $[0;0]$, $[1;1]$, leží v I. a III. kvadrantu a jsou souměrné podle počátku, protože $(-x)^k=-x^k$.</p>
+<p>Sudý exponent ($y=x^2$, $y=x^4$): grafy procházejí body $[-1;1]$, $[0;0]$, $[1;1]$, leží v I. a II. kvadrantu a jsou souměrné podle osy $y$, protože $(-x)^k=x^k$.</p>
+<p>Pro $|x|\gt1$ je graf funkce s vyšším exponentem dál od osy $x$, pro $0\lt|x|\lt1$ blíž k ní: $1{,}2^5\doteq2{,}49\gt1{,}2^3\doteq1{,}73$, ale $0{,}8^5\doteq0{,}33\lt0{,}8^3\doteq0{,}51$.</p>
+<div class="warn-box"><p>Graf funkce $y=x^4$ není parabola: u počátku je plošší ($0{,}5^4=0{,}0625$, $0{,}5^2=0{,}25$) a pro $|x|\gt1$ stoupá strměji.</p></div>
+
+<h3>3. Vlastnosti</h3>
+<div class="tw"><table>
+<thead><tr><th>vlastnost</th><th>$k$ liché, $k\neq1$</th><th>$k$ sudé</th></tr></thead>
+<tbody>
+<tr><td>definiční obor</td><td>$\mathbb R$</td><td>$\mathbb R$</td></tr>
+<tr><td>obor hodnot</td><td>$\mathbb R$</td><td>$\langle0;\infty)$</td></tr>
+<tr><td>monotonie</td><td>rostoucí</td><td>klesající na $(-\infty;0\rangle$, rostoucí na $\langle0;\infty)$</td></tr>
+<tr><td>prostá</td><td>ano</td><td>ne</td></tr>
+<tr><td>omezenost</td><td>není omezená</td><td>omezená zdola</td></tr>
+<tr><td>extrémy</td><td>nemá</td><td>minimum v bodě $x=0$</td></tr>
+<tr><td>parita</td><td>lichá</td><td>sudá</td></tr>
+</tbody>
+</table></div>
+<p>Funkce $y=x$ ($k=1$) je z tabulky vyloučena, protože jejím grafem je přímka; vlastnosti z prvního sloupce pro ni ale platí také.</p>
+
+<h2>B. Záporný a nulový exponent</h2>
+
+<h3>4. Definice</h3>
+<div class="def-box"><p>Mocninná funkce s celočíselným záporným exponentem je každá funkce daná předpisem $y=x^{-k}$, kde $k$ je přirozené číslo. Definičním oborem je $\mathbb R\setminus\{0\}$.</p></div>
+<p>Pro $x\in\mathbb R\setminus\{0\}$ a $k\in\mathbb Z\setminus\{0\}$ platí $x^{-k}=\frac1{x^k}$, například $x^{-3}=\frac1{x^3}$. Funkce $y=x^{-1}=\frac1x$ je nepřímá úměrnost.</p>
+<p><b>Příklad:</b> Krabice se čtvercovou podstavou o hraně $a$ a objemem $1000\ \text{cm}^3$ má výšku $h=1000\cdot a^{-2}$: pro $a=10$ cm je $h=10$ cm, pro $a=20$ cm je $h=2{,}5$ cm.</p>
+
+<h3>5. Grafy</h3>
+<div class="tw"><table>
+<thead><tr><th>$x$</th><th>$-2$</th><th>$-1$</th><th>$-\frac12$</th><th>$\frac12$</th><th>$1$</th><th>$2$</th></tr></thead>
+<tbody>
+<tr><td>$x^{-1}$</td><td>$-\frac12$</td><td>$-1$</td><td>$-2$</td><td>$2$</td><td>$1$</td><td>$\frac12$</td></tr>
+<tr><td>$x^{-2}$</td><td>$\frac14$</td><td>$1$</td><td>$4$</td><td>$4$</td><td>$1$</td><td>$\frac14$</td></tr>
+</tbody>
+</table></div>
+<p>Lichý záporný exponent: grafy procházejí body $[-1;-1]$, $[1;1]$, leží v I. a III. kvadrantu, jsou souměrné podle počátku. Sudý záporný exponent: grafy procházejí body $[-1;1]$, $[1;1]$, leží v I. a II. kvadrantu, jsou souměrné podle osy $y$. Grafy mají dvě části oddělené osou $y$; asymptotami jsou obě souřadnicové osy.</p>
+<div class="warn-box"><p>Graf funkce $y=x^{-2}$ není hyperbola: obě jeho části leží nad osou $x$.</p></div>
+
+<h3>6. Vlastnosti a parita</h3>
+<div class="tw"><table>
+<thead><tr><th>vlastnost</th><th>$k$ liché</th><th>$k$ sudé</th></tr></thead>
+<tbody>
+<tr><td>definiční obor</td><td>$\mathbb R\setminus\{0\}$</td><td>$\mathbb R\setminus\{0\}$</td></tr>
+<tr><td>obor hodnot</td><td>$\mathbb R\setminus\{0\}$</td><td>$(0;\infty)$</td></tr>
+<tr><td>monotonie</td><td>klesající na intervalech $(-\infty;0)$ a $(0;\infty)$</td><td>rostoucí na $(-\infty;0)$, klesající na $(0;\infty)$</td></tr>
+<tr><td>prostá</td><td>ano</td><td>ne</td></tr>
+<tr><td>omezenost</td><td>není omezená</td><td>omezená zdola</td></tr>
+<tr><td>extrémy</td><td>nemá</td><td>nemá</td></tr>
+<tr><td>parita</td><td>lichá</td><td>sudá</td></tr>
+</tbody>
+</table></div>
+<div class="def-box"><p>Mocninná funkce se sudým exponentem je sudá (graf je souměrný podle osy $y$), mocninná funkce s lichým exponentem je lichá (graf je souměrný podle počátku).</p></div>
+<div class="warn-box"><p>Funkce $y=x^{-3}$ není klesající na celém definičním oboru: $-1\lt1$, ale $(-1)^{-3}=-1\lt1^{-3}=1$. Funkce $y=x^{-2}$ je zdola omezená, a přesto nemá minimum.</p></div>
+
+<h3>7. Nulový exponent</h3>
+<div class="def-box"><p>Mocninná funkce s nulovým exponentem je funkce daná předpisem $y=x^0$. Jejím definičním oborem je $\mathbb R\setminus\{0\}$.</p></div>
+<p>Protože $x^0=1$ pro $x\neq0$, jde o konstantní funkci $y=1$; grafem je přímka $y=1$ bez bodu $[0;1]$. Obor hodnot je $\{1\}$, funkce je omezená a sudá.</p>
+<div class="warn-box"><p>Výraz $0^0$ není definován, proto nula do definičního oboru nepatří.</p></div>
+
+<h2>C. Posuny grafů a použití</h2>
+
+<h3>8. Porovnávání mocnin a nerovnice</h3>
+<p>Mocniny se stejným exponentem porovnáme podle monotonie příslušné funkce.</p>
+<p><b>Příklad:</b> $y=x^3$ je rostoucí: $(-1{,}2)^3\lt(-0{,}4)^3\lt0^3\lt0{,}5^3\lt1{,}3^3$.</p>
+<p><b>Příklad:</b> $y=x^4$ je sudá a na $\langle0;\infty)$ rostoucí, rozhoduje $|x|$: $0{,}3^4\lt(-0{,}6)^4\lt1{,}2^4\lt(-1{,}5)^4$.</p>
+<p><b>Příklad:</b> $y=x^{-3}$ je na $(0;\infty)$ klesající: $3^{-3}\lt2^{-3}\lt0{,}5^{-3}$.</p>
+<div class="warn-box"><p>Z $-1{,}5\lt1{,}2$ neplyne $(-1{,}5)^4\lt1{,}2^4$, protože $y=x^4$ není rostoucí na celém $\mathbb R$.</p></div>
+<p><b>Příklad:</b> Nerovnice $x^2\lt x^4$: grafy se protínají v bodech $[-1;1]$, $[0;0]$, $[1;1]$; graf $y=x^4$ leží nad grafem $y=x^2$ pro $x\lt-1$ a $x\gt1$, tedy $K=(-\infty;-1)\cup(1;\infty)$. Ověření: $x^2(x-1)(x+1)\gt0$.</p>
+
+<h3>9. Posunutý graf</h3>
+<div class="def-box"><p>Graf funkce $y=(x-m)^k+n$ vznikne posunutím grafu funkce $y=x^k$ o $|m|$ ve směru osy $x$ (pro $m\gt0$ doprava, pro $m\lt0$ doleva) a o $|n|$ ve směru osy $y$ (pro $n\gt0$ nahoru, pro $n\lt0$ dolů). Pro záporný exponent jsou asymptotami přímky $x=m$ a $y=n$.</p></div>
+<div class="warn-box"><p>Grafy funkcí $y=f(x)$ a $y=-f(x)$ jsou souměrné podle osy $x$.</p></div>
+<p><b>Příklad:</b> $y=(x+1)^3-8$: posun grafu $y=x^3$ o $1$ doleva a o $8$ dolů; bod $[0;0]$ přejde do $[-1;-8]$, bod $[1;1]$ do $[0;-7]$.</p>
+<p><b>Příklad:</b> $y=(x+2)^{-2}-1$: posun grafu $y=x^{-2}$ o $2$ doleva a o $1$ dolů; asymptoty $x=-2$, $y=-1$.</p>
+<p><b>Příklad:</b> $y=-(x-2)^4+1$: graf $y=x^4$ překlopíme podle osy $x$ a posuneme o $2$ doprava a o $1$ nahoru; bod $[0;0]$ přejde do $[2;1]$.</p>
+<p>Platí $x^3-6x^2+12x-8=(x-2)^3$, graf této funkce je tedy graf $y=x^3$ posunutý o $2$ doprava.</p>
+
+<h3>10. Průsečíky s osami</h3>
+<p>Průsečík s osou $y$: dosadíme $x=0$. Průsečíky s osou $x$: řešíme rovnici $y=0$.</p>
+<p><b>Příklad:</b> $y=(x+1)^3-8$: $P_y[0;-7]$; $(x+1)^3=8$, $x+1=2$, $P_x[1;0]$.</p>
+<p><b>Příklad:</b> $y=-(x-2)^4+1$: $P_y[0;-15]$; $(x-2)^4=1$, $x-2=\pm1$, $P_x[3;0]$ a $P_x[1;0]$.</p>
+<p><b>Příklad:</b> $y=(x+2)^{-2}-1$: $P_y\left[0;-\frac34\right]$; $(x+2)^2=1$, $P_x[-1;0]$ a $P_x[-3;0]$.</p>
+<div class="warn-box"><p>Rovnice $t^k=c$, $c\gt0$, má pro sudé $k$ dvě řešení, pro liché $k$ jedno. Rovnice $t^4=-16$ nemá reálné řešení, rovnice $t^3=-8$ má řešení $t=-2$.</p></div>
+
+<h3>11. Absolutní hodnota</h3>
+<p><b>Příklad:</b> $y=|(x-1)^3-1|$: sestrojíme graf $f: y=(x-1)^3-1$ a část pod osou $x$ překlopíme nahoru. Bod $[0;-2]$ přejde do $[0;2]$, průsečík $[2;0]$ zůstane. Obor hodnot $\langle0;\infty)$, klesající na $(-\infty;2\rangle$, rostoucí na $\langle2;\infty)$, minimum v bodě $x=2$.</p>
+<div class="warn-box"><p>Funkce $y=|(x-1)^3|-1$ má jiný graf: nejdřív překlápíme, potom posouváme; osu $x$ protíná v bodech $[0;0]$ a $[2;0]$.</p></div>
+
+<h3>12. Slovní úloha</h3>
+<p><b>Příklad:</b> Osvětlení pod lampou $E=400\cdot r^{-2}$ (lx, $r$ v metrech). Osvětlení alespoň $25$ lx: $\frac{400}{r^2}\ge25$, $r^2\le16$, tedy $0\lt r\le4$ m. Ve dvojnásobné vzdálenosti je osvětlení čtvrtinové.</p>
+
+<h2>Shrnutí</h2>
+<div class="tw"><table>
+<thead><tr><th></th><th>$x^k$, $k$ liché</th><th>$x^k$, $k$ sudé</th><th>$x^{-k}$, $k$ liché</th><th>$x^{-k}$, $k$ sudé</th></tr></thead>
+<tbody>
+<tr><td>definiční obor</td><td>$\mathbb R$</td><td>$\mathbb R$</td><td>$\mathbb R\setminus\{0\}$</td><td>$\mathbb R\setminus\{0\}$</td></tr>
+<tr><td>obor hodnot</td><td>$\mathbb R$</td><td>$\langle0;\infty)$</td><td>$\mathbb R\setminus\{0\}$</td><td>$(0;\infty)$</td></tr>
+<tr><td>parita</td><td>lichá</td><td>sudá</td><td>lichá</td><td>sudá</td></tr>
+<tr><td>body grafu</td><td>$[-1;-1]$, $[0;0]$, $[1;1]$</td><td>$[-1;1]$, $[0;0]$, $[1;1]$</td><td>$[-1;-1]$, $[1;1]$</td><td>$[-1;1]$, $[1;1]$</td></tr>
+<tr><td>asymptoty</td><td>nemá</td><td>nemá</td><td>osy $x$ a $y$</td><td>osy $x$ a $y$</td></tr>
+</tbody>
+</table></div>
+<p>V následující kapitole <i>Inverzní funkce a funkce s odmocninou</i> poznáme k prosté funkci $y=x^3$ inverzní funkci $y=\sqrt[3]x$ a po zúžení definičního oboru na $\langle0;\infty)$ funkci $y=\sqrt x$.</p>
+
+</main>
+</div>
+
+<!-- FR CONTENT -->
+<div id="fr-content" class="hidden">
+<main>
+
+<h1>Fonctions puissances d'exposant entier</h1>
+<p>Ce manuel résume les fonctions puissances $y=x^n$ d'exposant entier naturel non nul, strictement négatif et nul, leurs courbes, leurs propriétés et leurs translations. Rappel : pour un entier naturel non nul $n$, $a^n=a\cdot a\cdot\ldots\cdot a$ ($n$ facteurs) ; pour $a\neq0$, $a^0=1$ et $a^{-n}=\frac1{a^n}$.</p>
+
+<h2>A. Exposant entier naturel non nul</h2>
+
+<h3>1. Définition</h3>
+<div class="def-box"><p>On appelle fonction puissance d'exposant entier naturel non nul toute fonction définie par $y=x^k$, où $k$ est un entier naturel non nul. L'ensemble de définition est $\mathbb R$.</p></div>
+<p><b>Exemple :</b> $y=x^7$ (exposant $7$), $y=x^{10}$ (exposant $10$). Pour $k=1$, c'est la fonction linéaire $y=x$ (une droite) ; pour $k=2$, la fonction du second degré $y=x^2$ (une parabole).</p>
+<p><b>Exemple concret :</b> la puissance d'une éolienne $P=2v^3$ ; si la vitesse du vent double, la puissance est multipliée par huit ($v=1$ : $2$ kW, $v=2$ : $16$ kW).</p>
+<div class="warn-box"><p>$x^3=x\cdot x\cdot x$, et non $3x$. La fonction $y=2^x$ n'est pas une fonction puissance (la variable est dans l'exposant).</p></div>
+<p>En France, $\mathbb N$ contient $0$ ; dans les manuels tchèques, $\mathbb N=\{1;2;3;\ldots\}$.</p>
+
+<h3>2. Courbes</h3>
+<p>Exposant impair ($y=x^3$, $y=x^5$) : les courbes passent par les points $[-1;-1]$, $[0;0]$, $[1;1]$, sont situées dans les quadrants I et III et sont symétriques par rapport à l'origine, car $(-x)^k=-x^k$.</p>
+<p>Exposant pair ($y=x^2$, $y=x^4$) : les courbes passent par les points $[-1;1]$, $[0;0]$, $[1;1]$, sont situées dans les quadrants I et II et sont symétriques par rapport à l'axe des ordonnées <span class="pron">[ordoné]</span>, car $(-x)^k=x^k$.</p>
+<p>Pour $|x|\gt1$, la courbe de la fonction d'exposant plus grand est plus éloignée de l'axe des abscisses <span class="pron">[absis]</span> ; pour $0\lt|x|\lt1$, elle en est plus proche : $1{,}2^5\approx2{,}49\gt1{,}2^3\approx1{,}73$, mais $0{,}8^5\approx0{,}33\lt0{,}8^3\approx0{,}51$.</p>
+<div class="warn-box"><p>La courbe de $y=x^4$ n'est pas une parabole : près de l'origine, elle est plus aplatie ($0{,}5^4=0{,}0625$, $0{,}5^2=0{,}25$) et, pour $|x|\gt1$, elle monte plus vite.</p></div>
+
+<h3>3. Propriétés</h3>
+<div class="tw"><table>
+<thead><tr><th>propriété</th><th>$k$ impair, $k\neq1$</th><th>$k$ pair</th></tr></thead>
+<tbody>
+<tr><td>ensemble de définition</td><td>$\mathbb R$</td><td>$\mathbb R$</td></tr>
+<tr><td>ensemble image</td><td>$\mathbb R$</td><td>$\langle0;\infty)$</td></tr>
+<tr><td>sens de variation</td><td>croissante</td><td>décroissante sur $(-\infty;0\rangle$, croissante sur $\langle0;\infty)$</td></tr>
+<tr><td>injective</td><td>oui</td><td>non</td></tr>
+<tr><td>bornes</td><td>ni majorée ni minorée</td><td>minorée</td></tr>
+<tr><td>extremums</td><td>aucun</td><td>minimum en $x=0$</td></tr>
+<tr><td>parité</td><td>impaire</td><td>paire</td></tr>
+</tbody>
+</table></div>
+<p>La fonction $y=x$ ($k=1$) est exclue du tableau, car sa courbe est une droite ; les propriétés de la première colonne restent cependant vraies pour elle. Notation : $\langle0;\infty)$ correspond à l'écriture française $[0;+\infty[$.</p>
+
+<h2>B. Exposant strictement négatif et exposant nul</h2>
+
+<h3>4. Définition</h3>
+<div class="def-box"><p>On appelle fonction puissance d'exposant entier strictement négatif toute fonction définie par $y=x^{-k}$, où $k$ est un entier naturel non nul. L'ensemble de définition est $\mathbb R\setminus\{0\}$.</p></div>
+<p>Pour $x\in\mathbb R\setminus\{0\}$ et $k\in\mathbb Z\setminus\{0\}$, on a $x^{-k}=\frac1{x^k}$, par exemple $x^{-3}=\frac1{x^3}$. La fonction $y=x^{-1}=\frac1x$ est la proportionnalité inverse (en France, la <i>fonction inverse</i>).</p>
+<p><b>Exemple :</b> Une boîte à base carrée de côté $a$ et de volume $1000\ \text{cm}^3$ a pour hauteur $h=1000\cdot a^{-2}$ : pour $a=10$ cm, $h=10$ cm ; pour $a=20$ cm, $h=2{,}5$ cm.</p>
+
+<h3>5. Courbes</h3>
+<div class="tw"><table>
+<thead><tr><th>$x$</th><th>$-2$</th><th>$-1$</th><th>$-\frac12$</th><th>$\frac12$</th><th>$1$</th><th>$2$</th></tr></thead>
+<tbody>
+<tr><td>$x^{-1}$</td><td>$-\frac12$</td><td>$-1$</td><td>$-2$</td><td>$2$</td><td>$1$</td><td>$\frac12$</td></tr>
+<tr><td>$x^{-2}$</td><td>$\frac14$</td><td>$1$</td><td>$4$</td><td>$4$</td><td>$1$</td><td>$\frac14$</td></tr>
+</tbody>
+</table></div>
+<p>Exposant négatif impair : les courbes passent par $[-1;-1]$, $[1;1]$, sont situées dans les quadrants I et III et sont symétriques par rapport à l'origine. Exposant strictement négatif pair : les courbes passent par $[-1;1]$, $[1;1]$, sont situées dans les quadrants I et II et sont symétriques par rapport à l'axe des ordonnées. Les courbes ont deux parties séparées par l'axe des ordonnées ; les deux axes du repère sont des asymptotes <span class="pron">[asẽptot]</span>.</p>
+<div class="warn-box"><p>La courbe de $y=x^{-2}$ n'est pas une hyperbole <span class="pron">[iperbol]</span> : ses deux parties sont au-dessus de l'axe des abscisses.</p></div>
+
+<h3>6. Propriétés et parité</h3>
+<div class="tw"><table>
+<thead><tr><th>propriété</th><th>$k$ impair</th><th>$k$ pair</th></tr></thead>
+<tbody>
+<tr><td>ensemble de définition</td><td>$\mathbb R\setminus\{0\}$</td><td>$\mathbb R\setminus\{0\}$</td></tr>
+<tr><td>ensemble image</td><td>$\mathbb R\setminus\{0\}$</td><td>$(0;\infty)$</td></tr>
+<tr><td>sens de variation</td><td>décroissante sur les intervalles $(-\infty;0)$ et $(0;\infty)$</td><td>croissante sur $(-\infty;0)$, décroissante sur $(0;\infty)$</td></tr>
+<tr><td>injective</td><td>oui</td><td>non</td></tr>
+<tr><td>bornes</td><td>ni majorée ni minorée</td><td>minorée</td></tr>
+<tr><td>extremums</td><td>aucun</td><td>aucun</td></tr>
+<tr><td>parité</td><td>impaire</td><td>paire</td></tr>
+</tbody>
+</table></div>
+<div class="def-box"><p>Une fonction puissance d'exposant pair est paire (courbe symétrique par rapport à l'axe des ordonnées) ; une fonction puissance d'exposant impair est impaire (courbe symétrique par rapport à l'origine).</p></div>
+<div class="warn-box"><p>La fonction $y=x^{-3}$ n'est pas décroissante sur tout son ensemble de définition : $-1\lt1$, mais $(-1)^{-3}=-1\lt1^{-3}=1$. La fonction $y=x^{-2}$ est minorée, et pourtant elle n'a pas de minimum.</p></div>
+
+<h3>7. Exposant nul</h3>
+<div class="def-box"><p>On appelle fonction puissance d'exposant nul la fonction définie par $y=x^0$. Son ensemble de définition est $\mathbb R\setminus\{0\}$.</p></div>
+<p>Comme $x^0=1$ pour $x\neq0$, c'est la fonction constante $y=1$ ; sa courbe est la droite $y=1$ privée du point $[0;1]$. L'ensemble image est $\{1\}$, la fonction est bornée et paire.</p>
+<div class="warn-box"><p>L'expression $0^0$ n'est pas définie : zéro n'appartient donc pas à l'ensemble de définition.</p></div>
+
+<h2>C. Translations et applications</h2>
+
+<h3>8. Comparer des puissances, inéquations</h3>
+<p>On compare des puissances de même exposant grâce au sens de variation de la fonction correspondante.</p>
+<p><b>Exemple :</b> $y=x^3$ est croissante : $(-1{,}2)^3\lt(-0{,}4)^3\lt0^3\lt0{,}5^3\lt1{,}3^3$.</p>
+<p><b>Exemple :</b> $y=x^4$ est paire et croissante sur $\langle0;\infty)$, c'est $|x|$ qui décide : $0{,}3^4\lt(-0{,}6)^4\lt1{,}2^4\lt(-1{,}5)^4$.</p>
+<p><b>Exemple :</b> $y=x^{-3}$ est décroissante sur $(0;\infty)$ : $3^{-3}\lt2^{-3}\lt0{,}5^{-3}$.</p>
+<div class="warn-box"><p>De $-1{,}5\lt1{,}2$, on ne peut pas déduire $(-1{,}5)^4\lt1{,}2^4$, car $y=x^4$ n'est pas croissante sur tout $\mathbb R$.</p></div>
+<p><b>Exemple :</b> Inéquation $x^2\lt x^4$ : les courbes se coupent aux points $[-1;1]$, $[0;0]$, $[1;1]$ ; la courbe de $y=x^4$ est au-dessus de celle de $y=x^2$ pour $x\lt-1$ et $x\gt1$, donc $S=(-\infty;-1)\cup(1;\infty)$. Vérification : $x^2(x-1)(x+1)\gt0$.</p>
+
+<h3>9. Courbe translatée</h3>
+<div class="def-box"><p>La courbe de la fonction $y=(x-m)^k+n$ s'obtient en translatant la courbe de $y=x^k$ de $|m|$ dans la direction de l'axe des abscisses (vers la droite si $m\gt0$, vers la gauche si $m\lt0$) et de $|n|$ dans la direction de l'axe des ordonnées (vers le haut si $n\gt0$, vers le bas si $n\lt0$). Pour un exposant négatif, les asymptotes sont les droites $x=m$ et $y=n$.</p></div>
+<div class="warn-box"><p>Les courbes de $y=f(x)$ et $y=-f(x)$ sont symétriques par rapport à l'axe des abscisses.</p></div>
+<p><b>Exemple :</b> $y=(x+1)^3-8$ : translation de la courbe de $y=x^3$ de $1$ vers la gauche et de $8$ vers le bas ; le point $[0;0]$ devient $[-1;-8]$, le point $[1;1]$ devient $[0;-7]$.</p>
+<p><b>Exemple :</b> $y=(x+2)^{-2}-1$ : translation de la courbe de $y=x^{-2}$ de $2$ vers la gauche et de $1$ vers le bas ; asymptotes $x=-2$, $y=-1$.</p>
+<p><b>Exemple :</b> $y=-(x-2)^4+1$ : symétrie de la courbe de $y=x^4$ par rapport à l'axe des abscisses, puis translation de $2$ vers la droite et de $1$ vers le haut ; le point $[0;0]$ devient $[2;1]$.</p>
+<p>On a $x^3-6x^2+12x-8=(x-2)^3$ : la courbe de cette fonction est donc celle de $y=x^3$ translatée de $2$ vers la droite.</p>
+
+<h3>10. Points d'intersection avec les axes</h3>
+<p>Avec l'axe des ordonnées : on remplace $x$ par $0$. Avec l'axe des abscisses : on résout l'équation $y=0$.</p>
+<p><b>Exemple :</b> $y=(x+1)^3-8$ : $P_y[0;-7]$ ; $(x+1)^3=8$, $x+1=2$, $P_x[1;0]$.</p>
+<p><b>Exemple :</b> $y=-(x-2)^4+1$ : $P_y[0;-15]$ ; $(x-2)^4=1$, $x-2=\pm1$, $P_x[3;0]$ et $P_x[1;0]$.</p>
+<p><b>Exemple :</b> $y=(x+2)^{-2}-1$ : $P_y\left[0;-\frac34\right]$ ; $(x+2)^2=1$, $P_x[-1;0]$ et $P_x[-3;0]$.</p>
+<div class="warn-box"><p>L'équation $t^k=c$, $c\gt0$, a deux solutions si $k$ est pair, une seule si $k$ est impair. L'équation $t^4=-16$ n'a pas de solution réelle, l'équation $t^3=-8$ a pour solution $t=-2$.</p></div>
+
+<h3>11. Valeur absolue</h3>
+<p><b>Exemple :</b> $y=|(x-1)^3-1|$ : on trace la courbe de $f: y=(x-1)^3-1$ et on replie vers le haut la partie située au-dessous de l'axe des abscisses. Le point $[0;-2]$ devient $[0;2]$, le point $[2;0]$ reste en place. Ensemble image $\langle0;\infty)$, décroissante sur $(-\infty;2\rangle$, croissante sur $\langle2;\infty)$, minimum en $x=2$.</p>
+<div class="warn-box"><p>La fonction $y=|(x-1)^3|-1$ a une autre courbe : on replie d'abord, puis on translate ; elle coupe l'axe des abscisses en $[0;0]$ et $[2;0]$.</p></div>
+
+<h3>12. Problème</h3>
+<p><b>Exemple :</b> L'éclairement sous une lampe est $E=400\cdot r^{-2}$ (en lux, $r$ en mètres). Éclairement d'au moins $25$ lx : $\frac{400}{r^2}\ge25$, $r^2\le16$, donc $0\lt r\le4$ m. À une distance double, l'éclairement est divisé par quatre.</p>
+
+<h2>Résumé</h2>
+<div class="tw"><table>
+<thead><tr><th></th><th>$x^k$, $k$ impair</th><th>$x^k$, $k$ pair</th><th>$x^{-k}$, $k$ impair</th><th>$x^{-k}$, $k$ pair</th></tr></thead>
+<tbody>
+<tr><td>ensemble de définition</td><td>$\mathbb R$</td><td>$\mathbb R$</td><td>$\mathbb R\setminus\{0\}$</td><td>$\mathbb R\setminus\{0\}$</td></tr>
+<tr><td>ensemble image</td><td>$\mathbb R$</td><td>$\langle0;\infty)$</td><td>$\mathbb R\setminus\{0\}$</td><td>$(0;\infty)$</td></tr>
+<tr><td>parité</td><td>impaire</td><td>paire</td><td>impaire</td><td>paire</td></tr>
+<tr><td>points de la courbe</td><td>$[-1;-1]$, $[0;0]$, $[1;1]$</td><td>$[-1;1]$, $[0;0]$, $[1;1]$</td><td>$[-1;-1]$, $[1;1]$</td><td>$[-1;1]$, $[1;1]$</td></tr>
+<tr><td>asymptotes</td><td>aucune</td><td>aucune</td><td>les deux axes</td><td>les deux axes</td></tr>
+</tbody>
+</table></div>
+<p>Dans le chapitre suivant, <i>Fonction réciproque et fonctions racines n-ièmes</i>, nous verrons que la fonction injective $y=x^3$ admet pour fonction réciproque $y=\sqrt[3]x$ et que, en restreignant l'ensemble de définition à $\langle0;\infty)$, on obtient la fonction $y=\sqrt x$.</p>
+
+</main>
+</div>
+
+<script>
+function toggleLanguagePrirucka(){
+    const czEl = document.getElementById('cz-content');
+    const frEl = document.getElementById('fr-content');
+    const czVisible = !czEl.classList.contains('hidden');
+    const oldEl = czVisible ? czEl : frEl;
+    const newEl = czVisible ? frEl : czEl;
+    const oldHeight = oldEl.scrollHeight || 1;
+    const ratio = window.scrollY / oldHeight;
+
+    czEl.classList.toggle('hidden');
+    frEl.classList.toggle('hidden');
+    document.documentElement.lang = czVisible ? 'fr' : 'cs';
+    document.getElementById('lang-label').textContent = czVisible ? 'CZ' : 'FR';
+    document.getElementById('back-link').textContent = czVisible ? '← Sommaire' : '← Rozcestník';
+    document.getElementById('page-title').textContent = czVisible ? "Fonctions puissances d'exposant entier · Manuel" : 'Mocninné funkce s celočíselným exponentem · Příručka';
+    document.title = czVisible ? "Fonctions puissances d'exposant entier — Manuel" : 'Mocninné funkce s celočíselným exponentem — Příručka';
+
+    const newHeight = newEl.scrollHeight;
+    window.scrollTo(0, ratio * newHeight);
+    // Obě jazykové verze vysází MathJax už při načtení stránky, opakované sázení není potřeba.
+}
+</script>
+
+</body>
+</html>

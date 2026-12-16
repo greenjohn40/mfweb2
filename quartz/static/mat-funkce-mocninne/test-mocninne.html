@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kvíz: Mocninné funkce s celočíselným exponentem (CLIL)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<script>
+    window.MathJax = {
+        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+        svg: { scale: 0.85, fontCache: 'global' },
+        options: { enableMenu: false }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <style>
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #292524; line-height: 1.6; }
+mjx-container[jax="SVG"] > svg { display: inline; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.hidden { display: none !important; }
+
+        body { background: #f8fafc; color: #0f172a; min-height: 100vh; }
+        #app { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; }
+        .panel { background: #fff; border-radius: 1rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); }
+        #start-screen { padding: 2rem; text-align: center; border-top: 4px solid #6d28d9; }
+        .back { display: block; margin-bottom: 1rem; color: #7c3aed; font-size: 0.875rem; text-decoration: none; }
+        .back:hover { color: #5b21b6; }
+        #start-screen h1 { font-size: 1.8rem; color: #5b21b6; margin: 0 0 1rem; line-height: 1.25; }
+        .intro { color: #475569; margin: 0 0 2rem; }
+        .intro .note { font-size: 0.875rem; font-style: italic; color: #7c3aed; }
+        .btn-primary { background: #6d28d9; color: #fff; border: 0; font: inherit; font-weight: 700; font-size: 1.1rem; padding: 0.75rem 2.5rem; border-radius: 9999px; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.15); transition: transform 0.15s; }
+        .btn-primary:hover { background: #5b21b6; transform: scale(1.04); }
+        #quiz-screen { padding: 1.5rem; }
+        .q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; }
+        #progress-text { display: block; font-family: ui-monospace, monospace; font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.1em; }
+        .tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 0.25rem; text-transform: uppercase; background: #f1f5f9; color: #64748b; }
+        .tag-cs { background: #dbeafe; color: #1d4ed8; } .tag-fr { background: #fce7f3; color: #be185d; }
+        .right { text-align: right; }
+        #score-text { font-weight: 700; color: #6d28d9; font-size: 0.875rem; margin-top: 0.25rem; }
+        #question-container { margin-bottom: 2rem; min-height: 300px; }
+        .q-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+        .q-title { font-size: 1.2rem; font-weight: 700; line-height: 1.4; margin: 0; color: #0f172a; }
+        .q-title.translated { color: #6d28d9; }
+        #translate-btn { flex-shrink: 0; background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; border-radius: 0.5rem; font: inherit; font-size: 10px; font-weight: 700; padding: 0.5rem 0.75rem; text-transform: uppercase; cursor: pointer; }
+        #translate-btn:hover { background: #ede9fe; }
+        #options-grid { display: grid; gap: 0.75rem; }
+        .option-btn { width: 100%; text-align: left; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 0.75rem; background: #fff; font: inherit; font-weight: 500; color: inherit; cursor: pointer; transition: all 0.2s; }
+        .option-btn:hover:not(:disabled) { background: #f8fafc; border-color: #c4b5fd; }
+        .option-btn:disabled { cursor: default; }
+        .correct { background-color: #10b981 !important; color: #fff !important; border-color: #059669 !important; }
+        .wrong { background-color: #ef4444 !important; color: #fff !important; border-color: #dc2626 !important; }
+        .feedback { margin-top: 1.5rem; padding: 1rem; border-radius: 0.75rem; border: 2px solid; }
+        .fb-ok { background: #ecfdf5; border-color: #d1fae5; } .fb-bad { background: #fef2f2; border-color: #fee2e2; }
+        .fb-status { font-weight: 700; margin: 0 0 0.25rem; } .fb-status.ok { color: #059669; } .fb-status.bad { color: #dc2626; }
+        #feedback-explanation { font-size: 0.9rem; font-style: italic; margin: 0; }
+        .q-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; border-top: 1px solid #e2e8f0; padding-top: 1.5rem; }
+        #hint-btn { background: none; border: 0; color: #d97706; font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+        #hint-box { font-size: 0.875rem; font-style: italic; color: #64748b; max-width: 65%; text-align: right; background: #f8fafc; padding: 0.5rem; border-radius: 0.25rem; }
+        #next-btn { background: #6d28d9; color: #fff; border: 0; font: inherit; font-weight: 700; padding: 0.5rem 2rem; border-radius: 0.5rem; cursor: pointer; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        #next-btn:hover { background: #5b21b6; }
+        #result-screen .panel { padding: 2rem; border-top: 4px solid #6d28d9; }
+        #result-screen h2 { font-size: 1.8rem; text-align: center; margin: 0 0 0.5rem; color: #1e293b; }
+        .score-row { display: flex; justify-content: center; align-items: baseline; gap: 1rem; margin: 1.5rem 0; }
+        #final-score { font-size: 3.5rem; font-weight: 900; color: #6d28d9; }
+        #final-grade { font-size: 1.4rem; font-weight: 700; color: #94a3b8; }
+        #result-screen h3 { font-weight: 700; color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin: 0 0 1rem; }
+        #ai-analysis { display: grid; gap: 0.75rem; }
+        .an-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; background: #f8fafc; border-radius: 0.75rem; border: 1px solid #e2e8f0; }
+        .an-icon { font-size: 1.5rem; }
+        .an-item h4 { margin: 0; font-size: 0.875rem; font-weight: 700; color: #1e293b; }
+        .an-item p { margin: 0.2rem 0 0; font-size: 0.8rem; color: #475569; line-height: 1.55; }
+        .btn-dark { width: 100%; margin-top: 2rem; background: #1e293b; color: #fff; border: 0; font: inherit; font-weight: 700; padding: 1rem; border-radius: 0.75rem; cursor: pointer; }
+        .btn-dark:hover { background: #334155; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden-el { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="start-screen" class="panel">
+            <a href="rozcestnik-mocninne.html" class="back">← Rozcestník</a>
+            <h1>Matematický kvíz: Mocninné funkce</h1>
+            <p class="intro">
+                Kombinace matematiky a francouzštiny (CLIL).<br>
+                <span class="note">Test obsahuje 4 teoretické otázky a 6 úloh (hodnota mocniny, parita, asymptoty, průsečíky s osami a body grafu mocninných funkcí).</span>
+            </p>
+            <button onclick="startQuiz()" class="btn-primary">Spustit test</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="panel hidden">
+            <div class="q-head">
+                <div>
+                    <span id="progress-text">Otázka 1 / 10</span>
+                    <span id="type-tag" class="tag"></span>
+                </div>
+                <div class="right">
+                    <span id="lang-tag" class="tag"></span>
+                    <div id="score-text">Body: 0</div>
+                </div>
+            </div>
+
+            <div id="question-container">
+                <div class="q-row">
+                    <h2 id="question-title" class="q-title">Načítání...</h2>
+                    <button id="translate-btn" onclick="toggleTranslation()">🔄 Přeložit / Traduire</button>
+                </div>
+
+                <div id="options-grid"></div>
+
+                <div id="feedback-area" class="feedback hidden">
+                    <p id="feedback-status" class="fb-status"></p>
+                    <p id="feedback-explanation"></p>
+                </div>
+            </div>
+
+            <div class="q-foot">
+                <button id="hint-btn" onclick="showHint()">💡 Nápověda</button>
+                <div id="hint-box" class="hidden"></div>
+                <button id="next-btn" onclick="nextQuestion()" class="hidden">Další otázka</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden">
+            <div class="panel">
+                <h2>Tvé výsledky</h2>
+                <div class="score-row">
+                    <div id="final-score">0%</div>
+                    <div id="final-grade">Známka: -</div>
+                </div>
+                <h3>⭐ Analýza tvého výkonu</h3>
+                <div id="ai-analysis"></div>
+                <button onclick="restartQuiz()" class="btn-dark">Zkusit test znovu</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+const TOTAL_QUESTIONS = 10;
+const N_THEORY = 4;
+const N_MATH = 6;
+
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function randChoice(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function fmt(x) {
+    if (typeof x !== 'number') return x;
+    if (Number.isInteger(x)) return x.toString();
+    return x.toFixed(2).replace(/\.?0+$/, '').replace('.', '{,}');
+}
+function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+// ======== TEORETICKE OTAZKY ========
+const theoryPool = [
+    {
+        "id": "t1",
+        "type": "concept",
+        "cs": {
+            "q": "Jaký je definiční obor funkce $y=x^{-4}$?",
+            "o": [
+                "$\\mathbb R\\setminus\\{0\\}$",
+                "$\\mathbb R$",
+                "$(0;\\infty)$",
+                "$\\langle0;\\infty)$"
+            ],
+            "h": "Zapiš mocninu se záporným exponentem jako zlomek.",
+            "e": "Platí $x^{-4}=\\frac1{x^4}$ a ve jmenovateli nesmí být nula. Definičním oborem je tedy $\\mathbb R\\setminus\\{0\\}$. Interval $(0;\\infty)$ je obor hodnot této funkce.",
+            "a": "$\\mathbb R\\setminus\\{0\\}$"
+        },
+        "fr": {
+            "q": "Quel est l'ensemble de définition de la fonction $y=x^{-4}$ ?",
+            "o": [
+                "$\\mathbb R\\setminus\\{0\\}$",
+                "$\\mathbb R$",
+                "$(0;\\infty)$",
+                "$\\langle0;\\infty)$"
+            ],
+            "h": "Écris la puissance d'exposant négatif sous forme de fraction.",
+            "e": "On a $x^{-4}=\\frac1{x^4}$ et le dénominateur ne doit pas être nul. L'ensemble de définition est donc $\\mathbb R\\setminus\\{0\\}$. L'intervalle $(0;\\infty)$ est l'ensemble image de cette fonction.",
+            "a": "$\\mathbb R\\setminus\\{0\\}$"
+        }
+    },
+    {
+        "id": "t2",
+        "type": "concept",
+        "cs": {
+            "q": "Kterými body prochází graf každé mocninné funkce $y=x^k$ se sudým přirozeným exponentem $k$?",
+            "o": [
+                "$[-1;1]$, $[0;0]$, $[1;1]$",
+                "$[-1;-1]$, $[0;0]$, $[1;1]$",
+                "$[-1;1]$, $[1;1]$",
+                "$[0;1]$, $[1;1]$, $[-1;1]$"
+            ],
+            "h": "Dosaď $x=-1$, $x=0$ a $x=1$.",
+            "e": "Pro sudé $k$ je $(-1)^k=1$, $0^k=0$ a $1^k=1$. Graf tedy prochází body $[-1;1]$, $[0;0]$ a $[1;1]$. Body $[-1;-1]$, $[0;0]$, $[1;1]$ patří k lichému exponentu.",
+            "a": "$[-1;1]$, $[0;0]$, $[1;1]$"
+        },
+        "fr": {
+            "q": "Par quels points passe la courbe de toute fonction puissance $y=x^k$ d'exposant $k$ pair (entier naturel non nul) ?",
+            "o": [
+                "$[-1;1]$, $[0;0]$, $[1;1]$",
+                "$[-1;-1]$, $[0;0]$, $[1;1]$",
+                "$[-1;1]$, $[1;1]$",
+                "$[0;1]$, $[1;1]$, $[-1;1]$"
+            ],
+            "h": "Remplace $x$ par $-1$, $0$ et $1$.",
+            "e": "Pour $k$ pair, on a $(-1)^k=1$, $0^k=0$ et $1^k=1$. La courbe passe donc par les points $[-1;1]$, $[0;0]$ et $[1;1]$. Les points $[-1;-1]$, $[0;0]$, $[1;1]$ correspondent à un exposant impair.",
+            "a": "$[-1;1]$, $[0;0]$, $[1;1]$"
+        }
+    },
+    {
+        "id": "t3",
+        "type": "concept",
+        "cs": {
+            "q": "Jakou paritu má funkce $y=x^{-3}$?",
+            "o": [
+                "lichá",
+                "sudá",
+                "není sudá ani lichá",
+                "je sudá i lichá"
+            ],
+            "h": "Souvislost parity funkce a exponentu.",
+            "e": "Exponent $-3$ je lichý, a proto je funkce lichá: $(-x)^{-3}=\\frac1{(-x)^3}=-\\frac1{x^3}=-x^{-3}$. Graf je souměrný podle počátku.",
+            "a": "lichá"
+        },
+        "fr": {
+            "q": "Quelle est la parité de la fonction $y=x^{-3}$ ?",
+            "o": [
+                "impaire",
+                "paire",
+                "ni paire ni impaire",
+                "à la fois paire et impaire"
+            ],
+            "h": "Pense au lien entre la parité de la fonction et celle de l'exposant.",
+            "e": "L'exposant $-3$ est impair, donc la fonction est impaire : $(-x)^{-3}=\\frac1{(-x)^3}=-\\frac1{x^3}=-x^{-3}$. Sa courbe est symétrique par rapport à l'origine.",
+            "a": "impaire"
+        }
+    },
+    {
+        "id": "t4",
+        "type": "concept",
+        "cs": {
+            "q": "Jaký je obor hodnot funkce $y=x^{-2}$?",
+            "o": [
+                "$(0;\\infty)$",
+                "$\\langle0;\\infty)$",
+                "$\\mathbb R\\setminus\\{0\\}$",
+                "$\\mathbb R$"
+            ],
+            "h": "Může být $\\frac1{x^2}$ záporné? Může být rovno nule?",
+            "e": "Pro každé $x\\neq0$ je $x^{-2}=\\frac1{x^2}\\gt0$ a hodnoty se k nule libovolně blíží, ale nuly nenabudou. Obor hodnot je $(0;\\infty)$; nula do něj nepatří.",
+            "a": "$(0;\\infty)$"
+        },
+        "fr": {
+            "q": "Quel est l'ensemble image de la fonction $y=x^{-2}$ ?",
+            "o": [
+                "$(0;\\infty)$",
+                "$\\langle0;\\infty)$",
+                "$\\mathbb R\\setminus\\{0\\}$",
+                "$\\mathbb R$"
+            ],
+            "h": "$\\frac1{x^2}$ peut-il être négatif ? Peut-il être nul ?",
+            "e": "Pour tout $x\\neq0$, $x^{-2}=\\frac1{x^2}\\gt0$ ; les valeurs s'approchent autant qu'on veut de zéro, mais ne l'atteignent pas. L'ensemble image est $(0;\\infty)$ ; zéro n'en fait pas partie.",
+            "a": "$(0;\\infty)$"
+        }
+    },
+    {
+        "id": "t5",
+        "type": "concept",
+        "cs": {
+            "q": "Co je mocninná funkce $y=x^0$?",
+            "o": [
+                "konstantní funkce $y=1$ s definičním oborem $\\mathbb R\\setminus\\{0\\}$",
+                "konstantní funkce $y=1$ s definičním oborem $\\mathbb R$",
+                "konstantní funkce $y=0$",
+                "lineární funkce $y=x$"
+            ],
+            "h": "Čemu se rovná $x^0$ a je definováno $0^0$?",
+            "e": "Pro $x\\neq0$ je $x^0=1$, výraz $0^0$ však není definován. Jde tedy o konstantní funkci $y=1$ s definičním oborem $\\mathbb R\\setminus\\{0\\}$; grafem je přímka $y=1$ bez bodu $[0;1]$.",
+            "a": "konstantní funkce $y=1$ s definičním oborem $\\mathbb R\\setminus\\{0\\}$"
+        },
+        "fr": {
+            "q": "Qu'est-ce que la fonction puissance $y=x^0$ ?",
+            "o": [
+                "la fonction constante $y=1$ d'ensemble de définition $\\mathbb R\\setminus\\{0\\}$",
+                "la fonction constante $y=1$ d'ensemble de définition $\\mathbb R$",
+                "la fonction constante $y=0$",
+                "la fonction linéaire $y=x$"
+            ],
+            "h": "À quoi est égal $x^0$ ? L'expression $0^0$ est-elle définie ?",
+            "e": "Pour $x\\neq0$, on a $x^0=1$, mais l'expression $0^0$ n'est pas définie. C'est donc la fonction constante $y=1$ d'ensemble de définition $\\mathbb R\\setminus\\{0\\}$ ; sa courbe est la droite $y=1$ privée du point $[0;1]$.",
+            "a": "la fonction constante $y=1$ d'ensemble de définition $\\mathbb R\\setminus\\{0\\}$"
+        }
+    },
+    {
+        "id": "t6",
+        "type": "concept",
+        "cs": {
+            "q": "Jak vznikne graf funkce $y=(x+3)^4-2$ z grafu funkce $y=x^4$?",
+            "o": [
+                "posunutím o $3$ doleva a o $2$ dolů",
+                "posunutím o $3$ doprava a o $2$ dolů",
+                "posunutím o $3$ doleva a o $2$ nahoru",
+                "posunutím o $2$ doleva a o $3$ dolů"
+            ],
+            "h": "Zapiš předpis ve tvaru $y=(x-m)^k+n$.",
+            "e": "Platí $x+3=x-(-3)$, tedy $m=-3$, a $n=-2$. Graf se posune o $3$ ve směru osy $x$ doleva a o $2$ ve směru osy $y$ dolů; bod $[0;0]$ přejde do bodu $[-3;-2]$.",
+            "a": "posunutím o $3$ doleva a o $2$ dolů"
+        },
+        "fr": {
+            "q": "Comment obtient-on la courbe de la fonction $y=(x+3)^4-2$ à partir de celle de $y=x^4$ ?",
+            "o": [
+                "par une translation de $3$ vers la gauche et de $2$ vers le bas",
+                "par une translation de $3$ vers la droite et de $2$ vers le bas",
+                "par une translation de $3$ vers la gauche et de $2$ vers le haut",
+                "par une translation de $2$ vers la gauche et de $3$ vers le bas"
+            ],
+            "h": "Écris l'expression sous la forme $y=(x-m)^k+n$.",
+            "e": "On a $x+3=x-(-3)$, donc $m=-3$, et $n=-2$. La courbe est translatée de $3$ vers la gauche et de $2$ vers le bas ; le point $[0;0]$ devient le point $[-3;-2]$.",
+            "a": "par une translation de $3$ vers la gauche et de $2$ vers le bas"
+        }
+    },
+    {
+        "id": "t7",
+        "type": "concept",
+        "cs": {
+            "q": "Je funkce $y=x^{-1}$ klesající na celém svém definičním oboru?",
+            "o": [
+                "ne, je klesající jen na každém z intervalů $(-\\infty;0)$ a $(0;\\infty)$",
+                "ano, je klesající na $\\mathbb R\\setminus\\{0\\}$",
+                "ne, je rostoucí",
+                "ano, protože je lichá"
+            ],
+            "h": "Porovnej hodnoty v bodech $-1$ a $1$.",
+            "e": "Platí $-1\\lt1$, ale $(-1)^{-1}=-1\\lt1^{-1}=1$, takže funkce na celém definičním oboru klesající není. Klesající je na každém z intervalů $(-\\infty;0)$ a $(0;\\infty)$ zvlášť.",
+            "a": "ne, je klesající jen na každém z intervalů $(-\\infty;0)$ a $(0;\\infty)$"
+        },
+        "fr": {
+            "q": "La fonction $y=x^{-1}$ est-elle décroissante sur tout son ensemble de définition ?",
+            "o": [
+                "non, elle est décroissante seulement sur chacun des intervalles $(-\\infty;0)$ et $(0;\\infty)$",
+                "oui, elle est décroissante sur $\\mathbb R\\setminus\\{0\\}$",
+                "non, elle est croissante",
+                "oui, car elle est impaire"
+            ],
+            "h": "Compare les valeurs en $-1$ et en $1$.",
+            "e": "On a $-1\\lt1$, mais $(-1)^{-1}=-1\\lt1^{-1}=1$ : la fonction n'est donc pas décroissante sur tout son ensemble de définition. Elle est décroissante sur chacun des intervalles $(-\\infty;0)$ et $(0;\\infty)$ séparément.",
+            "a": "non, elle est décroissante seulement sur chacun des intervalles $(-\\infty;0)$ et $(0;\\infty)$"
+        }
+    },
+    {
+        "id": "t8",
+        "type": "concept",
+        "cs": {
+            "q": "Kolik reálných řešení má rovnice $t^4=81$?",
+            "o": [
+                "dvě",
+                "jedno",
+                "žádné",
+                "čtyři"
+            ],
+            "h": "Exponent je sudý; uvaž i záporné číslo.",
+            "e": "Platí $3^4=81$ i $(-3)^4=81$. Rovnice se sudým exponentem a kladnou pravou stranou má dvě reálná řešení, $t=3$ a $t=-3$.",
+            "a": "dvě"
+        },
+        "fr": {
+            "q": "Combien de solutions réelles l'équation $t^4=81$ a-t-elle ?",
+            "o": [
+                "deux",
+                "une",
+                "aucune",
+                "quatre"
+            ],
+            "h": "L'exposant est pair ; pense aussi à un nombre négatif.",
+            "e": "On a $3^4=81$ et $(-3)^4=81$. Une équation d'exposant pair dont le second membre est strictement positif a deux solutions réelles, $t=3$ et $t=-3$.",
+            "a": "deux"
+        }
+    }
+];
+
+// ======== VYPOCETNI ULOHY ========
+function gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ [a, b] = [b, a % b]; } return a || 1; }
+function fr(p, q){ if (q < 0){ p = -p; q = -q; } const g = gcd(p, q); return [p / g, q / g]; }
+function frTex(f){ const [p, q] = f; if (q === 1) return String(p); return (p < 0 ? '-' : '') + '\\frac{' + Math.abs(p) + '}{' + q + '}'; }
+function frEq(a, b){ return a[0] === b[0] && a[1] === b[1]; }
+function powFr(base, k){
+    // base = [p, q], k celé, base != 0 pro k <= 0
+    let [p, q] = base;
+    if (k < 0){ [p, q] = [q, p]; k = -k; }
+    return fr(Math.pow(p, k), Math.pow(q, k));
+}
+function baseTex(b){ return b[1] === 1 ? String(b[0]) : (b[0] < 0 ? '-' : '') + '\\frac{' + Math.abs(b[0]) + '}{' + b[1] + '}'; }
+function parBase(b){ return (b[0] < 0 || b[1] !== 1) ? '\\left(' + baseTex(b) + '\\right)' : baseTex(b); }
+function powTex(k){ return k === 1 ? 'x' : 'x^{' + k + '}'; }
+function uniqueOptions(correct, cands, fallback){
+    const set = new Set([correct]);
+    cands.forEach(x => { if (x && set.size < 4) set.add(x); });
+    let k = 1;
+    while (set.size < 4){ set.add(fallback(k)); k++; }
+    return [...set];
+}
+function lin(m){ return m === 0 ? 'x' : (m > 0 ? 'x-' + m : 'x+' + (-m)); }
+function shiftRule(s, m, k, n){
+    let r = (s < 0 ? '-' : '') + (m === 0 ? 'x' : '(' + lin(m) + ')') + '^{' + k + '}';
+    if (n > 0) r += '+' + n; else if (n < 0) r += '-' + (-n);
+    return r;
+}
+
+const M2_OPTS_CS = ['sudá', 'lichá', 'není sudá ani lichá', 'je sudá i lichá zároveň'];
+const M2_OPTS_FR = ['paire', 'impaire', 'ni paire ni impaire', 'à la fois paire et impaire'];
+const M6_OPTS_CS = ['ano', 'ne', 'nelze rozhodnout bez obrázku', 'záleží jen na znaménku exponentu'];
+const M6_OPTS_FR = ['oui', 'non', 'impossible à décider sans figure', 'cela dépend seulement du signe de l\'exposant'];
+
+const M1_CASES = [[[-2, 1], 3], [[3, 1], 2], [[-3, 1], 3], [[2, 1], -3], [[-2, 1], -2], [[-2, 1], -3], [[1, 2], -2], [[-1, 1], 5],
+                  [[-1, 1], 4], [[3, 1], -2], [[5, 1], -2], [[1, 2], 3], [[-1, 2], -3], [[2, 1], 5], [[-2, 1], 4], [[4, 1], -1]];
+
+const mathPool = [
+    { id: 'm1', type: 'math',
+        cs: { q: "Urči hodnotu funkce $f: y={P}$ v bodě $x={X}$.",
+              h: "Záporný exponent znamená převrácenou hodnotu: x na minus k je 1 lomeno x na k.",
+              e: "{eCs}" },
+        fr: { q: "Détermine l'image de $x={X}$ par la fonction $f: y={P}$.",
+              h: "Un exposant négatif donne l'inverse : x puissance moins k vaut 1 sur x puissance k.",
+              e: "{eFr}" },
+        params: () => {
+            const [b, k] = randChoice(M1_CASES);
+            const v = powFr(b, k);
+            let chain = 'f\\left(' + baseTex(b) + '\\right)=' + parBase(b) + '^{' + k + '}';
+            if (k < 0) chain += '=\\dfrac{1}{' + parBase(b) + '^{' + (-k) + '}}';
+            chain += '=' + frTex(v);
+            const eCs = 'Dosadíme: $' + chain + '$.' + (b[0] < 0 ? ' Záporný základ s ' + (Math.abs(k) % 2 ? 'lichým exponentem dává záporný výsledek.' : 'sudým exponentem dává kladný výsledek.') : '');
+            const eFr = 'On remplace : $' + chain + '$.' + (b[0] < 0 ? ' Une base négative avec un exposant ' + (Math.abs(k) % 2 ? 'impair donne un résultat négatif.' : 'pair donne un résultat positif.') : '');
+            return { P: powTex(k), X: baseTex(b), b, k, v, eCs, eFr };
+        },
+        solve: (p) => ({ correct: '$' + frTex(p.v) + '$' }),
+        wrongOptions: (p, sol) => uniqueOptions(sol.correct, [
+            '$' + frTex([-p.v[0], p.v[1]]) + '$',
+            '$' + frTex(fr(p.v[1] * Math.sign(p.v[0]), Math.abs(p.v[0]))) + '$',
+            '$' + frTex(fr(p.b[0] * p.k, p.b[1])) + '$'
+        ], j => '$' + frTex(fr(p.v[0] + j * p.v[1], p.v[1])) + '$') },
+
+    { id: 'm2', type: 'math', category: true,
+        cs: { q: "Jakou paritu má funkce $y={R}$?",
+              h: "Porovnej f(−x) s f(x) a s −f(x), nebo si představ graf a jeho souměrnost.",
+              e: "{expl}" },
+        fr: { q: "Quelle est la parité de la fonction $y={R}$ ?",
+              h: "Compare f(−x) avec f(x) et avec −f(x), ou imagine la courbe et sa symétrie.",
+              e: "{expl}" },
+        params: () => {
+            const kind = randInt(0, 2);
+            let R, eCs, eFr;
+            if (kind === 0){
+                const k = randChoice([2, 4, 6, -2, -4]), n = randChoice([0, 0, -3, -1, 2, 5]);
+                R = shiftRule(1, 0, k, n);
+                eCs = 'Exponent $' + k + '$ je sudý, a proto $(-x)^{' + k + '}=x^{' + k + '}$.' + (n ? ' Přičtení konstanty $' + n + '$ souměrnost podle osy $y$ nezmění (graf se jen posune ve směru osy $y$).' : '') + ' Funkce je sudá.';
+                eFr = 'L\'exposant $' + k + '$ est pair, donc $(-x)^{' + k + '}=x^{' + k + '}$.' + (n ? ' L\'ajout de la constante $' + n + '$ ne change pas la symétrie par rapport à l\'axe des ordonnées (la courbe est seulement translatée verticalement).' : '') + ' La fonction est paire.';
+            } else if (kind === 1){
+                const k = randChoice([3, 5, -1, -3, -5]), s = randChoice([1, -1]);
+                R = shiftRule(s, 0, k, 0);
+                eCs = 'Exponent $' + k + '$ je lichý, a proto $(-x)^{' + k + '}=-x^{' + k + '}$.' + (s < 0 ? ' Násobení číslem $-1$ lichost nezmění.' : '') + ' Graf je souměrný podle počátku, funkce je lichá.';
+                eFr = 'L\'exposant $' + k + '$ est impair, donc $(-x)^{' + k + '}=-x^{' + k + '}$.' + (s < 0 ? ' La multiplication par $-1$ ne change pas l\'imparité.' : '') + ' La courbe est symétrique par rapport à l\'origine, la fonction est impaire.';
+            } else {
+                if (Math.random() < 0.5){
+                    const k = randChoice([2, 3, 4, -2, -3]), m = randChoice([-3, -2, -1, 1, 2, 3]);
+                    R = shiftRule(1, m, k, 0);
+                    const ax = m > 0 ? 'doprava' : 'doleva', axf = m > 0 ? 'vers la droite' : 'vers la gauche';
+                    eCs = 'Graf vznikne posunutím grafu $y=x^{' + k + '}$ o $' + Math.abs(m) + '$ ' + ax + '. Posunutý graf není souměrný podle osy $y$ ani podle počátku, funkce tedy není sudá ani lichá.';
+                    eFr = 'La courbe est celle de $y=x^{' + k + '}$ translatée de $' + Math.abs(m) + '$ ' + axf + '. Elle n\'est symétrique ni par rapport à l\'axe des ordonnées ni par rapport à l\'origine : la fonction n\'est ni paire ni impaire.';
+                } else {
+                    const k = randChoice([3, 5, -1, -3]), n = randChoice([-4, -2, -1, 1, 2, 3]);
+                    R = shiftRule(1, 0, k, n);
+                    eCs = 'Funkce $y=x^{' + k + '}$ je lichá, ale po přičtení konstanty $' + n + '$ graf není souměrný podle počátku (bod $[0;' + n + ']$ není počátek). Například pro $x=1$ a $x=-1$ vycházejí hodnoty $1+' + (n < 0 ? '(' + n + ')' : n) + '$ a $-1+' + (n < 0 ? '(' + n + ')' : n) + '$, které nejsou stejné ani opačné. Funkce není sudá ani lichá.';
+                    eFr = 'La fonction $y=x^{' + k + '}$ est impaire, mais après l\'ajout de la constante $' + n + '$, la courbe n\'est plus symétrique par rapport à l\'origine. Par exemple, pour $x=1$ et $x=-1$, on obtient $1+' + (n < 0 ? '(' + n + ')' : n) + '$ et $-1+' + (n < 0 ? '(' + n + ')' : n) + '$, qui ne sont ni égaux ni opposés. La fonction n\'est ni paire ni impaire.';
+                }
+            }
+            return { R, kind, eCs, eFr };
+        },
+        solve: (p) => ({ idx: p.kind, explCs: p.eCs, explFr: p.eFr }),
+        optionsCs: M2_OPTS_CS, optionsFr: M2_OPTS_FR },
+
+    { id: 'm3', type: 'math',
+        cs: { q: "Urči asymptoty grafu funkce $y={R}$.",
+              h: "Graf vznikne posunutím grafu y = x na záporný exponent, jehož asymptotami jsou osy.",
+              e: "{eCs}" },
+        fr: { q: "Détermine les asymptotes de la courbe de la fonction $y={R}$.",
+              h: "La courbe est celle de y = x puissance un exposant négatif, translatée ; ses asymptotes de départ sont les axes.",
+              e: "{eFr}" },
+        params: () => {
+            let m, n;
+            do { m = randChoice([-4, -3, -2, -1, 1, 2, 3, 4]); n = randChoice([-4, -3, -2, -1, 1, 2, 3, 4]); } while (Math.abs(m) === Math.abs(n));
+            const k = randChoice([-1, -2, -3, -4]);
+            const R = shiftRule(1, m, k, n);
+            const eCs = 'V tvaru $y=(x-m)^{' + k + '}+n$ je $m=' + m + '$ a $n=' + n + '$. Asymptoty $x=0$ a $y=0$ grafu $y=x^{' + k + '}$ se posunou spolu s grafem: $x=' + m + '$ a $y=' + n + '$.';
+            const eFr = 'Sous la forme $y=(x-m)^{' + k + '}+n$, on a $m=' + m + '$ et $n=' + n + '$. Les asymptotes $x=0$ et $y=0$ de la courbe de $y=x^{' + k + '}$ sont translatées avec elle : $x=' + m + '$ et $y=' + n + '$.';
+            return { R, m, n, eCs, eFr };
+        },
+        solve: (p) => ({ correct: '$x=' + p.m + '$, $y=' + p.n + '$' }),
+        wrongOptions: (p, sol) => uniqueOptions(sol.correct, [
+            '$x=' + (-p.m) + '$, $y=' + p.n + '$',
+            '$x=' + p.n + '$, $y=' + p.m + '$',
+            '$x=' + p.m + '$, $y=' + (-p.n) + '$'
+        ], j => '$x=' + (p.m + j) + '$, $y=' + p.n + '$') },
+
+    { id: 'm4', type: 'math',
+        cs: { q: "Urči průsečík grafu funkce $y={R}$ s osou $y$.",
+              h: "Do předpisu dosaď x = 0.",
+              e: "{eCs}" },
+        fr: { q: "Détermine le point d'intersection de la courbe de la fonction $y={R}$ avec l'axe des ordonnées.",
+              h: "Remplace x par 0 dans l'expression.",
+              e: "{eFr}" },
+        params: () => {
+            const k = randChoice([2, 3, 4]);
+            const m = randChoice(k === 4 ? [-2, -1, 1, 2] : [-3, -2, -1, 1, 2, 3]);
+            const n = randChoice([-6, -4, -3, -1, 1, 2, 5]);
+            const s = randChoice([1, 1, -1]);
+            const R = shiftRule(s, m, k, n);
+            const v = s * Math.pow(-m, k) + n;
+            const calc = 'y=' + (s < 0 ? '-' : '') + '(0' + (m > 0 ? '-' + m : '+' + (-m)) + ')^{' + k + '}' + (n > 0 ? '+' + n : '-' + (-n)) + '=' + (s < 0 ? '-' : '') + (Math.pow(-m, k) < 0 ? '(' + Math.pow(-m, k) + ')' : Math.pow(-m, k)) + (n > 0 ? '+' + n : '-' + (-n)) + '=' + v;
+            const eCs = 'Dosadíme $x=0$: $' + calc + '$. Průsečík je $P_y[0;' + v + ']$.';
+            const eFr = 'On remplace $x$ par $0$ : $' + calc + '$. Le point d\'intersection est $P_y[0;' + v + ']$.';
+            return { R, v, k, m, n, s, eCs, eFr };
+        },
+        solve: (p) => ({ correct: '$P_y[0;' + p.v + ']$' }),
+        wrongOptions: (p, sol) => uniqueOptions(sol.correct, [
+            '$P_y[0;' + (p.s * Math.pow(p.m, p.k) + p.n) + ']$',
+            '$P_y[0;' + (p.s * Math.pow(-p.m, p.k) - p.n) + ']$',
+            '$P_y[0;' + p.n + ']$',
+            '$P_y[0;' + (-p.v) + ']$'
+        ], j => '$P_y[0;' + (p.v + j) + ']$') },
+
+    { id: 'm5', type: 'math',
+        cs: { q: "Urči $x$-ové souřadnice průsečíků grafu funkce $y={R}$ s osou $x$.",
+              h: "Polož y = 0 a vyjádři mocninu závorky. Pozor: sudá mocnina dává dvě řešení.",
+              e: "{eCs}" },
+        fr: { q: "Détermine les abscisses des points d'intersection de la courbe de la fonction $y={R}$ avec l'axe des abscisses.",
+              h: "Pose y = 0 et isole la puissance de la parenthèse. Attention : une puissance paire donne deux solutions.",
+              e: "{eFr}" },
+        params: () => {
+            const k = randChoice([2, 3, 4, 3]);
+            const t = k === 4 ? randChoice([1, 2]) : randChoice([1, 2, 3]);
+            const c = Math.pow(t, k);
+            let m; do { m = randInt(-4, 4); } while (m === 0 || Math.abs(m) === t);
+            const R = shiftRule(1, m, k, -c);
+            const L = m === 0 ? 'x' : '(' + lin(m) + ')';
+            let sols, stepCs, stepFr;
+            if (k % 2){
+                sols = [m + t];
+                stepCs = L + '^{' + k + '}=' + c + '$, tedy $' + lin(m) + '=' + t + '$ a $x=' + (m + t) + '$. Lichá mocnina dává jediné řešení.';
+                stepFr = L + '^{' + k + '}=' + c + '$, donc $' + lin(m) + '=' + t + '$ et $x=' + (m + t) + '$. Une puissance impaire donne une seule solution.';
+            } else {
+                sols = [m - t, m + t];
+                stepCs = L + '^{' + k + '}=' + c + '$, tedy $' + lin(m) + '=' + t + '$ nebo $' + lin(m) + '=-' + t + '$, odkud $x_1=' + (m - t) + '$ a $x_2=' + (m + t) + '$.';
+                stepFr = L + '^{' + k + '}=' + c + '$, donc $' + lin(m) + '=' + t + '$ ou $' + lin(m) + '=-' + t + '$, d\'où $x_1=' + (m - t) + '$ et $x_2=' + (m + t) + '$.';
+            }
+            const eCs = 'Položíme $y=0$: $' + stepCs;
+            const eFr = 'On pose $y=0$ : $' + stepFr;
+            return { R, k, t, c, m, sols, eCs, eFr };
+        },
+        solve: (p) => ({ correct: p.sols.length === 1 ? '$x=' + p.sols[0] + '$' : '$x_1=' + p.sols[0] + '$, $x_2=' + p.sols[1] + '$' }),
+        wrongOptions: (p, sol) => {
+            const odd = p.sols.length === 1;
+            return uniqueOptions(sol.correct, odd ? [
+                '$x=' + (p.m - p.t) + '$',
+                '$x_1=' + (p.m - p.t) + '$, $x_2=' + (p.m + p.t) + '$',
+                '$x=' + (-p.m + p.t) + '$'
+            ] : [
+                '$x=' + (p.m + p.t) + '$',
+                '$x_1=' + (-p.m - p.t) + '$, $x_2=' + (-p.m + p.t) + '$',
+                '$x_1=' + (p.m - p.c) + '$, $x_2=' + (p.m + p.c) + '$'
+            ], j => '$x=' + (p.m + p.t + j) + '$');
+        } },
+
+    { id: 'm6', type: 'math', category: true,
+        cs: { q: "Leží bod $A{A}$ na grafu funkce $y={P}$?",
+              h: "Dosaď x-ovou souřadnici bodu do předpisu a porovnej výsledek s y-ovou souřadnicí.",
+              e: "{expl}" },
+        fr: { q: "Le point $A{A}$ appartient-il à la courbe de la fonction $y={P}$ ?",
+              h: "Remplace x par l'abscisse du point et compare le résultat avec son ordonnée.",
+              e: "{expl}" },
+        params: () => {
+            const k = randChoice([-3, -2, -1, 2, 3, 4, 5]);
+            const b = randChoice([[-2, 1], [-1, 1], [2, 1], [3, 1], [-3, 1], [1, 2], [-1, 2]].filter(x => !(Math.abs(k) >= 4 && Math.abs(x[0]) === 3)));
+            const v = powFr(b, k);
+            const onGraph = Math.random() < 0.5 || v[0] === 0;
+            let y = v;
+            if (!onGraph){ y = (Math.abs(k) % 2 === 0 || b[0] < 0) ? [-v[0], v[1]] : fr(v[1], v[0]); if (frEq(y, v)) y = fr(v[0] + v[1], v[1]); }
+            const valid = frEq(y, v);
+            const A = '\\left[' + baseTex(b) + ';' + frTex(y) + '\\right]';
+            const calc = parBase(b) + '^{' + k + '}=' + frTex(v);
+            const eCs = 'Dosadíme $x=' + baseTex(b) + '$: $' + calc + '$. ' + (valid ? 'Hodnota se rovná $y$-ové souřadnici bodu, bod na grafu leží. Odpověď je ano.' : 'Hodnota se liší od $y$-ové souřadnice $' + frTex(y) + '$, bod na grafu neleží. Odpověď je ne.');
+            const eFr = 'On remplace $x$ par $' + baseTex(b) + '$ : $' + calc + '$. ' + (valid ? 'Cette valeur est égale à l\'ordonnée du point, le point appartient à la courbe. La réponse est oui.' : 'Cette valeur est différente de l\'ordonnée $' + frTex(y) + '$, le point n\'appartient pas à la courbe. La réponse est non.');
+            return { A, P: powTex(k), valid, eCs, eFr };
+        },
+        solve: (p) => ({ idx: p.valid ? 0 : 1, explCs: p.eCs, explFr: p.eFr }),
+        optionsCs: M6_OPTS_CS, optionsFr: M6_OPTS_FR }
+];
+
+function fillTemplate(text, dict) {
+    return text.replace(/\{(\w+)\}/g, (_, k) => (typeof dict[k] === 'number' ? fmt(dict[k]) : dict[k]));
+}
+
+function prepareQuestion(template, lang) {
+    const other = lang === 'cs' ? 'fr' : 'cs';
+    let q = JSON.parse(JSON.stringify(template[lang]));
+    let tr = JSON.parse(JSON.stringify(template[other]));
+
+    if (template.type === 'math') {
+        const p = template.params();
+        const sol = template.solve(p);
+        if (template.category) {
+            const dictCs = Object.assign({}, p, { expl: sol.explCs });
+            const dictFr = Object.assign({}, p, { expl: sol.explFr });
+            const dict = { cs: dictCs, fr: dictFr };
+            const opts = { cs: template.optionsCs, fr: template.optionsFr };
+            q.q = fillTemplate(template[lang].q, dict[lang]);
+            q.e = fillTemplate(template[lang].e, dict[lang]);
+            q.o = [...opts[lang]];
+            q.a = opts[lang][sol.idx];
+            tr.q = fillTemplate(template[other].q, dict[other]);
+            tr.e = fillTemplate(template[other].e, dict[other]);
+            tr.o = [...opts[other]];
+            tr.a = opts[other][sol.idx];
+        } else {
+            const options = template.wrongOptions(p, sol);
+            const dictCs = Object.assign({}, p, sol, { eCs: p.eCs, eFr: p.eFr });
+            [q, tr].forEach(obj => {
+                obj.q = fillTemplate(obj.q, dictCs);
+                obj.e = fillTemplate(obj.e, dictCs);
+                obj.a = sol.correct;
+                obj.o = [...options];
+            });
+        }
+    }
+
+    // jedno sdilene promichani poradi moznosti pro obe jazykove verze
+    const order = shuffleArray([...Array(q.o.length).keys()]);
+    q.o = order.map(i => q.o[i]);
+    tr.o = order.map(i => tr.o[i]);
+
+    return Object.assign({}, q, { type: template.type, lang: lang, translation: tr, id: template.id });
+}
+
+function generateBalancedQuiz() {
+    const sTheory = shuffleArray([...theoryPool]);
+    const sMath = shuffleArray([...mathPool]);
+
+    const selected = [];
+    for (let i = 0; i < N_THEORY; i++) {
+        selected.push(prepareQuestion(sTheory[i % sTheory.length], i % 2 === 0 ? 'fr' : 'cs'));
+    }
+    for (let i = 0; i < N_MATH; i++) {
+        selected.push(prepareQuestion(sMath[i % sMath.length], i % 2 === 0 ? 'cs' : 'fr'));
+    }
+    return shuffleArray(selected);
+}
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let sessionQuestions = [];
+        let userAnswers = [];
+        let translationUsedCount = 0;
+        let hintUsedCount = 0;
+        let isTranslated = false;
+        let answeredIndex = null;
+        let answeredCorrect = null;
+
+        function typeset(nodes) {
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise(nodes).catch(err => console.warn('MathJax error:', err));
+            }
+        }
+
+        function startQuiz() {
+            sessionQuestions = generateBalancedQuiz();
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            translationUsedCount = 0;
+            hintUsedCount = 0;
+            document.getElementById('score-text').textContent = 'Body: 0';
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        function showQuestion() {
+            const q = sessionQuestions[currentQuestionIndex];
+            isTranslated = false;
+            answeredIndex = null;
+            answeredCorrect = null;
+
+            const transBtn = document.getElementById('translate-btn');
+            if (q.lang === 'cs') transBtn.classList.add('hidden-el');
+            else transBtn.classList.remove('hidden-el');
+
+            const lt = document.getElementById('lang-tag');
+            lt.textContent = q.lang === 'cs' ? '🇨🇿 CZ' : '🇫🇷 FR';
+            lt.className = 'tag ' + (q.lang === 'cs' ? 'tag-cs' : 'tag-fr');
+            document.getElementById('type-tag').textContent = q.type === 'math' ? 'Úloha' : 'Teorie';
+            document.getElementById('progress-text').textContent = `Otázka ${currentQuestionIndex + 1} / ${TOTAL_QUESTIONS}`;
+
+            document.getElementById('hint-box').classList.add('hidden');
+            document.getElementById('hint-btn').classList.remove('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('feedback-area').classList.add('hidden');
+
+            renderContent();
+        }
+
+        function renderContent() {
+            const q = sessionQuestions[currentQuestionIndex];
+            const data = isTranslated ? q.translation : q;
+
+            const title = document.getElementById('question-title');
+            title.innerHTML = data.q;
+            title.className = isTranslated ? 'q-title translated' : 'q-title';
+
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+            data.o.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn fade-in';
+                btn.innerHTML = opt;
+                btn.dataset.optText = opt;
+                btn.dataset.idx = idx;
+                if (answeredIndex !== null) {
+                    btn.disabled = true;
+                    if (opt === data.a) btn.classList.add('correct');
+                    else if (idx === answeredIndex) btn.classList.add('wrong');
+                } else {
+                    btn.onclick = () => checkAnswer(btn, idx);
+                }
+                grid.appendChild(btn);
+            });
+
+            if (!document.getElementById('hint-box').classList.contains('hidden')) {
+                document.getElementById('hint-box').innerHTML = data.h;
+            }
+            if (answeredIndex !== null) {
+                document.getElementById('feedback-explanation').innerHTML = data.e;
+            }
+
+            typeset([title, grid, document.getElementById('hint-box'), document.getElementById('feedback-explanation')]);
+        }
+
+        function toggleTranslation() {
+            if (!isTranslated) translationUsedCount++;
+            isTranslated = !isTranslated;
+            renderContent();
+        }
+
+        function showHint() {
+            hintUsedCount++;
+            const q = sessionQuestions[currentQuestionIndex];
+            const data = isTranslated ? q.translation : q;
+            const hb = document.getElementById('hint-box');
+            hb.innerHTML = data.h;
+            hb.classList.remove('hidden');
+            document.getElementById('hint-btn').classList.add('hidden');
+            typeset([hb]);
+        }
+
+        function checkAnswer(btn, idx) {
+            if (answeredIndex !== null) return;
+            const q = sessionQuestions[currentQuestionIndex];
+            const data = isTranslated ? q.translation : q;
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            const selected = data.o[idx];
+            const isCorrect = (selected === data.a);
+            answeredIndex = idx;
+            answeredCorrect = isCorrect;
+            if (isCorrect) { btn.classList.add('correct'); score++; }
+            else {
+                btn.classList.add('wrong');
+                allBtns.forEach(b => { if (b.dataset.optText === data.a) b.classList.add('correct'); });
+            }
+
+            const fs = document.getElementById('feedback-status');
+            fs.textContent = isCorrect ? 'Správně!' : 'Chyba';
+            fs.className = isCorrect ? 'fb-status ok' : 'fb-status bad';
+            document.getElementById('feedback-explanation').innerHTML = data.e;
+
+            const fa = document.getElementById('feedback-area');
+            fa.className = 'feedback fade-in ' + (isCorrect ? 'fb-ok' : 'fb-bad');
+
+            typeset([document.getElementById('feedback-explanation')]);
+
+            userAnswers.push({ type: q.type, correct: isCorrect, id: q.id });
+            document.getElementById('score-text').textContent = `Body: ${score}`;
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < TOTAL_QUESTIONS) showQuestion(); else finishQuiz();
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            const p = Math.round((score / TOTAL_QUESTIONS) * 100);
+            document.getElementById('final-score').textContent = `${p}%`;
+            document.getElementById('final-grade').textContent = `Známka: ${p >= 85 ? "1" : p >= 70 ? "2" : p >= 50 ? "3" : p >= 30 ? "4" : "5"}`;
+            generateOwnAnalysis(p);
+        }
+
+        function generateOwnAnalysis(percent) {
+            const stats = userAnswers.reduce((acc, curr) => {
+                acc[curr.type].total++;
+                if (curr.correct) acc[curr.type].correct++;
+                return acc;
+            }, { concept: { total: 0, correct: 0 }, math: { total: 0, correct: 0 } });
+
+            const theoryCorrect = stats.concept.correct;
+            const theoryTotal = stats.concept.total;
+            const mathCorrect = stats.math.correct;
+            const mathTotal = stats.math.total;
+            const theoryPercent = theoryTotal > 0 ? Math.round((theoryCorrect / theoryTotal) * 100) : 0;
+            const mathPercent = mathTotal > 0 ? Math.round((mathCorrect / mathTotal) * 100) : 0;
+
+            const wrongIds = userAnswers.filter(a => !a.correct).map(a => a.id);
+            const naturalWrong = wrongIds.some(id => ['t2', 't8', 'm1', 'm6'].includes(id));
+            const negativeWrong = wrongIds.some(id => ['t1', 't3', 't4', 't5', 't7', 'm2'].includes(id));
+            const shiftWrong = wrongIds.some(id => ['t6', 'm3', 'm4', 'm5'].includes(id));
+
+            let overallMsg, overallIcon;
+            if (percent >= 85) { overallMsg = "Výborně! Mocninné funkce s přirozeným, záporným i nulovým exponentem a posuny jejich grafů ovládáš jistě, a to i francouzsky."; overallIcon = "🏆"; }
+            else if (percent >= 70) { overallMsg = "Dobrá práce! Mocninné funkce zvládáš, ale ještě je co zlepšovat."; overallIcon = "💪"; }
+            else if (percent >= 50) { overallMsg = "Základní přehled máš, ale doporučuji si zopakovat vlastnosti funkcí podle sudého a lichého exponentu a posuny grafů."; overallIcon = "📚"; }
+            else { overallMsg = "Je potřeba více trénovat – začni tím, kterými body prochází grafy jednotlivých skupin mocninných funkcí a co znamená záporný exponent."; overallIcon = "🔍"; }
+
+            let strengths = [], weaknesses = [];
+            if (theoryPercent >= 70) strengths.push("Teorii zvládáš dobře – rozumíš definičnímu oboru, oboru hodnot, paritě i monotonii mocninných funkcí.");
+            else weaknesses.push("Teorie ti dělá potíže – zopakuj si tabulky vlastností pro sudý a lichý, kladný a záporný exponent.");
+            if (mathPercent >= 70) strengths.push("Výpočty (hodnoty mocnin, průsečíky s osami, asymptoty) ti jdou velmi dobře!");
+            else weaknesses.push("Ve výpočtech chybuješ – hlídej znaménka u záporného základu, převrácenou hodnotu u záporného exponentu a dvě řešení u sudé mocniny.");
+            if (naturalWrong) weaknesses.push("Chyby se objevily u mocninných funkcí s přirozeným exponentem a hodnot mocnin (část A).");
+            if (negativeWrong) weaknesses.push("Chyby se objevily u záporného a nulového exponentu a u parity (část B).");
+            if (shiftWrong) weaknesses.push("Chyby se objevily u posunutých grafů, asymptot a průsečíků s osami (část C).");
+            if (theoryPercent < 70 && mathPercent < 70) weaknesses.push("Celkově je potřeba zopakovat základní pojmy z této kapitoly.");
+
+            let recommendations = [];
+            if (weaknesses.length > 0) {
+                recommendations.push("Vyzkoušej si v teorii posuvníky pro exponent a pro posunutí grafu a sleduj, jak se mění vlastnosti; pak se vrať k řešeným úlohám.");
+            } else {
+                recommendations.push("Skvělá práce! Mocninné funkce máš zvládnuté – můžeš si test zopakovat s jinými zadáními a pak pokračovat kapitolou Inverzní funkce a funkce s odmocninou.");
+            }
+            if (percent < 50) recommendations.push("Doporučuji použít kartičky k procvičení pojmů a vlastností.");
+
+            let frenchMsg, frenchIcon;
+            if (translationUsedCount <= 1) { frenchMsg = "Skvěle rozumíš francouzským zadáním – překlad jsi použil/a jen výjimečně."; frenchIcon = "🇫🇷"; }
+            else if (translationUsedCount <= 3) { frenchMsg = "Francouzština ti dělá mírné potíže – zkus si zvykat na termíny jako exposant, ensemble image, paire, impaire, asymptote nebo translation."; frenchIcon = "📖"; }
+            else { frenchMsg = "Hodně jsi spoléhal/a na překlad. Zkus si nejprve přečíst francouzské zadání a teprve pak přeložit."; frenchIcon = "🔁"; }
+
+            const analysisItems = [
+                { icon: overallIcon, title: "Celkové hodnocení", desc: overallMsg },
+                { icon: "📊", title: "Teorie vs. úlohy", desc: `Teorie: ${theoryCorrect}/${theoryTotal} (${theoryPercent}%) – Úlohy: ${mathCorrect}/${mathTotal} (${mathPercent}%)` },
+                { icon: "🎯", title: "Silné stránky", desc: strengths.length ? strengths.join(" ") : "Zatím nejsou zřetelné – zaměř se na systematické procvičování." },
+                { icon: "⚠️", title: "Slabé stránky", desc: weaknesses.length ? weaknesses.join(" ") : "Žádné výrazné slabiny – skvělá práce!" },
+                { icon: "💡", title: "Doporučení", desc: recommendations.join(" ") },
+                { icon: frenchIcon, title: "Práce s francouzštinou", desc: `${frenchMsg} (překlad použit ${translationUsedCount}x)` },
+                { icon: "🧠", title: "Použití nápověd", desc: `Nápovědu jsi využil/a ${hintUsedCount}x. ${hintUsedCount > 3 ? "Zkus se více spolehnout na vlastní úvahu." : "Dobře, že jsi nápovědu používal/a uvážlivě."}` }
+            ];
+
+            document.getElementById('ai-analysis').innerHTML = analysisItems.map(item => `
+                <div class="an-item fade-in">
+                    <span class="an-icon">${item.icon}</span>
+                    <div>
+                        <h4>${item.title}</h4>
+                        <p>${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+            typeset([document.getElementById('ai-analysis')]);
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards: Mocninné funkce s celočíselným exponentem / Fonctions puissances d'exposant entier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<script>
+    window.MathJax = {
+        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+        svg: { scale: 0.85, fontCache: 'global' },
+        options: { enableMenu: false }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #292524; line-height: 1.6; }
+mjx-container[jax="SVG"] > svg { display: inline; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.hidden { display: none !important; }
+
+body { background: #f1f5f9; min-height: 100vh; display: flex; flex-direction: column; }
+header { background: #5b21b6; color: #fff; padding: 1.25rem 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+header .inner { max-width: 42rem; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+header a { color: #ddd6fe; font-size: 0.875rem; text-decoration: none; white-space: nowrap; }
+header a:hover { color: #fff; }
+header h1 { color: #fff !important; margin: 0; font-size: 1.35rem; font-weight: 700; text-align: center; }
+header .sub { margin: 0.2rem 0 0; color: #ede9fe; font-size: 0.85rem; text-align: center; }
+header .spacer { width: 4rem; }
+main { flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.25rem 1rem; }
+.lang-row { display: flex; gap: 1rem; margin-bottom: 1.75rem; }
+.lang-btn { padding: 0.5rem 1.1rem; background: #fff; border-radius: 9999px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); border: 2px solid transparent; color: #475569; font: inherit; font-weight: 600; cursor: pointer; }
+.lang-btn.active { border-color: #6d28d9; color: #6d28d9; font-weight: 700; }
+.card-wrap { width: 100%; max-width: 28rem; aspect-ratio: 4 / 3; perspective: 1000px; }
+.card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); border-radius: 1rem; }
+.card-flipped { transform: rotateY(180deg); }
+.card-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 1.75rem; border-radius: 1rem; text-align: center; overflow-y: auto; }
+.card-front { background: #fff; border: 4px solid #7c3aed; font-size: 1.2rem; font-weight: 600; color: #1e293b; }
+.card-back { background: #f5f3ff; border: 4px solid #10b981; font-size: 1.1rem; color: #334155; transform: rotateY(180deg); }
+.card-face p { margin: 0; max-width: 100%; }
+.hint { text-align: center; font-size: 0.75rem; color: #94a3b8; margin: 0.75rem 0 0; }
+.controls { margin-top: 1.75rem; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+.nav { display: flex; gap: 1rem; }
+.nav button { padding: 0.55rem 1.4rem; border: 0; border-radius: 0.5rem; color: #fff; font: inherit; cursor: pointer; }
+#prev { background: #1e293b; }
+#prev:disabled { opacity: 0.3; cursor: default; }
+#next { background: #6d28d9; font-weight: 700; }
+#counter { margin: 0; color: #64748b; font-family: ui-monospace, monospace; font-size: 0.875rem; }
+#shuffle { background: none; border: 0; color: #6d28d9; font: inherit; font-size: 0.875rem; cursor: pointer; }
+#shuffle:hover { text-decoration: underline; }
+footer { padding: 1.25rem; text-align: center; color: #94a3b8; font-size: 0.75rem; }
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="inner">
+            <a href="rozcestnik-mocninne.html">← Rozcestník</a>
+            <div>
+                <h1>Flashcards: Mocninné funkce</h1>
+                <p class="sub">Interaktivní porovnávání jazyků (synchronizované pořadí)</p>
+            </div>
+            <span class="spacer"></span>
+        </div>
+    </header>
+
+    <main>
+        <div class="lang-row">
+            <button id="lang-cs" class="lang-btn active">Čeština</button>
+            <button id="lang-fr" class="lang-btn">Français</button>
+        </div>
+
+        <div class="card-wrap">
+            <div id="card" class="card-inner">
+                <div class="card-face card-front"><p id="question-text">Načítání...</p></div>
+                <div class="card-face card-back"><p id="answer-text"></p></div>
+            </div>
+        </div>
+        <p class="hint">(klepnutím na kartičku ji otočíš)</p>
+
+        <div class="controls">
+            <div class="nav">
+                <button id="prev" disabled>← Předchozí</button>
+                <button id="next">Další →</button>
+            </div>
+            <p id="counter">Karta: 1 / 50</p>
+            <button id="shuffle">Nové zamíchání (reset)</button>
+        </div>
+    </main>
+
+    <footer>
+        © 2026 – Guide d'étude interactif - Matematika / Mathématiques · Fonctions puissances d'exposant entier
+    </footer>
+
+    <script>
+const rawData = {
+    "cs": [
+        {
+            "q": "Co je mocninná funkce s přirozeným exponentem?",
+            "a": "každá funkce daná předpisem $y=x^k$, kde $k$ je přirozené číslo"
+        },
+        {
+            "q": "Definiční obor funkce $y=x^k$, $k\\in\\mathbb N$?",
+            "a": "$\\mathbb R$"
+        },
+        {
+            "q": "Kterou funkci dostaneme pro $k=1$?",
+            "a": "lineární funkci $y=x$, grafem je přímka"
+        },
+        {
+            "q": "Kterou funkci dostaneme pro $k=2$?",
+            "a": "kvadratickou funkci $y=x^2$, grafem je parabola"
+        },
+        {
+            "q": "Je $y=2^x$ mocninná funkce?",
+            "a": "ne, proměnná je v exponentu (jde o exponenciální funkci)"
+        },
+        {
+            "q": "Kterými body prochází graf $y=x^k$ pro liché $k$?",
+            "a": "$[-1;-1]$, $[0;0]$, $[1;1]$"
+        },
+        {
+            "q": "Kterými body prochází graf $y=x^k$ pro sudé $k$?",
+            "a": "$[-1;1]$, $[0;0]$, $[1;1]$"
+        },
+        {
+            "q": "Ve kterých kvadrantech leží graf $y=x^5$?",
+            "a": "v I. a III. kvadrantu (a v počátku)"
+        },
+        {
+            "q": "Ve kterých kvadrantech leží graf $y=x^4$?",
+            "a": "v I. a II. kvadrantu (a v počátku)"
+        },
+        {
+            "q": "Podle čeho je souměrný graf $y=x^3$?",
+            "a": "podle počátku"
+        },
+        {
+            "q": "Podle čeho je souměrný graf $y=x^6$?",
+            "a": "podle osy $y$"
+        },
+        {
+            "q": "Je graf funkce $y=x^4$ parabola?",
+            "a": "ne, u počátku je plošší a pro $|x|\\gt1$ stoupá strměji"
+        },
+        {
+            "q": "Který graf je pro $0\\lt x\\lt1$ blíž k ose $x$: $y=x^3$, nebo $y=x^5$?",
+            "a": "$y=x^5$ (např. $0{,}8^5\\lt0{,}8^3$)"
+        },
+        {
+            "q": "Obor hodnot funkce $y=x^k$ pro liché $k$?",
+            "a": "$\\mathbb R$"
+        },
+        {
+            "q": "Obor hodnot funkce $y=x^k$ pro sudé $k$?",
+            "a": "$\\langle0;\\infty)$"
+        },
+        {
+            "q": "Monotonie funkce $y=x^k$ pro liché $k$?",
+            "a": "rostoucí na $\\mathbb R$"
+        },
+        {
+            "q": "Monotonie funkce $y=x^k$ pro sudé $k$?",
+            "a": "klesající na $(-\\infty;0\\rangle$, rostoucí na $\\langle0;\\infty)$"
+        },
+        {
+            "q": "Je funkce $y=x^4$ prostá?",
+            "a": "ne, např. $(-1)^4=1^4$"
+        },
+        {
+            "q": "Jaké extrémy má funkce $y=x^k$ pro sudé $k$?",
+            "a": "minimum v bodě $x=0$"
+        },
+        {
+            "q": "Je funkce $y=x^3$ omezená?",
+            "a": "není omezená shora ani zdola"
+        },
+        {
+            "q": "Co je mocninná funkce se záporným celočíselným exponentem?",
+            "a": "každá funkce daná předpisem $y=x^{-k}$, kde $k$ je přirozené číslo"
+        },
+        {
+            "q": "Definiční obor funkce $y=x^{-k}$?",
+            "a": "$\\mathbb R\\setminus\\{0\\}$"
+        },
+        {
+            "q": "Čemu se rovná $x^{-k}$?",
+            "a": "$\\dfrac1{x^k}$ (pro $x\\neq0$)"
+        },
+        {
+            "q": "Která známá funkce je $y=x^{-1}$?",
+            "a": "nepřímá úměrnost $y=\\frac1x$, grafem je hyperbola"
+        },
+        {
+            "q": "Vypočítej $2^{-3}$.",
+            "a": "$\\frac18$"
+        },
+        {
+            "q": "Vypočítej $\\left(\\frac12\\right)^{-4}$.",
+            "a": "$16$"
+        },
+        {
+            "q": "Kterými body prochází graf $y=x^{-k}$ pro liché $k$?",
+            "a": "$[-1;-1]$ a $[1;1]$"
+        },
+        {
+            "q": "Kterými body prochází graf $y=x^{-k}$ pro sudé $k$?",
+            "a": "$[-1;1]$ a $[1;1]$"
+        },
+        {
+            "q": "Které přímky jsou asymptotami grafu $y=x^{-k}$?",
+            "a": "souřadnicové osy $x$ a $y$"
+        },
+        {
+            "q": "Je graf funkce $y=x^{-2}$ hyperbola?",
+            "a": "ne, obě jeho části leží nad osou $x$"
+        },
+        {
+            "q": "Obor hodnot funkce $y=x^{-2}$?",
+            "a": "$(0;\\infty)$"
+        },
+        {
+            "q": "Obor hodnot funkce $y=x^{-3}$?",
+            "a": "$\\mathbb R\\setminus\\{0\\}$"
+        },
+        {
+            "q": "Je funkce $y=x^{-3}$ klesající na celém definičním oboru?",
+            "a": "ne, jen na každém z intervalů $(-\\infty;0)$ a $(0;\\infty)$"
+        },
+        {
+            "q": "Monotonie funkce $y=x^{-k}$ pro sudé $k$?",
+            "a": "rostoucí na $(-\\infty;0)$, klesající na $(0;\\infty)$"
+        },
+        {
+            "q": "Má funkce $y=x^{-2}$ minimum?",
+            "a": "ne; je zdola omezená, ale hodnoty $0$ nikdy nenabude"
+        },
+        {
+            "q": "Jak souvisí parita mocninné funkce s exponentem?",
+            "a": "sudý exponent – sudá funkce, lichý exponent – lichá funkce"
+        },
+        {
+            "q": "Co je mocninná funkce s nulovým exponentem?",
+            "a": "funkce $y=x^0$ s definičním oborem $\\mathbb R\\setminus\\{0\\}$, tedy konstantní funkce $y=1$ bez bodu $x=0$"
+        },
+        {
+            "q": "Proč nepatří $0$ do definičního oboru funkce $y=x^0$?",
+            "a": "výraz $0^0$ není definován"
+        },
+        {
+            "q": "Seřaď vzestupně $1{,}3^3$, $(-1{,}2)^3$, $0{,}5^3$.",
+            "a": "$(-1{,}2)^3\\lt0{,}5^3\\lt1{,}3^3$ ($y=x^3$ je rostoucí)"
+        },
+        {
+            "q": "Které číslo je větší: $(-1{,}5)^4$, nebo $1{,}2^4$?",
+            "a": "$(-1{,}5)^4$, protože $|-1{,}5|\\gt1{,}2$"
+        },
+        {
+            "q": "Seřaď vzestupně $2^{-3}$, $3^{-3}$, $0{,}5^{-3}$.",
+            "a": "$3^{-3}\\lt2^{-3}\\lt0{,}5^{-3}$"
+        },
+        {
+            "q": "Řešení nerovnice $x^2\\lt x^4$?",
+            "a": "$K=(-\\infty;-1)\\cup(1;\\infty)$"
+        },
+        {
+            "q": "Jak vznikne graf funkce $y=(x-m)^k+n$?",
+            "a": "posunutím grafu $y=x^k$ o $|m|$ ve směru osy $x$ a o $|n|$ ve směru osy $y$"
+        },
+        {
+            "q": "Jak se posune graf $y=x^3$ na graf $y=(x+1)^3-8$?",
+            "a": "o $1$ doleva a o $8$ dolů"
+        },
+        {
+            "q": "Asymptoty grafu funkce $y=(x+2)^{-2}-1$?",
+            "a": "$x=-2$ a $y=-1$"
+        },
+        {
+            "q": "Jak spolu souvisí grafy funkcí $y=f(x)$ a $y=-f(x)$?",
+            "a": "jsou souměrné podle osy $x$"
+        },
+        {
+            "q": "Průsečíky grafu $y=-(x-2)^4+1$ s osou $x$?",
+            "a": "$[1;0]$ a $[3;0]$"
+        },
+        {
+            "q": "Kolik reálných řešení má rovnice $t^4=16$?",
+            "a": "dvě: $t=2$ a $t=-2$"
+        },
+        {
+            "q": "Jak sestrojíme graf funkce $y=|f(x)|$?",
+            "a": "část grafu $f$ pod osou $x$ překlopíme podle osy $x$ nahoru"
+        },
+        {
+            "q": "Osvětlení $E=400\\cdot r^{-2}$. Jak se změní ve dvojnásobné vzdálenosti?",
+            "a": "klesne na čtvrtinu"
+        }
+    ],
+    "fr": [
+        {
+            "q": "Qu'est-ce qu'une fonction puissance d'exposant entier naturel non nul ?",
+            "a": "toute fonction définie par $y=x^k$, où $k$ est un entier naturel non nul"
+        },
+        {
+            "q": "Ensemble de définition de la fonction $y=x^k$, $k$ entier naturel non nul ?",
+            "a": "$\\mathbb R$"
+        },
+        {
+            "q": "Quelle fonction obtient-on pour $k=1$ ?",
+            "a": "la fonction linéaire $y=x$, sa courbe est une droite"
+        },
+        {
+            "q": "Quelle fonction obtient-on pour $k=2$ ?",
+            "a": "la fonction du second degré $y=x^2$, sa courbe est une parabole"
+        },
+        {
+            "q": "La fonction $y=2^x$ est-elle une fonction puissance ?",
+            "a": "non, la variable est dans l'exposant (c'est une fonction exponentielle)"
+        },
+        {
+            "q": "Par quels points passe la courbe de $y=x^k$ pour $k$ impair ?",
+            "a": "$[-1;-1]$, $[0;0]$, $[1;1]$"
+        },
+        {
+            "q": "Par quels points passe la courbe de $y=x^k$ pour $k$ pair ?",
+            "a": "$[-1;1]$, $[0;0]$, $[1;1]$"
+        },
+        {
+            "q": "Dans quels quadrants est située la courbe de $y=x^5$ ?",
+            "a": "dans les quadrants I et III (et elle passe par l'origine)"
+        },
+        {
+            "q": "Dans quels quadrants est située la courbe de $y=x^4$ ?",
+            "a": "dans les quadrants I et II (et elle passe par l'origine)"
+        },
+        {
+            "q": "Par rapport à quoi la courbe de $y=x^3$ est-elle symétrique ?",
+            "a": "par rapport à l'origine"
+        },
+        {
+            "q": "Par rapport à quoi la courbe de $y=x^6$ est-elle symétrique ?",
+            "a": "par rapport à l'axe des ordonnées"
+        },
+        {
+            "q": "La courbe de $y=x^4$ est-elle une parabole ?",
+            "a": "non, elle est plus aplatie près de l'origine et monte plus vite pour $|x|\\gt1$"
+        },
+        {
+            "q": "Quelle courbe est la plus proche de l'axe des abscisses pour $0\\lt x\\lt1$ : $y=x^3$ ou $y=x^5$ ?",
+            "a": "$y=x^5$ (par exemple $0{,}8^5\\lt0{,}8^3$)"
+        },
+        {
+            "q": "Ensemble image de la fonction $y=x^k$ pour $k$ impair ?",
+            "a": "$\\mathbb R$"
+        },
+        {
+            "q": "Ensemble image de la fonction $y=x^k$ pour $k$ pair ?",
+            "a": "$\\langle0;\\infty)$"
+        },
+        {
+            "q": "Sens de variation de la fonction $y=x^k$ pour $k$ impair ?",
+            "a": "croissante sur $\\mathbb R$"
+        },
+        {
+            "q": "Sens de variation de la fonction $y=x^k$ pour $k$ pair ?",
+            "a": "décroissante sur $(-\\infty;0\\rangle$, croissante sur $\\langle0;\\infty)$"
+        },
+        {
+            "q": "La fonction $y=x^4$ est-elle injective ?",
+            "a": "non, par exemple $(-1)^4=1^4$"
+        },
+        {
+            "q": "Quels extremums a la fonction $y=x^k$ pour $k$ pair ?",
+            "a": "un minimum en $x=0$"
+        },
+        {
+            "q": "La fonction $y=x^3$ est-elle bornée ?",
+            "a": "elle n'est ni majorée ni minorée"
+        },
+        {
+            "q": "Qu'est-ce qu'une fonction puissance d'exposant entier strictement négatif ?",
+            "a": "toute fonction définie par $y=x^{-k}$, où $k$ est un entier naturel non nul"
+        },
+        {
+            "q": "Ensemble de définition de la fonction $y=x^{-k}$ ?",
+            "a": "$\\mathbb R\\setminus\\{0\\}$"
+        },
+        {
+            "q": "À quoi est égal $x^{-k}$ ?",
+            "a": "$\\dfrac1{x^k}$ (pour $x\\neq0$)"
+        },
+        {
+            "q": "Quelle fonction connue est $y=x^{-1}$ ?",
+            "a": "la proportionnalité inverse $y=\\frac1x$ (fonction inverse), sa courbe est une hyperbole"
+        },
+        {
+            "q": "Calcule $2^{-3}$.",
+            "a": "$\\frac18$"
+        },
+        {
+            "q": "Calcule $\\left(\\frac12\\right)^{-4}$.",
+            "a": "$16$"
+        },
+        {
+            "q": "Par quels points passe la courbe de $y=x^{-k}$ pour $k$ impair ?",
+            "a": "$[-1;-1]$ et $[1;1]$"
+        },
+        {
+            "q": "Par quels points passe la courbe de $y=x^{-k}$ pour $k$ pair ?",
+            "a": "$[-1;1]$ et $[1;1]$"
+        },
+        {
+            "q": "Quelles droites sont les asymptotes de la courbe de $y=x^{-k}$ ?",
+            "a": "les deux axes du repère"
+        },
+        {
+            "q": "La courbe de $y=x^{-2}$ est-elle une hyperbole ?",
+            "a": "non, ses deux parties sont au-dessus de l'axe des abscisses"
+        },
+        {
+            "q": "Ensemble image de la fonction $y=x^{-2}$ ?",
+            "a": "$(0;\\infty)$"
+        },
+        {
+            "q": "Ensemble image de la fonction $y=x^{-3}$ ?",
+            "a": "$\\mathbb R\\setminus\\{0\\}$"
+        },
+        {
+            "q": "La fonction $y=x^{-3}$ est-elle décroissante sur tout son ensemble de définition ?",
+            "a": "non, seulement sur chacun des intervalles $(-\\infty;0)$ et $(0;\\infty)$"
+        },
+        {
+            "q": "Sens de variation de la fonction $y=x^{-k}$ pour $k$ pair ?",
+            "a": "croissante sur $(-\\infty;0)$, décroissante sur $(0;\\infty)$"
+        },
+        {
+            "q": "La fonction $y=x^{-2}$ a-t-elle un minimum ?",
+            "a": "non ; elle est minorée, mais n'atteint jamais la valeur $0$"
+        },
+        {
+            "q": "Quel lien y a-t-il entre la parité d'une fonction puissance et son exposant ?",
+            "a": "exposant pair – fonction paire, exposant impair – fonction impaire"
+        },
+        {
+            "q": "Qu'est-ce que la fonction puissance d'exposant nul ?",
+            "a": "la fonction $y=x^0$ d'ensemble de définition $\\mathbb R\\setminus\\{0\\}$, c'est-à-dire la fonction constante $y=1$ privée de $x=0$"
+        },
+        {
+            "q": "Pourquoi $0$ n'appartient-il pas à l'ensemble de définition de $y=x^0$ ?",
+            "a": "l'expression $0^0$ n'est pas définie"
+        },
+        {
+            "q": "Range dans l'ordre croissant $1{,}3^3$, $(-1{,}2)^3$, $0{,}5^3$.",
+            "a": "$(-1{,}2)^3\\lt0{,}5^3\\lt1{,}3^3$ ($y=x^3$ est croissante)"
+        },
+        {
+            "q": "Quel nombre est le plus grand : $(-1{,}5)^4$ ou $1{,}2^4$ ?",
+            "a": "$(-1{,}5)^4$, car $|-1{,}5|\\gt1{,}2$"
+        },
+        {
+            "q": "Range dans l'ordre croissant $2^{-3}$, $3^{-3}$, $0{,}5^{-3}$.",
+            "a": "$3^{-3}\\lt2^{-3}\\lt0{,}5^{-3}$"
+        },
+        {
+            "q": "Solutions de l'inéquation $x^2\\lt x^4$ ?",
+            "a": "$S=(-\\infty;-1)\\cup(1;\\infty)$"
+        },
+        {
+            "q": "Comment obtient-on la courbe de $y=(x-m)^k+n$ ?",
+            "a": "en translatant la courbe de $y=x^k$ de $|m|$ dans la direction de l'axe des abscisses et de $|n|$ dans celle de l'axe des ordonnées"
+        },
+        {
+            "q": "Comment la courbe de $y=x^3$ est-elle translatée pour obtenir $y=(x+1)^3-8$ ?",
+            "a": "de $1$ vers la gauche et de $8$ vers le bas"
+        },
+        {
+            "q": "Asymptotes de la courbe de $y=(x+2)^{-2}-1$ ?",
+            "a": "$x=-2$ et $y=-1$"
+        },
+        {
+            "q": "Quel lien y a-t-il entre les courbes de $y=f(x)$ et $y=-f(x)$ ?",
+            "a": "elles sont symétriques par rapport à l'axe des abscisses"
+        },
+        {
+            "q": "Points d'intersection de la courbe de $y=-(x-2)^4+1$ avec l'axe des abscisses ?",
+            "a": "$[1;0]$ et $[3;0]$"
+        },
+        {
+            "q": "Combien de solutions réelles l'équation $t^4=16$ a-t-elle ?",
+            "a": "deux : $t=2$ et $t=-2$"
+        },
+        {
+            "q": "Comment trace-t-on la courbe de $y=|f(x)|$ ?",
+            "a": "on replie vers le haut, par symétrie par rapport à l'axe des abscisses, la partie de la courbe de $f$ située au-dessous de cet axe"
+        },
+        {
+            "q": "Éclairement $E=400\\cdot r^{-2}$. Comment change-t-il à une distance double ?",
+            "a": "il est divisé par quatre"
+        }
+    ]
+};
+
+        let currentLang = 'cs';
+        let currentIndex = 0;
+        let order = [];
+
+        const card = document.getElementById('card');
+        const qText = document.getElementById('question-text');
+        const aText = document.getElementById('answer-text');
+        const counter = document.getElementById('counter');
+        const nextBtn = document.getElementById('next');
+        const prevBtn = document.getElementById('prev');
+        const btnCs = document.getElementById('lang-cs');
+        const btnFr = document.getElementById('lang-fr');
+        const shuffleBtn = document.getElementById('shuffle');
+
+        function generateOrder() {
+            let arr = Array.from({length: 50}, (_, i) => i);
+            let curr = arr.length, rand;
+            while (curr != 0) {
+                rand = Math.floor(Math.random() * curr);
+                curr--;
+                [arr[curr], arr[rand]] = [arr[rand], arr[curr]];
+            }
+            order = arr;
+            currentIndex = 0;
+            updateCard();
+        }
+
+        function updateCard() {
+            card.classList.remove('card-flipped');
+            const originalIndex = order[currentIndex];
+            const data = rawData[currentLang][originalIndex];
+            qText.innerHTML = data.q;
+            aText.innerHTML = data.a;
+            counter.textContent = `${currentLang === 'cs' ? 'Karta' : 'Carte'}: ${currentIndex + 1} / 50`;
+            prevBtn.disabled = currentIndex === 0;
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([qText, aText]).catch(err => console.warn('MathJax error:', err));
+            }
+        }
+
+        card.addEventListener('click', () => {
+            card.classList.toggle('card-flipped');
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % 50;
+            updateCard();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+            }
+        });
+
+        btnCs.addEventListener('click', () => {
+            currentLang = 'cs';
+            btnCs.classList.add('active');
+            btnFr.classList.remove('active');
+            updateCard();
+        });
+
+        btnFr.addEventListener('click', () => {
+            currentLang = 'fr';
+            btnFr.classList.add('active');
+            btnCs.classList.remove('active');
+            updateCard();
+        });
+
+        shuffleBtn.addEventListener('click', generateOrder);
+
+        generateOrder();
+    </script>
+
+</body>
+</html>

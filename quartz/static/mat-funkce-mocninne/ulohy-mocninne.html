@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fonctions puissances d'exposant entier — Exercices</title>
+<script>
+    window.MathJax = {
+        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+        svg: { scale: 0.85, fontCache: 'global' },
+        options: { enableMenu: false }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary: #7c3aed;
+        --secondary: #5b21b6;
+        --bg: #fafaf9;
+        --card: #ffffff;
+        --text: #1e293b;
+        --accent: #f5f3ff;
+        --translation: #64748b;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+    }
+    mjx-container[jax="SVG"] > svg { display: inline; }
+    mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .back-link { display: block; text-align: center; margin-bottom: 1rem; color: var(--translation); font-size: 0.9rem; text-decoration: none; }
+    .back-link:hover { color: var(--primary); }
+    h1 { text-align: center; color: var(--primary); font-size: 2.2rem; margin-bottom: 0.2rem; line-height: 1.2; }
+    .subtitle { text-align: center; color: #64748b; margin-bottom: 2.5rem; }
+    .exercise-card {
+        background: var(--card); border-radius: 12px; padding: 25px; margin-bottom: 25px;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); border: 1px solid #e2e8f0;
+    }
+    .exercise-header {
+        font-weight: 700; color: var(--primary); margin-bottom: 12px; font-size: 1.2rem;
+        border-bottom: 1px solid #f1f5f9; padding-bottom: 4px;
+    }
+    .exercise-body { margin-bottom: 18px; font-size: 1.05rem; }
+    .button-group { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .btn { border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.2s; }
+    .btn-translation { background: transparent; color: var(--translation); border: 1px solid var(--translation); }
+    .btn-translation:hover { background: var(--translation); color: #fff; }
+    .btn-solution { background: var(--primary); color: #fff; }
+    .btn-solution:hover { background: var(--secondary); }
+    .content-box { display: none; margin-top: 14px; padding: 15px; border-radius: 6px; font-size: 0.95rem; animation: fadeIn 0.3s ease-in; }
+    .translation-box { background: #f1f5f9; color: #475569; border-left: 4px solid var(--translation); font-style: italic; }
+    .solution-box { background: var(--accent); border-left: 4px solid var(--primary); }
+    .active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #94a3b8; font-size: 0.9rem; }
+    .uloha-svg { width: 100%; max-width: 280px; display: block; margin: 14px auto 4px; }
+</style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="rozcestnik-mocninne.html" class="back-link">← Rozcestník</a>
+        <h1>Fonctions puissances d'exposant entier</h1>
+        <p class="subtitle">Série de 10 exercices avec solutions et traductions</p>
+
+        <!-- 1 -->
+        <div class="exercise-card">
+            <div class="exercise-header">1. Valeurs et points de la courbe</div>
+            <div class="exercise-body">
+                On donne la fonction $f: y=x^5$. a) Calcule $f(-2)$ et $f\left(\frac12\right)$. b) Les points $A[2;32]$, $B[-1;1]$ et $C\left[\frac12;\frac1{32}\right]$ appartiennent-ils à la courbe de $f$ ?
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr1',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol1',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr1" class="content-box translation-box">
+                Je dána funkce $f: y=x^5$. a) Vypočítej $f(-2)$ a $f\left(\frac12\right)$. b) Leží body $A[2;32]$, $B[-1;1]$ a $C\left[\frac12;\frac1{32}\right]$ na grafu funkce $f$?
+            </div>
+            <div id="sol1" class="content-box solution-box">
+                a) $f(-2)=(-2)^5=-32$ (exposant impair, le signe est conservé) et $f\left(\frac12\right)=\frac1{2^5}=\frac1{32}$. b) $f(2)=32$ : le point $A$ appartient à la courbe. $f(-1)=-1\neq1$ : le point $B$ n'y appartient pas (il serait sur la courbe d'une fonction d'exposant pair). $f\left(\frac12\right)=\frac1{32}$ : le point $C$ appartient à la courbe.
+            </div>
+        </div>
+        <!-- 2 -->
+        <div class="exercise-card">
+            <div class="exercise-header">2. Déterminer l'exposant</div>
+            <div class="exercise-body">
+                La courbe de la fonction $y=x^k$, où $k$ est un entier, passe par le point $A\left[-2;-\frac18\right]$. Détermine $k$. Même question pour la courbe d'une autre fonction $y=x^k$ qui passe par le point $B\left[\frac12;16\right]$.
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr2',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol2',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr2" class="content-box translation-box">
+                Graf funkce $y=x^k$, kde $k$ je celé číslo, prochází bodem $A\left[-2;-\frac18\right]$. Urči $k$. Totéž urči pro graf jiné funkce $y=x^k$, který prochází bodem $B\left[\frac12;16\right]$.
+            </div>
+            <div id="sol2" class="content-box solution-box">
+                Point $A$ : il faut $(-2)^k=-\frac18$. La valeur est négative, l'exposant est donc impair ; sa valeur absolue est inférieure à $1$ alors que la base a pour valeur absolue $2$, l'exposant est donc négatif. Comme $\frac18=\frac1{2^3}$, on a $(-2)^{-3}=\frac1{(-2)^3}=-\frac18$, donc $k=-3$. Point $B$ : $\left(\frac12\right)^k=16=2^4=\left(\frac12\right)^{-4}$, donc $k=-4$.
+            </div>
+        </div>
+        <!-- 3 -->
+        <div class="exercise-card">
+            <div class="exercise-header">3. Comparer les propriétés</div>
+            <div class="exercise-body">
+                Compare les propriétés des fonctions $f: y=x^6$ et $g: y=x^{-5}$ : ensemble de définition, ensemble image, sens de variation, injectivité, bornes, extremums et parité.
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr3',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol3',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr3" class="content-box translation-box">
+                Porovnej vlastnosti funkcí $f: y=x^6$ a $g: y=x^{-5}$: definiční obor, obor hodnot, monotonii, prostost, omezenost, extrémy a paritu.
+            </div>
+            <div id="sol3" class="content-box solution-box">
+                $f$ : exposant naturel pair. $D_f=\mathbb R$, ensemble image $\langle0;\infty)$, décroissante sur $(-\infty;0\rangle$ et croissante sur $\langle0;\infty)$, non injective, minorée, minimum en $x=0$, paire. $g$ : exposant négatif impair. $D_g=\mathbb R\setminus\{0\}$, ensemble image $\mathbb R\setminus\{0\}$, décroissante sur chacun des intervalles $(-\infty;0)$ et $(0;\infty)$, injective, ni majorée ni minorée, aucun extremum, impaire.
+            </div>
+        </div>
+        <!-- 4 -->
+        <div class="exercise-card">
+            <div class="exercise-header">4. Comparer sans calculer</div>
+            <div class="exercise-body">
+                Sans calculer les puissances, compare : a) $1{,}7^5$ et $1{,}9^5$ ; b) $(-0{,}8)^6$ et $0{,}7^6$ ; c) $0{,}4^{-2}$ et $0{,}5^{-2}$ ; d) $(-3)^{-3}$ et $(-2)^{-3}$.
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr4',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol4',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr4" class="content-box translation-box">
+                Bez počítání mocnin porovnej: a) $1{,}7^5$ a $1{,}9^5$; b) $(-0{,}8)^6$ a $0{,}7^6$; c) $0{,}4^{-2}$ a $0{,}5^{-2}$; d) $(-3)^{-3}$ a $(-2)^{-3}$.
+            </div>
+            <div id="sol4" class="content-box solution-box">
+                a) $y=x^5$ est croissante et $1{,}7\lt1{,}9$, donc $1{,}7^5\lt1{,}9^5$. b) $y=x^6$ est paire : $(-0{,}8)^6=0{,}8^6$ ; elle est croissante sur $\langle0;\infty)$ et $0{,}8\gt0{,}7$, donc $(-0{,}8)^6\gt0{,}7^6$. c) $y=x^{-2}$ est décroissante sur $(0;\infty)$ et $0{,}4\lt0{,}5$, donc $0{,}4^{-2}\gt0{,}5^{-2}$. d) $y=x^{-3}$ est décroissante sur $(-\infty;0)$ et $-3\lt-2$, donc $(-3)^{-3}\gt(-2)^{-3}$. Vérification : $-\frac1{27}\gt-\frac18$.
+            </div>
+        </div>
+        <!-- 5 -->
+        <div class="exercise-card">
+            <div class="exercise-header">5. Résolution graphique</div>
+            <div class="exercise-body">
+                Résous graphiquement l'inéquation $x^3\gt x$, puis vérifie le résultat par le calcul.
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr5',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol5',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr5" class="content-box translation-box">
+                Řeš graficky nerovnici $x^3\gt x$ a výsledek ověř výpočtem.
+            </div>
+            <div id="sol5" class="content-box solution-box">
+                Les courbes de $y=x^3$ et $y=x$ se coupent aux points $[-1;-1]$, $[0;0]$ et $[1;1]$. La courbe de $y=x^3$ est au-dessus de la droite $y=x$ pour $x\in(-1;0)$ et pour $x\gt1$. Donc $S=(-1;0)\cup(1;\infty)$. Vérification : $x^3-x=x(x-1)(x+1)\gt0$ ; le produit de trois facteurs est positif quand aucun ou deux de ses facteurs sont négatifs, ce qui donne le même ensemble.<svg viewBox="0 0 300 280" class="uloha-svg" data-cx="150.0" data-cy="140.0" data-s="40" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="clip-u5"><rect x="10" y="10" width="280" height="260"/></clipPath></defs><path d="M30.0 10V270M70.0 10V270M110.0 10V270M150.0 10V270M190.0 10V270M230.0 10V270M270.0 10V270M10 260.0H290M10 220.0H290M10 180.0H290M10 140.0H290M10 100.0H290M10 60.0H290M10 20.0H290" stroke="#e7e5e4" stroke-width="0.8" fill="none"/><path d="M10 140.0H290M150.0 270V10" stroke="#57534e" stroke-width="1.5" fill="none"/><polygon points="292,140.0 284,136.0 284,144.0" fill="#57534e"/><polygon points="150.0,8 146.0,16 154.0,16" fill="#57534e"/><g font-size="11" font-style="italic" fill="#57534e"><text x="286" y="154.0" text-anchor="end">x</text><text x="158.0" y="20">y</text></g><path d="M30.0 137.0V143.0M70.0 137.0V143.0M110.0 137.0V143.0M190.0 137.0V143.0M230.0 137.0V143.0M270.0 137.0V143.0M147.0 260.0H153.0M147.0 220.0H153.0M147.0 180.0H153.0M147.0 100.0H153.0M147.0 60.0H153.0" stroke="#57534e" fill="none"/><g font-size="9" fill="#57534e" text-anchor="middle"><text x="30.0" y="153.0">−3</text><text x="70.0" y="153.0">−2</text><text x="110.0" y="153.0">−1</text><text x="190.0" y="153.0">1</text><text x="230.0" y="153.0">2</text><text x="270.0" y="153.0">3</text></g><g font-size="9" fill="#57534e" text-anchor="end"><text x="145.0" y="263.0">−3</text><text x="145.0" y="223.0">−2</text><text x="145.0" y="183.0">−1</text><text x="145.0" y="103.0">1</text><text x="145.0" y="63.0">2</text><text x="146.0" y="152.0">0</text></g><line x1="110.0" y1="140.0" x2="150.0" y2="140.0" stroke="#0d9488" stroke-width="5" opacity="0.85"/><circle cx="110.0" cy="140.0" r="4.2" fill="white" stroke="#0d9488" stroke-width="2"/><circle cx="150.0" cy="140.0" r="4.2" fill="white" stroke="#0d9488" stroke-width="2"/><line x1="190.0" y1="140.0" x2="280.0" y2="140.0" stroke="#0d9488" stroke-width="5" opacity="0.85"/><circle cx="190.0" cy="140.0" r="4.2" fill="white" stroke="#0d9488" stroke-width="2"/><polygon points="288.0,140.0 279.0,135.0 279.0,145.0" fill="#0d9488"/><polyline points="10.0,280.0 290.0,0.0" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linejoin="round" clip-path="url(#clip-u5)"/><polyline points="10.0,1855.0 18.0,1577.5 26.3,1324.4 34.5,1103.0 43.0,905.7 51.8,732.8 60.8,584.3 70.0,460.0 74.8,406.3 79.8,356.7 87.8,290.8 92.0,261.9 96.3,237.1 100.5,215.8 105.0,197.0 109.8,180.8 114.5,168.0 118.5,159.5 122.8,152.6 127.3,147.4 132.0,143.6 136.3,141.6 140.8,140.5 156.5,139.8 162.3,138.9 168.0,136.4 173.3,132.1 179.0,124.8 184.3,114.9 189.3,102.2 194.0,86.8 199.0,66.5 204.0,41.6 208.8,13.3 213.3,-18.1 222.3,-95.7 230.8,-189.1 238.8,-296.9 246.8,-426.0 254.3,-568.1 261.8,-732.2 269.0,-913.2 276.3,-1117.7 283.3,-1338.7 290.0,-1575.0" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round" clip-path="url(#clip-u5)"/><circle cx="110.0" cy="180.0" r="3.5" fill="#b91c1c" stroke="#b91c1c" stroke-width="1.5"/><circle cx="150.0" cy="140.0" r="3.5" fill="#b91c1c" stroke="#b91c1c" stroke-width="1.5"/><circle cx="190.0" cy="100.0" r="3.5" fill="#b91c1c" stroke="#b91c1c" stroke-width="1.5"/><rect x="18" y="18" width="67.0" height="36" rx="4" fill="white" fill-opacity="0.92" stroke="#d6d3d1"/><line x1="24" y1="27.5" x2="42" y2="27.5" stroke="#7c3aed" stroke-width="2.5"/><text x="47" y="31.0" font-size="10" font-weight="600" fill="#7c3aed">y = x³</text><line x1="24" y1="42.5" x2="42" y2="42.5" stroke="#0d9488" stroke-width="2.5"/><text x="47" y="46.0" font-size="10" font-weight="600" fill="#0d9488">y = x</text></svg>
+            </div>
+        </div>
+        <!-- 6 -->
+        <div class="exercise-card">
+            <div class="exercise-header">6. Courbe translatée</div>
+            <div class="exercise-body">
+                On donne la fonction $f: y=(x-1)^4-1$. Explique comment on obtient sa courbe à partir de celle de $y=x^4$, puis détermine l'ensemble image, le sens de variation, l'extremum et les points d'intersection avec les axes.
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr6',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol6',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr6" class="content-box translation-box">
+                Je dána funkce $f: y=(x-1)^4-1$. Vysvětli, jak vznikne její graf z grafu funkce $y=x^4$, a urči obor hodnot, monotonii, extrém a průsečíky s osami.
+            </div>
+            <div id="sol6" class="content-box solution-box">
+                On translate la courbe de $y=x^4$ de $1$ vers la droite et de $1$ vers le bas ; le point $[0;0]$ devient $[1;-1]$. Ensemble image $\langle-1;\infty)$ ; $f$ est décroissante sur $(-\infty;1\rangle$ et croissante sur $\langle1;\infty)$ ; minimum $-1$ en $x=1$. Axe des ordonnées : $f(0)=1-1=0$, donc $[0;0]$. Axe des abscisses : $(x-1)^4=1$, donc $x-1=1$ ou $x-1=-1$ : $[2;0]$ et $[0;0]$.<svg viewBox="0 0 300 280" class="uloha-svg" data-cx="110.0" data-cy="200.0" data-s="40" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="clip-u6"><rect x="10" y="10" width="280" height="260"/></clipPath></defs><path d="M30.0 10V270M70.0 10V270M110.0 10V270M150.0 10V270M190.0 10V270M230.0 10V270M270.0 10V270M10 240.0H290M10 200.0H290M10 160.0H290M10 120.0H290M10 80.0H290M10 40.0H290" stroke="#e7e5e4" stroke-width="0.8" fill="none"/><path d="M10 200.0H290M110.0 270V10" stroke="#57534e" stroke-width="1.5" fill="none"/><polygon points="292,200.0 284,196.0 284,204.0" fill="#57534e"/><polygon points="110.0,8 106.0,16 114.0,16" fill="#57534e"/><g font-size="11" font-style="italic" fill="#57534e"><text x="286" y="214.0" text-anchor="end">x</text><text x="118.0" y="20">y</text></g><path d="M30.0 197.0V203.0M70.0 197.0V203.0M150.0 197.0V203.0M190.0 197.0V203.0M230.0 197.0V203.0M270.0 197.0V203.0M107.0 240.0H113.0M107.0 160.0H113.0M107.0 120.0H113.0M107.0 80.0H113.0M107.0 40.0H113.0" stroke="#57534e" fill="none"/><g font-size="9" fill="#57534e" text-anchor="middle"><text x="30.0" y="213.0">−2</text><text x="70.0" y="213.0">−1</text><text x="150.0" y="213.0">1</text><text x="190.0" y="213.0">2</text><text x="230.0" y="213.0">3</text><text x="270.0" y="213.0">4</text></g><g font-size="9" fill="#57534e" text-anchor="end"><text x="105.0" y="243.0">−1</text><text x="105.0" y="163.0">1</text><text x="105.0" y="123.0">2</text><text x="105.0" y="83.0">3</text><text x="105.0" y="43.0">4</text><text x="106.0" y="212.0">0</text></g><polyline points="10.0,-2200.0 38.0,-2200.0 38.3,-2196.7 43.3,-1789.0 48.5,-1418.4 54.0,-1087.1 59.5,-808.1 65.3,-566.1 71.5,-353.3 78.0,-179.9 84.8,-43.2 90.3,40.9 96.0,107.1 102.3,158.8 105.5,178.7 109.0,195.8 112.5,209.1 116.0,219.1 120.0,227.3 124.3,233.1 128.8,236.8 133.8,238.9 139.8,239.8 150.0,240.0 160.3,239.8 166.3,238.9 171.3,236.8 175.8,233.1 180.0,227.3 184.0,219.1 187.5,209.1 191.0,195.8 194.5,178.7 197.8,158.8 204.0,107.1 209.8,40.9 215.3,-43.2 222.0,-179.9 228.5,-353.3 234.8,-566.1 240.5,-808.1 246.0,-1087.1 251.5,-1418.4 256.8,-1789.0 261.8,-2196.7 262.0,-2200.0 290.0,-2200.0" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round" clip-path="url(#clip-u6)"/><circle cx="110.0" cy="200.0" r="3.5" fill="#0d9488" stroke="#0d9488" stroke-width="1.5"/><text x="104.0" y="214.0" font-size="10" font-weight="600" fill="#0d9488" text-anchor="end">[0;0]</text><circle cx="190.0" cy="200.0" r="3.5" fill="#0d9488" stroke="#0d9488" stroke-width="1.5"/><text x="197.0" y="214.0" font-size="10" font-weight="600" fill="#0d9488" text-anchor="start">[2;0]</text><circle cx="150.0" cy="240.0" r="3.5" fill="#d97706" stroke="#d97706" stroke-width="1.5"/><text x="157.0" y="252.0" font-size="10" font-weight="600" fill="#d97706" text-anchor="start">[1;−1]</text><rect x="184.8" y="46.0" width="82.4" height="14" rx="3" fill="white" fill-opacity="0.9"/><text x="226.0" y="56.0" font-size="10" font-weight="600" fill="#7c3aed" text-anchor="middle">y = (x−1)⁴ − 1</text></svg>
+            </div>
+        </div>
+        <!-- 7 -->
+        <div class="exercise-card">
+            <div class="exercise-header">7. Exposant négatif et asymptotes</div>
+            <div class="exercise-body">
+                On donne la fonction $g: y=(x-2)^{-3}+1$. Détermine ses asymptotes, son ensemble de définition, son ensemble image et les points d'intersection de sa courbe avec les axes.
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr7',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol7',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr7" class="content-box translation-box">
+                Je dána funkce $g: y=(x-2)^{-3}+1$. Urči asymptoty, definiční obor, obor hodnot a průsečíky grafu s osami.
+            </div>
+            <div id="sol7" class="content-box solution-box">
+                C'est la courbe de $y=x^{-3}$ translatée de $2$ vers la droite et de $1$ vers le haut. Asymptotes : $x=2$ et $y=1$. $D_g=\mathbb R\setminus\{2\}$, ensemble image $\mathbb R\setminus\{1\}$. Axe des ordonnées : $g(0)=\frac1{(-2)^3}+1=-\frac18+1=\frac78$, donc $\left[0;\frac78\right]$. Axe des abscisses : $(x-2)^{-3}=-1$, donc $(x-2)^3=-1$, $x-2=-1$, $x=1$ : $[1;0]$.<svg viewBox="0 0 300 280" class="uloha-svg" data-cx="90.0" data-cy="170.0" data-s="40" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="clip-u7"><rect x="10" y="10" width="280" height="260"/></clipPath></defs><path d="M10.0 10V270M50.0 10V270M90.0 10V270M130.0 10V270M170.0 10V270M210.0 10V270M250.0 10V270M290.0 10V270M10 250.0H290M10 210.0H290M10 170.0H290M10 130.0H290M10 90.0H290M10 50.0H290M10 10.0H290" stroke="#e7e5e4" stroke-width="0.8" fill="none"/><path d="M10 170.0H290M90.0 270V10" stroke="#57534e" stroke-width="1.5" fill="none"/><polygon points="292,170.0 284,166.0 284,174.0" fill="#57534e"/><polygon points="90.0,8 86.0,16 94.0,16" fill="#57534e"/><g font-size="11" font-style="italic" fill="#57534e"><text x="286" y="184.0" text-anchor="end">x</text><text x="98.0" y="20">y</text></g><path d="M10.0 167.0V173.0M50.0 167.0V173.0M130.0 167.0V173.0M170.0 167.0V173.0M210.0 167.0V173.0M250.0 167.0V173.0M87.0 250.0H93.0M87.0 210.0H93.0M87.0 130.0H93.0M87.0 90.0H93.0M87.0 50.0H93.0" stroke="#57534e" fill="none"/><g font-size="9" fill="#57534e" text-anchor="middle"><text x="10.0" y="183.0">−2</text><text x="50.0" y="183.0">−1</text><text x="130.0" y="183.0">1</text><text x="170.0" y="183.0">2</text><text x="210.0" y="183.0">3</text><text x="250.0" y="183.0">4</text></g><g font-size="9" fill="#57534e" text-anchor="end"><text x="85.0" y="253.0">−2</text><text x="85.0" y="213.0">−1</text><text x="85.0" y="133.0">1</text><text x="85.0" y="93.0">2</text><text x="85.0" y="53.0">3</text><text x="86.0" y="182.0">0</text></g><line x1="170.0" y1="10" x2="170.0" y2="270" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6,4"/><line x1="10" y1="130.0" x2="290" y2="130.0" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6,4"/><polyline points="10.0,130.6 58.0,131.8 73.8,132.9 86.3,134.4 96.5,136.4 104.8,139.2 111.5,142.8 117.3,147.4 122.5,153.9 126.8,161.6 130.5,171.5 133.8,183.7 136.5,198.1 139.0,215.9 141.3,237.7 143.3,263.7 145.5,304.1 147.3,347.4 150.3,462.3 152.8,628.7 154.8,851.8 157.5,1440.7 160.0,2570.0 169.9,2570.0" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round" clip-path="url(#clip-u7)"/><polyline points="170.1,-2230.0 180.1,-2230.0 182.3,-1235.7 185.1,-616.5 186.8,-407.0 189.1,-238.6 191.8,-116.1 195.1,-32.3 198.6,20.3 200.6,40.5 203.1,59.3 205.6,73.2 208.6,85.4 212.1,95.6 216.1,103.8 220.6,110.2 225.8,115.3 232.1,119.3 239.3,122.3 248.1,124.6 259.1,126.4 272.6,127.6 290.0,128.5" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round" clip-path="url(#clip-u7)"/><circle cx="130.0" cy="170.0" r="3.5" fill="#0d9488" stroke="#0d9488" stroke-width="1.5"/><text x="124.0" y="184.0" font-size="10" font-weight="600" fill="#0d9488" text-anchor="end">[1;0]</text><circle cx="90.0" cy="135.0" r="3.5" fill="#0d9488" stroke="#0d9488" stroke-width="1.5"/><text x="84.0" y="129.0" font-size="10" font-weight="600" fill="#0d9488" text-anchor="end">[0;⅞]</text><rect x="190.0" y="28.0" width="88.0" height="14" rx="3" fill="white" fill-opacity="0.9"/><text x="234.0" y="38.0" font-size="10" font-weight="600" fill="#7c3aed" text-anchor="middle">y = (x−2)⁻³ + 1</text></svg>
+            </div>
+        </div>
+        <!-- 8 -->
+        <div class="exercise-card">
+            <div class="exercise-header">8. Retrouver l'expression</div>
+            <div class="exercise-body">
+                La courbe de la fonction $y=x^{-2}$ a été translatée de sorte que ses asymptotes soient les droites $x=3$ et $y=-1$. Écris l'expression de la nouvelle fonction, vérifie que sa courbe passe par le point $[4;0]$ et calcule ses points d'intersection avec les axes.
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr8',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol8',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr8" class="content-box translation-box">
+                Graf funkce $y=x^{-2}$ byl posunut tak, že jeho asymptotami jsou přímky $x=3$ a $y=-1$. Napiš předpis nové funkce, ověř, že její graf prochází bodem $[4;0]$, a vypočítej průsečíky grafu s osami.
+            </div>
+            <div id="sol8" class="content-box solution-box">
+                Les asymptotes $x=m$ et $y=n$ donnent $m=3$ et $n=-1$ : $y=(x-3)^{-2}-1$. Pour $x=4$ : $y=\frac1{1^2}-1=0$, le point $[4;0]$ est bien sur la courbe. Axe des abscisses : $(x-3)^2=1$, donc $x-3=\pm1$ : $[4;0]$ et $[2;0]$. Axe des ordonnées : $y=\frac1{(-3)^2}-1=\frac19-1=-\frac89$, donc $\left[0;-\frac89\right]$.
+            </div>
+        </div>
+        <!-- 9 -->
+        <div class="exercise-card">
+            <div class="exercise-header">9. Valeur absolue</div>
+            <div class="exercise-body">
+                Trace la courbe de la fonction $h: y=|x^3-8|$. Détermine ses points d'intersection avec les axes, son ensemble image et son sens de variation.
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr9',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol9',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr9" class="content-box translation-box">
+                Sestroj graf funkce $h: y=|x^3-8|$. Urči průsečíky grafu s osami, obor hodnot a monotonii.
+            </div>
+            <div id="sol9" class="content-box solution-box">
+                On trace la courbe de $y=x^3-8$ (courbe de $y=x^3$ translatée de $8$ vers le bas), puis on replie vers le haut la partie située au-dessous de l'axe des abscisses, c'est-à-dire pour $x\lt2$. Axe des abscisses : $x^3=8$, $x=2$, donc $[2;0]$. Axe des ordonnées : $h(0)=|-8|=8$, donc $[0;8]$. Ensemble image $\langle0;\infty)$ ; $h$ est décroissante sur $(-\infty;2\rangle$ et croissante sur $\langle2;\infty)$ ; minimum $0$ en $x=2$.<svg viewBox="0 0 300 280" class="uloha-svg" data-cx="130.0" data-cy="220.0" data-s="20" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="clip-u9"><rect x="10" y="10" width="280" height="260"/></clipPath></defs><path d="M10.0 10V270M30.0 10V270M50.0 10V270M70.0 10V270M90.0 10V270M110.0 10V270M130.0 10V270M150.0 10V270M170.0 10V270M190.0 10V270M210.0 10V270M230.0 10V270M250.0 10V270M270.0 10V270M290.0 10V270M10 260.0H290M10 240.0H290M10 220.0H290M10 200.0H290M10 180.0H290M10 160.0H290M10 140.0H290M10 120.0H290M10 100.0H290M10 80.0H290M10 60.0H290M10 40.0H290M10 20.0H290" stroke="#e7e5e4" stroke-width="0.8" fill="none"/><path d="M10 220.0H290M130.0 270V10" stroke="#57534e" stroke-width="1.5" fill="none"/><polygon points="292,220.0 284,216.0 284,224.0" fill="#57534e"/><polygon points="130.0,8 126.0,16 134.0,16" fill="#57534e"/><g font-size="11" font-style="italic" fill="#57534e"><text x="286" y="234.0" text-anchor="end">x</text><text x="138.0" y="20">y</text></g><path d="M10.0 217.0V223.0M50.0 217.0V223.0M90.0 217.0V223.0M170.0 217.0V223.0M210.0 217.0V223.0M250.0 217.0V223.0M127.0 260.0H133.0M127.0 180.0H133.0M127.0 140.0H133.0M127.0 100.0H133.0M127.0 60.0H133.0" stroke="#57534e" fill="none"/><g font-size="9" fill="#57534e" text-anchor="middle"><text x="10.0" y="233.0">−6</text><text x="50.0" y="233.0">−4</text><text x="90.0" y="233.0">−2</text><text x="170.0" y="233.0">2</text><text x="210.0" y="233.0">4</text><text x="250.0" y="233.0">6</text></g><g font-size="9" fill="#57534e" text-anchor="end"><text x="125.0" y="263.0">−2</text><text x="125.0" y="183.0">2</text><text x="125.0" y="143.0">4</text><text x="125.0" y="103.0">6</text><text x="125.0" y="63.0">8</text><text x="126.0" y="232.0">0</text></g><polyline points="10.0,1420.0 55.3,1420.0 64.3,1090.6 68.5,961.5 73.0,843.0 77.8,736.6 82.5,647.9 87.5,571.9 92.8,509.2 97.0,469.8 101.5,437.9 106.3,413.5 111.3,396.5 115.8,387.2 118.0,384.3 120.5,382.1 125.3,380.3 136.3,379.4 139.3,378.0 142.0,375.7 144.8,372.0 147.5,366.6 152.3,352.5 157.0,330.8 161.5,301.9 165.8,265.8 170.0,220.0" fill="none" stroke="#a8a29e" stroke-width="1.8" stroke-dasharray="5,4" stroke-linejoin="round" clip-path="url(#clip-u9)"/><polyline points="10.0,-980.0 55.3,-980.0 64.3,-650.6 68.5,-521.5 73.0,-403.0 77.8,-296.6 82.5,-207.9 87.5,-131.9 92.8,-69.2 97.0,-29.8 101.5,2.1 106.3,26.5 111.3,43.5 115.8,52.8 118.0,55.7 120.5,57.9 125.3,59.7 136.3,60.6 139.3,62.0 142.0,64.3 144.8,68.0 147.5,73.4 152.3,87.5 157.0,109.2 161.5,138.1 165.8,174.2 170.0,220.0 175.8,140.6 181.5,38.5 186.8,-76.9 192.0,-215.8 197.0,-371.9 201.8,-543.4 211.8,-980.0 290.0,-980.0" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round" clip-path="url(#clip-u9)"/><circle cx="170.0" cy="220.0" r="3.5" fill="#0d9488" stroke="#0d9488" stroke-width="1.5"/><text x="177.0" y="233.0" font-size="10" font-weight="600" fill="#0d9488" text-anchor="start">[2;0]</text><circle cx="130.0" cy="60.0" r="3.5" fill="#b91c1c" stroke="#b91c1c" stroke-width="1.5"/><text x="123.0" y="56.0" font-size="10" font-weight="600" fill="#b91c1c" text-anchor="end">[0;8]</text><rect x="16" y="174" width="100.0" height="36" rx="4" fill="white" fill-opacity="0.92" stroke="#d6d3d1"/><line x1="22" y1="183.5" x2="40" y2="183.5" stroke="#a8a29e" stroke-width="2.5" stroke-dasharray="5,4"/><text x="45" y="187.0" font-size="10" font-weight="600" fill="#a8a29e">y = x³ − 8</text><line x1="22" y1="198.5" x2="40" y2="198.5" stroke="#7c3aed" stroke-width="2.5"/><text x="45" y="202.0" font-size="10" font-weight="600" fill="#7c3aed">y = |x³ − 8|</text></svg>
+            </div>
+        </div>
+        <!-- 10 -->
+        <div class="exercise-card">
+            <div class="exercise-header">10. Un réservoir cubique</div>
+            <div class="exercise-body">
+                Un réservoir a la forme d'un cube d'arête $a$ (en décimètres) ; son volume est $V=a^3$ (en litres). a) Quel est le volume pour $a=12$ dm ? b) Quelle arête faut-il pour un volume de $512$ litres ? c) Comment change le volume si l'on double l'arête ? d) Pour quelles arêtes le volume est-il d'au plus $1000$ litres ?
+            </div>
+            <div class="button-group">
+                <button class="btn btn-translation" onclick="toggle('tr10',this,'Traduction','Masquer')">Traduction</button>
+                <button class="btn btn-solution" onclick="toggle('sol10',this,'Solution','Masquer')">Solution</button>
+            </div>
+            <div id="tr10" class="content-box translation-box">
+                Nádrž má tvar krychle o hraně $a$ (v decimetrech); její objem je $V=a^3$ (v litrech). a) Jaký je objem pro $a=12$ dm? b) Jakou hranu potřebujeme pro objem $512$ litrů? c) Jak se změní objem, zdvojnásobíme-li hranu? d) Pro které hrany je objem nejvýše $1000$ litrů?
+            </div>
+            <div id="sol10" class="content-box solution-box">
+                a) $V=12^3=1728$ litres. b) $a^3=512$, et le seul réel dont le cube vaut $512$ est $8$ : $a=8$ dm. c) $(2a)^3=8a^3$ : le volume est multiplié par $8$. d) $a^3\le1000=10^3$ ; la fonction $y=x^3$ est croissante, donc $a\le10$. Comme une arête est strictement positive, $0\lt a\le10$ dm.
+            </div>
+        </div>
+
+        <footer>
+            © 2026 – Mathématiques en Français – Exercices sur les fonctions puissances
+        </footer>
+    </div>
+
+    <script>
+        function toggle(id, btn, openLabel, closeLabel) {
+            const el = document.getElementById(id);
+            const active = el.classList.toggle('active');
+            btn.textContent = active ? closeLabel : openLabel;
+        }
+    </script>
+
+</body>
+</html>
