@@ -17,10 +17,10 @@
 <br>
 
 <h4>LINEÁRNÍ LOMENÁ FUNKCE</h4>
-<a href="/static/mat-funkce-lomena/rozcestnik-lomena.html" data-router-ignore>Nepřímá úměrnost a lineární lomená funkce</a><br>
+<a href="/static/mat-funkce-lomena/rozcestnik-lomena.html" data-router-ignore>Nepřímá úměrnost a lineární lomená funkce</a><p></p><br>
 
 <h4>MOCNINNÉ FUNKCE</h4>
-<a href="/static/mat-funkce-mocninne/rozcestnik-mocninne.html" data-router-ignore>Mocninné funkce s celočíselným exponentem</a><br>
+<a href="/static/mat-funkce-mocninne/rozcestnik-mocninne.html" data-router-ignore>Mocninné funkce s celočíselným exponentem</a><p></p><br>
 
 <h4>LOGARITMICKÁ FUNKCE</h4>
 <a href="/static/mat-funkce-log-rce/rozcestnik-logaritmy2.html" data-router-ignore>Logaritmické rovnice a nerovnice</a><p>
